@@ -57,6 +57,11 @@ Retry with the signed transaction in PAYMENT-SIGNATURE. The key is in the respon
 The same request with an existing key as bearer tops it up.
 This spends the owner's money. Credits are not refundable, not withdrawable and not transferable. Credits never expire.
 
+Other coins, Bitcoin and Monero among them, are sold at https://pay.sealedin.ai. That route is run by the operator outside the enclave, so the operator sees a key bought there.
+GET /pay/coins lists the coins, each with its smallest payment. POST /pay/orders with {"ticker": "xmr", "usd": 5 to 100} answers 201 with order, claim, address and amount.
+Keep claim: it is shown once. Send amount of the coin to address, then GET /pay/orders/ORDER with Authorization: Bearer CLAIM until status is paid; the key is in that reply.
+One order buys one new key and cannot top one up. More: https://sealedin.ai/coins.md
+
 <h2 style="display: inline; font: inherit; margin: 0">## Models, USD per 1M tokens, input / output</h2>
 
 chutes/zai-org/GLM-5.2-TEE                      1.25 / 3.95

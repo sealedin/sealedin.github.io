@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SealedIn API",
-    "version": "2026-11-16",
+    "version": "2026-11-30",
     "summary": "One attested endpoint to open-weight LLMs on attested GPUs, OpenAI and Anthropic compatible, paid in USDC on Solana over x402.",
     "description": "Beta: some things may not work as described yet. Docs for agents: https://sealedin.ai/agents.md. One-file procedure: https://sealedin.ai/skill.md. What is verified and what is not: https://sealedin.ai/trust.md.",
     "termsOfService": "https://sealedin.ai/terms",
@@ -12,7 +12,8 @@
   "tags": [
     {"name": "attestation", "description": "No key needed. Check these before paying or sending a prompt."},
     {"name": "keys", "description": "Buying, topping up and recovering a key."},
-    {"name": "inference", "description": "Model calls with a key."}
+    {"name": "inference", "description": "Model calls with a key."},
+    {"name": "coins", "description": "Buying a key with Bitcoin, Monero, USDT on Tron and other coins, at https://pay.sealedin.ai. Run by the operator outside the enclave."}
   ],
   "paths": {
     "/v1/quote": {
@@ -132,6 +133,9 @@
         }
       }
     },
+    "/pay/coins": {"servers": [{"url": "https://pay.sealedin.ai", "description": "Coin payments, run by the operator outside the enclave"}], "get": {"operationId": "listCoins", "tags": ["coins"], "summary": "Coins on offer", "description": "Served at https://pay.sealedin.ai, outside the enclave: the operator sees a key bought on this route. See https://sealedin.ai/coins.md.", "security": [], "responses": {"200": {"description": "The coins and the purchase range", "content": {"application/json": {"schema": {"type": "object", "properties": {"coins": {"type": "array", "items": {"type": "object", "properties": {"ticker": {"type": "string", "description": "What an order names, for example xmr, btc or trc20/usdt"}, "name": {"type": "string"}, "minimum": {"type": "number", "description": "The smallest payment in this coin that is forwarded; less is lost"}}}}, "min_usd": {"type": "number"}, "max_usd": {"type": "number"}}}}}}, "502": {"description": "Payments are unavailable, retry shortly"}}}},
+    "/pay/orders": {"servers": [{"url": "https://pay.sealedin.ai", "description": "Coin payments, run by the operator outside the enclave"}], "post": {"operationId": "createCoinOrder", "tags": ["coins"], "summary": "Order a key for a coin", "description": "Served at https://pay.sealedin.ai, outside the enclave: the operator sees a key bought on this route. See https://sealedin.ai/coins.md. The reply prices the purchase for one hour; a later payment is priced when it arrives. Send amount of the coin to address in one payment. One order buys one new key and cannot top one up.", "security": [], "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["ticker", "usd"], "properties": {"ticker": {"type": "string", "description": "A ticker from GET /pay/coins", "example": "xmr"}, "usd": {"type": "number", "description": "Credit to buy, in USD", "example": 20}}}}}}, "responses": {"201": {"description": "The order", "content": {"application/json": {"schema": {"type": "object", "properties": {"order": {"type": "string"}, "claim": {"type": "string", "description": "Secret shown this once; the only way to read the key"}, "address": {"type": "string"}, "amount": {"type": "string", "description": "Coin amount to send"}, "expires_at": {"type": "string", "format": "date-time", "description": "Until when the price holds"}, "status": {"type": "string", "enum": ["pending"]}}}}}}, "400": {"description": "The coin is not offered, or usd is out of range or under the coin's minimum"}, "429": {"description": "Too many orders, retry shortly"}, "502": {"description": "Payments are unavailable, retry shortly"}}}},
+    "/pay/orders/{order}": {"servers": [{"url": "https://pay.sealedin.ai", "description": "Coin payments, run by the operator outside the enclave"}], "get": {"operationId": "getCoinOrder", "tags": ["coins"], "summary": "Read an order and, once paid, its key", "description": "Served at https://pay.sealedin.ai, outside the enclave: the operator sees a key bought on this route. See https://sealedin.ai/coins.md. Ask until status is paid. The key stays readable for 7 days after the payment.", "security": [{"bearerClaim": []}], "parameters": [{"name": "order", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "The order", "content": {"application/json": {"schema": {"type": "object", "properties": {"status": {"type": "string", "enum": ["pending", "paid"]}, "credited_usd": {"type": "number", "description": "When paid"}, "txid": {"type": "string", "description": "When paid"}, "key": {"type": "string", "description": "When paid: the API key"}}}}}}, "404": {"description": "No such order, or a wrong claim"}}}},
     "/key/info": {
       "get": {
         "operationId": "getKeyInfo",
@@ -202,7 +206,8 @@
   "components": {
     "securitySchemes": {
       "bearerKey": {"type": "http", "scheme": "bearer", "description": "Authorization: Bearer sk-..."},
-      "apiKeyHeader": {"type": "apiKey", "in": "header", "name": "x-api-key"}
+      "apiKeyHeader": {"type": "apiKey", "in": "header", "name": "x-api-key"},
+      "bearerClaim": {"type": "http", "scheme": "bearer", "description": "The claim secret of a coin order, shown once when the order is made"}
     },
     "schemas": {
       "Quote": {

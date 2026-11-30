@@ -158,5 +158,6 @@ curl https://api.sealedin.ai/key/info \
 
 - [Claude Code, Cursor and other clients](/claude-code.md)
 - [For agents](/agents.md) and the one-file procedure in [skill.md](/skill.md)
+- [Other coins](/coins.md): Bitcoin, Monero and more, through an operator-run route outside the enclave
 - [What is verified, and what is not](/trust.md)
 - [Support](/support.md)

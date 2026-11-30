@@ -23,3 +23,22 @@
 .coins-light .coins-btn { color: #1A1714; border-color: #1A1714; }
 .coins-light .coins-block, .coins-light .coins-qr { border: 2px solid #1A1714; box-sizing: border-box; }
 .coins-about a { color: inherit; font-weight: 700; }
+/* The coin picker: a button with the chosen coin, and under it a search field over the list. */
+.coins-picker { position: relative; max-width: 420px; margin-top: 8px; }
+.coins-pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 14px; box-sizing: border-box; background: #F4F0E7; color: #1A1714; border: 2px solid #F4F0E7; border-radius: 0; font: 400 16px 'IBM Plex Mono', monospace; text-align: left; cursor: pointer; }
+.coins-pick-face { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.coins-chevron { width: 9px; height: 9px; margin: 0 4px 4px 0; border-right: 2px solid #1A1714; border-bottom: 2px solid #1A1714; transform: rotate(45deg); }
+.coins-pick[aria-expanded="true"] .coins-chevron { margin-bottom: -4px; transform: rotate(225deg); }
+.coins-logo { flex: none; width: 24px; height: 24px; }
+.coins-logo-none { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #1A1714; color: #F4F0E7; font: 700 13px 'Barlow Condensed', sans-serif; }
+.coins-symbol { flex: none; min-width: 52px; font-weight: 600; }
+.coins-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coins-pop { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; padding: 10px; background: #F4F0E7; color: #1A1714; border: 2px solid #1A1714; box-shadow: 0 10px 24px rgba(26, 23, 20, 0.35); }
+.coins-flow .coins-search { max-width: none; min-height: 44px; margin: 0; background: #FFFFFF; border: 2px solid #1A1714; }
+.coins-flow .coins-list-title { margin: 10px 0 0; padding: 0 4px 6px; border-bottom: 1px solid #C6A26F; list-style: none; font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.coins-list { max-height: 264px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.coins-option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 6px; font: 400 15px 'IBM Plex Mono', monospace; cursor: pointer; }
+.coins-option:hover, .coins-option.coins-active { background: #F3D02B; }
+.coins-option[aria-selected="true"] .coins-symbol { font-weight: 700; text-decoration: underline; }
+.coins-light .coins-pick { border-color: #1A1714; }
+.coins-flow .coins-least { margin-top: 8px; font: 400 14px 'IBM Plex Mono', monospace; }

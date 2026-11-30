@@ -11,6 +11,13 @@
   // The picker lists each chain's own coin and the stablecoins. The service takes the forwarder's other tokens too, by its API.
   const NATIVE = new Set(['btc', 'xmr', 'zec', 'ltc', 'eth', 'trx', 'sol/sol', 'ton/gram', 'bep20/bnb', 'avax-c/avax', 'polygon/pol', 'arbitrum/eth', 'base/eth', 'optimism/eth', 'linea/eth', 'monad/mon', 'bera/bera']);
   const STABLE = new Set(['usdt', 'usdt0', 'usdc', 'dai', 'pyusd', 'usdg', 'usd1', 'eurc', 'tusd', 'usdd', 'musd']);
+  // What the picker says for a chain, the coins that are their chain's own (no network is named for them), and the logos in /assets/coins.
+  const NETWORKS = { erc20: 'Ethereum', bep20: 'BNB Chain', trc20: 'Tron', sol: 'Solana', ton: 'TON', arbitrum: 'Arbitrum', base: 'Base', optimism: 'Optimism', polygon: 'Polygon', 'avax-c': 'Avalanche', linea: 'Linea', monad: 'Monad', bera: 'Berachain' };
+  const HOME = new Set(['sol/sol', 'ton/gram', 'bep20/bnb', 'avax-c/avax', 'polygon/pol', 'monad/mon', 'bera/bera']);
+  const LOGOS = new Set(['avax', 'bera', 'bnb', 'btc', 'dai', 'eth', 'eurc', 'ltc', 'mon', 'musd', 'pol', 'pyusd', 'sol', 'ton', 'trx', 'tusd', 'usdc', 'usdd', 'usdt', 'xmr', 'zec']);
+  const LOGO_OF = { usdt0: 'usdt', gram: 'ton' };
+  // Fuller names where the service gives only the symbol back.
+  const NAMES = { usdt: 'Tether', usdc: 'USD Coin', trx: 'Tron', eth: 'Ethereum', avax: 'Avalanche', pol: 'Polygon' };
   const listed = (ticker) => NATIVE.has(ticker) || STABLE.has(ticker.split('/')[1]);
   const REQUEST = { credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer' };
 
@@ -148,6 +155,125 @@
 
   const rank = (ticker) => (FIRST.includes(ticker) ? FIRST.indexOf(ticker) : FIRST.length);
 
+  // One row of the picker from a coin of the service: the symbol, a name with the network a token lives on, and a logo.
+  function entryOf(coin) {
+    const [chain, token] = coin.ticker.includes('/') ? coin.ticker.split('/') : [null, coin.ticker];
+    const name = NAMES[token] || String(coin.name || token).replace(/\s*\([^)]*\)\s*$/, '');
+    const network = chain && !HOME.has(coin.ticker) ? NETWORKS[chain] || chain : '';
+    const icon = LOGO_OF[token] || token;
+    return {
+      value: coin.ticker,
+      symbol: token.toUpperCase(),
+      label: network ? `${name} (${network})` : name,
+      icon: LOGOS.has(icon) ? icon : null,
+      minimum: coin.minimum,
+      popular: FIRST.includes(coin.ticker),
+      words: `${token} ${name} ${network} ${coin.ticker}`.toLowerCase(),
+    };
+  }
+
+  function logo(entry) {
+    if (!entry.icon) return el('span', { className: 'coins-logo coins-logo-none', ariaHidden: 'true' }, entry.symbol.slice(0, 1));
+    return el('img', { className: 'coins-logo', src: `/assets/coins/${entry.icon}.svg`, alt: '', width: 24, height: 24 });
+  }
+
+  // The coin picker: a button showing the chosen coin, and under it a search field over a list of logo, symbol and name.
+  // The search field keeps the focus while the list is open; arrows move through the list, Enter chooses, Escape closes.
+  function coinPicker(entries, onChange) {
+    let current = entries[0];
+    let shown = [];
+    let active = -1;
+    const face = el('span', { className: 'coins-pick-face' });
+    const trigger = el('button', { type: 'button', id: 'coins-coin', className: 'coins-pick' }, face, el('span', { className: 'coins-chevron', ariaHidden: 'true' }));
+    const search = el('input', { type: 'search', className: 'coins-search', placeholder: 'Search a coin or ticker', autocomplete: 'off', spellcheck: false });
+    const heading = el('p', { className: 'coins-list-title' });
+    const list = el('ul', { id: 'coins-list', className: 'coins-list' });
+    const pop = el('div', { className: 'coins-pop', hidden: true }, search, heading, list);
+    const box = el('div', { className: 'coins-picker' }, trigger, pop);
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    search.setAttribute('role', 'combobox');
+    search.setAttribute('aria-label', 'Search a coin or ticker');
+    search.setAttribute('aria-controls', 'coins-list');
+    search.setAttribute('aria-expanded', 'true');
+    list.setAttribute('role', 'listbox');
+
+    const paint = () => face.replaceChildren(logo(current), el('span', { className: 'coins-symbol' }, current.symbol), el('span', { className: 'coins-name' }, current.label));
+
+    function mark(index) {
+      list.querySelector('.coins-active')?.classList.remove('coins-active');
+      active = shown.length ? (index + shown.length) % shown.length : -1;
+      const item = active < 0 ? null : list.querySelector(`#coins-option-${active}`);
+      item?.classList.add('coins-active');
+      item?.scrollIntoView({ block: 'nearest' });
+      if (item) search.setAttribute('aria-activedescendant', item.id);
+      else search.removeAttribute('aria-activedescendant');
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const popular = entries.filter((entry) => entry.popular);
+      shown = query ? entries.filter((entry) => entry.words.includes(query)) : [...popular, ...entries.filter((entry) => !entry.popular)];
+      heading.textContent = query ? (shown.length ? 'Search results' : 'No coin matches') : 'Popular coins';
+      const rows = shown.map((entry, index) => {
+        const item = el('li', { id: `coins-option-${index}`, className: 'coins-option' }, logo(entry), el('span', { className: 'coins-symbol' }, entry.symbol), el('span', { className: 'coins-name' }, entry.label));
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', String(entry === current));
+        item.addEventListener('click', () => choose(entry));
+        return item;
+      });
+      if (!query && popular.length < shown.length) {
+        const rest = el('li', { className: 'coins-list-title' }, 'All coins');
+        rest.setAttribute('role', 'presentation');
+        rows.splice(popular.length, 0, rest);
+      }
+      list.replaceChildren(...rows);
+      mark(query ? 0 : shown.indexOf(current));
+    }
+
+    function open() {
+      pop.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      search.value = '';
+      render();
+      search.focus({ preventScroll: true });
+    }
+
+    function close(refocus) {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (refocus) trigger.focus({ preventScroll: true });
+    }
+
+    function choose(entry) {
+      current = entry;
+      paint();
+      close(true);
+      onChange();
+    }
+
+    trigger.addEventListener('click', () => (pop.hidden ? open() : close(true)));
+    search.addEventListener('input', render);
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') mark(active + 1);
+      else if (event.key === 'ArrowUp') mark(active - 1);
+      else if (event.key === 'Enter' && shown[active]) choose(shown[active]);
+      else if (event.key === 'Escape') close(true);
+      else return;
+      event.preventDefault();
+    });
+    // A press inside the list must not take the focus from the search field, or the list would close before the click lands.
+    pop.addEventListener('mousedown', (event) => {
+      if (event.target !== search) event.preventDefault();
+    });
+    box.addEventListener('focusout', (event) => {
+      if (!box.contains(event.relatedTarget)) close(false);
+    });
+    paint();
+    return { box, get entry() { return current; } };
+  }
+
   async function chooseView(note = '') {
     show('Pick a coin', el('p', {}, 'Loading the list of coins.'));
     let list;
@@ -166,11 +292,12 @@
       return;
     }
     const coins = list.coins.toSorted((a, b) => rank(a.ticker) - rank(b.ticker) || a.ticker.localeCompare(b.ticker));
-    const options = coins.map((coin) => el('option', { value: coin.ticker }, `${coin.name} (${coin.ticker}), minimum ${coin.minimum}`));
-    if (sealed) options.unshift(el('option', { value: SEALED }, 'USDC on Solana, sealed'));
-    const select = el('select', { id: 'coins-coin' }, ...options);
+    const entries = coins.map(entryOf);
+    if (sealed) entries.unshift({ value: SEALED, symbol: 'USDC', label: 'Solana, sealed', icon: 'usdc', popular: true, words: 'usdc usd coin solana sealed' });
+    const picker = coinPicker(entries, () => describe());
+    const chosen = () => picker.entry.value;
     const coinRange = [Number(list.min_usd) || 5, Math.min(Number(list.max_usd) || SITE_MAX_USD, SITE_MAX_USD)];
-    const range = () => (select.value === SEALED ? SEALED_RANGE : coinRange);
+    const range = () => (chosen() === SEALED ? SEALED_RANGE : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
     const about = el('p', { className: 'coins-about', hidden: !sealed });
@@ -184,23 +311,25 @@
         return;
       }
       error.hidden = true;
-      if (select.value === SEALED) {
+      if (chosen() === SEALED) {
         document.dispatchEvent(new CustomEvent('sealedin:buy-usdc', { detail: { amount: amount.value.trim() } }));
         return;
       }
       go.disabled = true;
-      await orderView(select.value, usd);
+      await orderView(chosen(), usd);
     }, true);
+    const least = el('p', { className: 'coins-least' });
     const describe = () => {
       const [minUsd, maxUsd] = range();
+      least.hidden = chosen() === SEALED;
+      least.textContent = `Smallest payment: ${picker.entry.minimum} ${picker.entry.symbol}. Less is lost.`;
       amountLabel.textContent = `Amount in USD, ${minUsd} to ${maxUsd}`;
-      go.textContent = select.value === SEALED ? 'Continue' : 'Get the address';
-      if (select.value === SEALED) about.replaceChildren('The key is made inside the enclave: no operator sees it. You pay from a Solana wallet, by QR or wallet link.');
+      go.textContent = chosen() === SEALED ? 'Continue' : 'Get the address';
+      if (chosen() === SEALED) about.replaceChildren('The key is made inside the enclave: no operator sees it. You pay from a Solana wallet, by QR or wallet link.');
       else about.replaceChildren('This coin goes through PayGate.to and a service we run outside the enclave, so we see a key bought this way. One order buys one new key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');
     };
-    select.addEventListener('change', describe);
     describe();
-    show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), select, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
+    show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
   }
 
   async function orderView(ticker, usd) {

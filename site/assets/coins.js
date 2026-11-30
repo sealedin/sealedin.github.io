@@ -25,13 +25,21 @@
   let timer = null;
   let qrLibrary = null;
 
-  // Analytics get the event name and the amount, never the order, the address, the secret or the key.
+  // X conversion events by analytics event name, the same as in buy.js. They carry nothing: no amount, no id.
+  const X_EVENTS = { begin_checkout: 'tw-rjb1j-rjwjl' };
+
+  // Analytics get the event name and the amount, never the order, the address, the secret or the key. The transaction id is a hash of the order id, so it matches nothing at the payment service.
   function track(event, usd, extra = {}) {
     const item = { item_id: 'api_key_coin', item_name: 'API key, other coin', quantity: 1, price: usd };
     try {
       window.gtag?.('event', event, { items: [item], currency: 'USD', value: usd, ...extra });
     } catch {
       // Analytics never gets in the way of a payment.
+    }
+    try {
+      if (X_EVENTS[event]) window.twq?.('event', X_EVENTS[event], {});
+    } catch {
+      // The same holds for the ad pixel.
     }
   }
 
@@ -255,11 +263,14 @@
     }, POLL_SECONDS * 1000);
   }
 
-  function reportOnce(order) {
+  async function reportOnce(order) {
     try {
       if (localStorage.getItem(REPORTED) === order.order) return;
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`sealedin-ga-coin-order-v1 ${order.order}`));
+      const id = Array.from(new Uint8Array(digest).slice(0, 12), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      if (localStorage.getItem(REPORTED) === order.order) return;
       localStorage.setItem(REPORTED, order.order);
-      track('purchase', Number(order.credited_usd) || 0);
+      track('purchase', Number(order.credited_usd) || 0, { transaction_id: id });
     } catch {
       // Without storage a repeat cannot be ruled out, so nothing is sent.
     }

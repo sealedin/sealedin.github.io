@@ -46,3 +46,8 @@ Use the exact id. Prices are on the [models page](/models.md). What is verified,
 - DeepSeek-V4-Flash: `chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE`
 - Qwen3.5-397B: `chutes/Qwen/Qwen3.5-397B-A17B-TEE`
 - Qwen3.8-27B: `chutes/Qwen/Qwen3.8-27B-TEE`
+- GLM-5.3-Flash Uncensored: `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`
+- DeepSeek-V4.1-Flash Uncensored: `chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE`
+- Qwen3.8-27B Uncensored: `chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE`
+- Inkling-2-Mini Uncensored: `chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE`
+- Gemma-4-31B Heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`

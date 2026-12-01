@@ -28,13 +28,18 @@ One order buys one new key and cannot top one up. More: https://sealedin.ai/coin
 
 ## Models, USD per 1M tokens, input / output
 
-chutes/zai-org/GLM-5.2-TEE                      1.25 / 3.95
-chutes/moonshotai/Kimi-K3-TEE                   1.85 / 9.5
-chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE   0.44 / 1.32
-chutes/Qwen/Qwen3.5-397B-A17B-TEE               0.45 / 3
-chutes/Qwen/Qwen3.8-27B-TEE                     0.039 / 1.25
+chutes/zai-org/GLM-5.2-TEE                                 1.25 / 3.95
+chutes/moonshotai/Kimi-K3-TEE                              1.85 / 9.5
+chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE              0.44 / 1.32
+chutes/Qwen/Qwen3.5-397B-A17B-TEE                          0.45 / 3
+chutes/Qwen/Qwen3.8-27B-TEE                                0.039 / 1.25
+chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE              0.12 / 0.45
+chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE   0.25 / 1.07
+chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE               0.039 / 1.25
+chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE        0.1 / 0.4
+chutes/coder3101/gemma-4-31B-it-heretic-TEE                0.12 / 0.37
 
-Prices as of 2026-11-03.
+Prices as of 2026-12-01.
 
 ## Example
 

@@ -11,6 +11,7 @@
 .coins-btn:disabled { opacity: 0.6; cursor: default; }
 .coins-primary { background: #F3D02B; color: #1A1714; border-color: #F3D02B; }
 .coins-error { padding-left: 14px; border-left: 5px solid #F3D02B; }
+.coins-flow .coins-warning { margin-top: 16px; padding: 12px 14px; background: #F3D02B; color: #1A1714; border: 2px solid #1A1714; font-weight: 700; }
 .coins-block { margin-top: 16px; background: #F4F0E7; color: #1A1714; }
 .coins-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 14px; border-bottom: 1px solid #C6A26F; font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
 .coins-bar button { min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: #1A1714; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }

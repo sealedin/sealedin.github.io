@@ -365,12 +365,20 @@
     return '';
   }
 
+  // What a ticker of the service is in words: the coin, and for a token the network it must be sent on.
+  function coinWords(ticker) {
+    const [chain, token] = ticker.includes('/') ? ticker.split('/') : [null, ticker];
+    const symbol = token.toUpperCase();
+    return chain ? `${symbol} on the ${NETWORKS[chain] || chain} network` : symbol;
+  }
+
   async function payView(order, claim) {
     const status = el('p', { className: 'coins-status' }, 'Waiting for the payment. This page checks by itself.');
     const until = new Date(order.expires_at);
     const price = Number.isNaN(until.getTime()) ? '' : ` This price holds until ${until.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}; a later payment is priced when it arrives.`;
     const nodes = [
       el('p', {}, `Send ${order.amount} ${order.ticker} for ${order.usd} USD of credit, in one payment.${price}`),
+      el('p', { className: 'coins-warning' }, `Send only ${coinWords(order.ticker)} to this address. Another coin or another network is not credited and is lost.`),
       copyBlock('Amount', order.amount),
       copyBlock(`Address, ${order.ticker}`, order.address),
     ];

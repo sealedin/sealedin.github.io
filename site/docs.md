@@ -49,7 +49,7 @@ curl https://api.sealedin.ai/v1/catalog
 
 ### POST /v1/keys/buy
 
-Body: `{"amount_usd": 20}`, from 20 to 100, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
+Body: `{"amount_usd": 20}`, from 5 to 100, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
 
 The 200 reply holds `key`, `alias`, `max_budget_usd`, `rpm_limit`, `models` and `transaction`. Credits are USD 1:1 with the USDC paid, not refundable, not withdrawable and not transferable. The transaction layout is in [skill.md](/skill.md).
 
@@ -152,7 +152,7 @@ curl https://api.sealedin.ai/key/info \
 - Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
 - A request body is at most 32 MiB.
 - At most 10 requests run on one key at a time.
-- A purchase is 20 to 100 USD.
+- A purchase is 5 to 100 USD.
 
 ## More
 

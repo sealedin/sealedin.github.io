@@ -7,7 +7,7 @@
     {
       "url": "https://api.sealedin.ai/v1/keys/buy",
       "method": "POST",
-      "description": "A virtual key with credits, 20 to 100 USD. Body: {\"amount_usd\": 20}. Scheme exact, USDC on solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, network fee paid by the gateway."
+      "description": "A virtual key with credits, 5 to 100 USD. Body: {\"amount_usd\": 20}. Scheme exact, USDC on solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, network fee paid by the gateway."
     }
   ],
   "attestation": {

@@ -21,7 +21,7 @@ Read https://sealedin.ai/agents.md and set up SealedIn as the model endpoint.
 
 ### 01 Pay
 
-Pick a coin and an amount. USDC on Solana is the sealed route: 20 to 100 USD, and the key is made inside the enclave, where no operator sees it. Any other coin, Bitcoin, Monero and USDT among them, starts at 5 USD and goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md). Credits never expire. They are not refundable, not withdrawable and not transferable.
+Pick a coin and an amount. USDC on Solana is the sealed route: 5 to 100 USD, and the key is made inside the enclave, where no operator sees it. Any other coin, Bitcoin, Monero and USDT among them, starts at 5 USD and goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md). Credits never expire. They are not refundable, not withdrawable and not transferable.
 
 No coins yet? [Follow us on X and get 10 USD of credit](/bonus.md).
 
@@ -69,7 +69,7 @@ GET  /v1/tls                TLS endorsement
 
 ## Buying a key
 
-POST /v1/keys/buy with {"amount_usd": 20 to 100} answers 402 with an x402 `exact` challenge on Solana: USDC, treasury address, fee payer.
+POST /v1/keys/buy with {"amount_usd": 5 to 100} answers 402 with an x402 `exact` challenge on Solana: USDC, treasury address, fee payer.
 Retry with the signed transaction in PAYMENT-SIGNATURE. The key is in the response after confirmation.
 The same request with an existing key as bearer tops it up.
 This spends the owner's money. Credits are not refundable, not withdrawable and not transferable. Credits never expire.
@@ -363,7 +363,7 @@ curl https://api.sealedin.ai/v1/catalog
 
 ### POST /v1/keys/buy
 
-Body: `{"amount_usd": 20}`, from 20 to 100, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
+Body: `{"amount_usd": 20}`, from 5 to 100, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
 
 The 200 reply holds `key`, `alias`, `max_budget_usd`, `rpm_limit`, `models` and `transaction`. Credits are USD 1:1 with the USDC paid, not refundable, not withdrawable and not transferable. The transaction layout is in [skill.md](/skill.md).
 
@@ -466,7 +466,7 @@ curl https://api.sealedin.ai/key/info \
 - Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
 - A request body is at most 32 MiB.
 - At most 10 requests run on one key at a time.
-- A purchase is 20 to 100 USD.
+- A purchase is 5 to 100 USD.
 
 ## More
 

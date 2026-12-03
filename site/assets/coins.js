@@ -1,24 +1,27 @@
 // The coins page: buy a key with a coin other than USDC on Solana. The payment service (pay.sealedin.ai, outside this repo
 // and outside the enclave) gives an address per order and shows the key to the holder of the order's claim secret once the
 // payment confirms. The secret stays in this browser's storage until the visitor starts over; the key is never stored here.
+// An order can also top up a key the visitor has: only the key's SHA-256 leaves the browser, never the key.
 (() => {
   const PAY = 'https://pay.sealedin.ai';
   const STORE = 'sealedin.coin-order';
   const REPORTED = 'sealedin.reported-coin-order';
   const SITE_MAX_USD = 100;
   const POLL_SECONDS = 20;
-  const FIRST = ['btc', 'xmr', 'zec', 'ltc', 'eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
+  const FIRST = ['btc', 'xmr', 'zec', 'ltc', 'eth', 'base/eth', 'arbitrum/eth', 'optimism/eth', 'linea/eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
   // The picker lists each chain's own coin and the stablecoins. The service takes the forwarder's other tokens too, by its API.
   const NATIVE = new Set(['btc', 'xmr', 'zec', 'ltc', 'eth', 'trx', 'sol/sol', 'ton/gram', 'bep20/bnb', 'avax-c/avax', 'polygon/pol', 'arbitrum/eth', 'base/eth', 'optimism/eth', 'linea/eth', 'monad/mon', 'bera/bera']);
+  // Ether as a token of another chain.
+  const WRAPPED = new Set(['bep20/eth', 'polygon/weth', 'avax-c/weth.e', 'bera/weth', 'sol/weth']);
   const STABLE = new Set(['usdt', 'usdt0', 'usdc', 'dai', 'pyusd', 'usdg', 'usd1', 'eurc', 'tusd', 'usdd', 'musd']);
   // What the picker says for a chain, the coins that are their chain's own (no network is named for them), and the logos in /assets/coins.
   const NETWORKS = { erc20: 'Ethereum', bep20: 'BNB Chain', trc20: 'Tron', sol: 'Solana', ton: 'TON', arbitrum: 'Arbitrum', base: 'Base', optimism: 'Optimism', polygon: 'Polygon', 'avax-c': 'Avalanche', linea: 'Linea', monad: 'Monad', bera: 'Berachain' };
   const HOME = new Set(['sol/sol', 'ton/gram', 'bep20/bnb', 'avax-c/avax', 'polygon/pol', 'monad/mon', 'bera/bera']);
   const LOGOS = new Set(['avax', 'bera', 'bnb', 'btc', 'dai', 'eth', 'eurc', 'ltc', 'mon', 'musd', 'pol', 'pyusd', 'sol', 'ton', 'trx', 'tusd', 'usdc', 'usdd', 'usdt', 'xmr', 'zec']);
-  const LOGO_OF = { usdt0: 'usdt', gram: 'ton' };
+  const LOGO_OF = { usdt0: 'usdt', gram: 'ton', weth: 'eth', 'weth.e': 'eth' };
   // Fuller names where the service gives only the symbol back.
-  const NAMES = { usdt: 'Tether', usdc: 'USD Coin', trx: 'Tron', eth: 'Ethereum', avax: 'Avalanche', pol: 'Polygon' };
-  const listed = (ticker) => NATIVE.has(ticker) || STABLE.has(ticker.split('/')[1]);
+  const NAMES = { usdt: 'Tether', usdc: 'USD Coin', trx: 'Tron', eth: 'Ethereum', avax: 'Avalanche', pol: 'Polygon', weth: 'Wrapped Ether', 'weth.e': 'Wrapped Ether' };
+  const listed = (ticker) => NATIVE.has(ticker) || WRAPPED.has(ticker) || STABLE.has(ticker.split('/')[1]);
   const REQUEST = { credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer' };
 
   const panel = document.getElementById('coins-flow');
@@ -300,6 +303,7 @@
     const range = () => (chosen() === SEALED ? SEALED_RANGE : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
+    const key = el('input', { id: 'coins-key', type: 'password', autocomplete: 'off', spellcheck: false });
     const about = el('p', { className: 'coins-about', hidden: !sealed });
     const error = el('p', { className: 'coins-error', hidden: true });
     error.setAttribute('role', 'alert');
@@ -311,13 +315,20 @@
         error.hidden = false;
         return;
       }
+      const topUp = key.value.trim();
+      if (topUp && !/^sk-[\x21-\x7e]{5,509}$/.test(topUp)) {
+        error.textContent = 'That does not look like a key. Leave the field empty to buy a new key.';
+        error.hidden = false;
+        return;
+      }
       error.hidden = true;
       if (chosen() === SEALED) {
-        document.dispatchEvent(new CustomEvent('sealedin:buy-usdc', { detail: { amount: amount.value.trim() } }));
+        key.value = '';
+        document.dispatchEvent(new CustomEvent('sealedin:buy-usdc', { detail: { amount: amount.value.trim(), key: topUp || null } }));
         return;
       }
       go.disabled = true;
-      const failure = await orderView(chosen(), usd);
+      const failure = await orderView(chosen(), usd, topUp ? await tokenOf(topUp) : null);
       if (!failure) return;
       // The coin and the amount stay as the visitor left them.
       error.textContent = failure;
@@ -335,15 +346,22 @@
       else about.replaceChildren('This coin goes through PayGate.to and a service we run outside the enclave, so we see a key bought this way. One order buys one new key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');
     };
     describe();
-    show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
+    const keyNote = el('p', { className: 'coins-least' }, 'Leave empty to buy a new key. The key stays in this browser: a top-up sends only its SHA-256.');
+    show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, el('label', { htmlFor: 'coins-key' }, 'Key to top up, optional'), key, keyNote, error, el('div', { className: 'coins-actions' }, go));
   }
 
-  // Shows the payment view, or returns the words that say why there is no order.
-  async function orderView(ticker, usd) {
+  // The handle the gateway keeps a key under: its SHA-256 in hex. It names the key to top up without showing it.
+  async function tokenOf(key) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  // Shows the payment view, or returns the words that say why there is no order. A token makes the order a top-up.
+  async function orderView(ticker, usd, token) {
     let order = null;
     let words = 'We could not get an address. Nothing was charged.';
     try {
-      const reply = await request('/pay/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticker, usd }) });
+      const reply = await request('/pay/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(token ? { ticker, usd, top_up: token } : { ticker, usd }) });
       if (reply.status === 201) order = await reply.json();
       else if (reply.status === 429) words = 'Too many orders right now. Try again in a minute.';
       else if (reply.status === 400) {
@@ -377,7 +395,7 @@
     const until = new Date(order.expires_at);
     const price = Number.isNaN(until.getTime()) ? '' : ` This price holds until ${until.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}; a later payment is priced when it arrives.`;
     const nodes = [
-      el('p', {}, `Send ${order.amount} ${order.ticker} for ${order.usd} USD of credit, in one payment.${price}`),
+      el('p', {}, `Send ${order.amount} ${order.ticker} for ${order.usd} USD of credit${order.top_up ? ' on your key' : ''}, in one payment.${price}`),
       el('p', { className: 'coins-warning' }, `Send only ${coinWords(order.ticker)} to this address. Another coin or another network is not credited and is lost.`),
       copyBlock('Amount', order.amount),
       copyBlock(`Address, ${order.ticker}`, order.address),
@@ -424,6 +442,12 @@
       forget();
       chooseView();
     }));
+    if (order.top_up) {
+      if (order.credited_usd > 0) show('Key topped up', el('p', {}, `Paid: ${order.credited_usd} USD of credit added to your key.`), again).focus(QUIET);
+      else show('Paid, not credited', el('p', {}, 'The payment arrived, but nothing was added: it was too small to credit, or the key no longer exists. Write to support with the address you paid.'), again).focus(QUIET);
+      if (order.credited_usd > 0) reportOnce(order);
+      return;
+    }
     if (!order.key) {
       show('Paid, key not shown', el('p', {}, 'The payment arrived, but there is no key to show: it was too small to credit, or the key is no longer kept here. Write to support with the address you paid.'), again).focus(QUIET);
       return;

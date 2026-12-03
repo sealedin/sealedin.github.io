@@ -347,9 +347,12 @@
     if (chosen !== null && canonicalAmount(chosen)) go.click();
   }
 
-  function topupView() {
+  // With a key and an amount already given in the coin picker, the form continues by itself when both are valid.
+  function topupView(prefill, given) {
     const key = keyInput();
     const amount = amountInput();
+    const chosen = typeof prefill === 'string' && typeof given === 'string';
+    if (chosen) [amount.value, key.value] = [prefill, given];
     const error = para('', 'buy-note');
     const go = primary('Continue', () => begin(amount, key, error));
     track('view_item', { topup: true });
@@ -362,6 +365,7 @@
       actions(go, secondary('Back', close)),
     );
     error.hidden = true;
+    if (chosen && canonicalAmount(prefill) && isHeaderSafe(given)) go.click();
   }
 
   function fail(error, text) {
@@ -672,7 +676,12 @@
   // Wiring
 
   buy.addEventListener('click', () => buyView());
-  document.addEventListener('sealedin:buy-usdc', (event) => buyView(String(event.detail?.amount ?? '')));
+  // The coin picker hands over the amount, and the key when the purchase is a top-up of it.
+  document.addEventListener('sealedin:buy-usdc', (event) => {
+    const amount = String(event.detail?.amount ?? '');
+    if (event.detail?.key) topupView(amount, String(event.detail.key));
+    else buyView(amount);
+  });
   buy.disabled = false;
   for (const [id, view] of [
     ['buy-paid', paidView],

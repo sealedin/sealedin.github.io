@@ -21,7 +21,7 @@ Read https://sealedin.ai/agents.md and set up SealedIn as the model endpoint.
 
 ### 01 Pay
 
-Pick a coin and an amount. USDC on Solana is the sealed route: 5 to 100 USD, and the key is made inside the enclave, where no operator sees it. Any other coin, Bitcoin, Monero and USDT among them, starts at 5 USD and goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md). Credits never expire. They are not refundable, not withdrawable and not transferable.
+Pick a coin and an amount. USDC on Solana is the sealed route: 5 to 100 USD, and the key is made inside the enclave, where no operator sees it. Any other coin, Bitcoin, Monero and USDT among them, starts at 5 USD and goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md). Either route also tops up a key you have: paste it under the amount. Credits never expire. They are not refundable, not withdrawable and not transferable.
 
 No coins yet? [Follow us on X and get 10 USD of credit](/bonus.md).
 

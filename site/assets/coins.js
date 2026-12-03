@@ -274,7 +274,7 @@
     return { box, get entry() { return current; } };
   }
 
-  async function chooseView(note = '') {
+  async function chooseView() {
     show('Pick a coin', el('p', {}, 'Loading the list of coins.'));
     let list;
     try {
@@ -301,7 +301,8 @@
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
     const about = el('p', { className: 'coins-about', hidden: !sealed });
-    const error = el('p', { className: 'coins-error', hidden: !note }, note);
+    const error = el('p', { className: 'coins-error', hidden: true });
+    error.setAttribute('role', 'alert');
     const go = button('Continue', async () => {
       const usd = Number(amount.value);
       const [minUsd, maxUsd] = range();
@@ -316,7 +317,12 @@
         return;
       }
       go.disabled = true;
-      await orderView(chosen(), usd);
+      const failure = await orderView(chosen(), usd);
+      if (!failure) return;
+      // The coin and the amount stay as the visitor left them.
+      error.textContent = failure;
+      error.hidden = false;
+      go.disabled = false;
     }, true);
     const least = el('p', { className: 'coins-least' });
     const describe = () => {
@@ -332,6 +338,7 @@
     show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
   }
 
+  // Shows the payment view, or returns the words that say why there is no order.
   async function orderView(ticker, usd) {
     let order = null;
     let words = 'We could not get an address. Nothing was charged.';
@@ -348,15 +355,14 @@
       // The words above hold.
     }
     if (typeof order?.address !== 'string' || typeof order?.claim !== 'string') {
-      await chooseView(words);
-      return;
+      return words;
     }
     if (!save(order)) {
-      await chooseView('This browser does not let the page keep the secret that reads the key, so paying here would lose it. Allow storage for this site, or use another browser.');
-      return;
+      return 'This browser does not let the page keep the secret that reads the key, so paying here would lose it. Allow storage for this site, or use another browser.';
     }
     track('begin_checkout', order.usd);
     await payView(order, order.claim);
+    return '';
   }
 
   async function payView(order, claim) {

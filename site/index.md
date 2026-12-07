@@ -66,6 +66,8 @@ No email, no sign-up, no password. You pay and get a key. The key is all there i
 
 No prompt and no answer is ever stored. What stays is the bill: spend per key.
 
+Do not take our word for it. [What is verified, and what is not](/trust.md)
+
 ## Against the usual routes.
 
 | | SealedIn | Plain routers, OpenRouter and alike | Model vendors, OpenAI and alike |
@@ -103,17 +105,3 @@ claude
 ```
 
 [Claude Code, Cursor and other clients](/claude-code.md)
-
-## Do not trust us. Check.
-
-You talk to one endpoint. It is an enclave, sealed hardware that proves what code it runs, and it checks the enclaves that run the models. Your prompt is encrypted on the way and opened only inside those two.
-
-1. You check the gateway. TDX quote and TLS endorsement: you are talking to the enclave, not to a proxy in front of it.
-
-2. The gateway checks each GPU. CPU and GPU attestation and key binding, before use and every 15 minutes.
-
-- [The source is open](https://github.com/sealedin): rebuild the image and compare its measurement with the one the enclave reports.
-- TLS ends inside the enclave, and the enclave endorses the certificate you are connected to.
-- We see spend and balance per key, not your requests.
-
-[What is verified, and what is not](/trust.md)

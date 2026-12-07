@@ -261,7 +261,7 @@
       "BuyRequest": {
         "type": "object",
         "required": ["amount_usd"],
-        "properties": {"amount_usd": {"type": "number", "minimum": 5, "maximum": 100, "description": "At most six decimals"}}
+        "properties": {"amount_usd": {"type": "number", "minimum": 5, "maximum": 500, "description": "At most six decimals"}}
       },
       "PaymentRequired": {
         "type": "object",

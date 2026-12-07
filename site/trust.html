@@ -43,10 +43,10 @@ twq('config','rjb1j');
     <a href="/#buy" style="background: #F3D02B; border: 2px solid #1A1714; padding: 10px 16px; text-decoration: none">Get a key</a>
   </header>
   <main style="max-width: 820px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 16px; font-size: 17px; line-height: 1.55">
-    <h1 style="margin: 0; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Contents declared.</h1>
+    <h1 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Contents declared.</h1>
     <p style="margin: 18px 0 0">How SealedIn checks attested LLM inference: what we can see, what is verified, and what is not.</p>
 
-    <h2 style="margin: 48px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Two checks. One endpoint.</h2>
+    <h2 style="margin: 48px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Two checks. One endpoint.</h2>
     <p style="margin: 0">You talk to one endpoint. It is an enclave that checks other enclaves. An enclave is sealed hardware that can prove what code it runs.</p>
     <div class="scheme" role="img" aria-label="Your client checks the attestation of the gateway enclave. The gateway enclave checks the attestation of each GPU enclave that runs a model. Your prompt is encrypted on the way and opened only inside those two enclaves.">
       <div class="sch-wide">
@@ -86,10 +86,10 @@ twq('config','rjb1j');
       <li><strong>The gateway checks the GPUs.</strong> Before it uses a model instance, it verifies the CPU attestation, the GPU attestation and the key binding, then rechecks every 15 minutes and encrypts each request to that instance. This runs inside the code you measured in the first check. Your prompt is encrypted on the way and opened only inside those two enclaves.</li>
     </ol>
 
-    <h2 style="margin: 48px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What we can see</h2>
+    <h2 style="margin: 48px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What we can see</h2>
     <p style="margin: 0">Spend and balance per key. That is what billing needs from us. Model, token counts and timing are recorded inside the enclave and no route exposes them, per request or per prompt. Our hosting provider sees your IP address and the size and timing of encrypted traffic. Payments are public on Solana.</p>
 
-    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What is verified</h2>
+    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What is verified</h2>
     <ul style="margin: 0; padding-left: 22px">
       <li style="margin-bottom: 8px"><a href="https://github.com/sealedin">The source is open</a>: anyone can rebuild the image and compare its measurement with the one the enclave reports.</li>
       <li style="margin-bottom: 8px">TLS terminates inside our Intel TDX enclave, and the enclave endorses the certificate.</li>
@@ -98,15 +98,15 @@ twq('config','rjb1j');
       <li>Prices come from a catalog signed by the enclave.</li>
     </ul>
 
-    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What cannot be verified</h2>
+    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What cannot be verified</h2>
     <ul style="margin: 0; padding-left: 22px">
       <li>The check of the upstream cannot prove which weights ran, or what the upstream did with the prompt.</li>
     </ul>
 
-    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Security model</h2>
+    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Security model</h2>
     <p style="margin: 0">We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstream today is Chutes.</p>
 
-    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Out of scope</h2>
+    <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Out of scope</h2>
     <p style="margin: 0">Physical attacks on the hardware, side channels and compromise of the hardware vendors.</p>
   </main>
   <footer style="padding: 24px clamp(16px, 4.4vw, 64px); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">

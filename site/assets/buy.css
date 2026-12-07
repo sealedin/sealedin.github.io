@@ -2,7 +2,7 @@
 #buy-flow { margin-top: 44px; padding: clamp(16px, 3vw, 32px); border: 2px solid #1A1714; min-width: 0; }
 #buy-flow[hidden], #buy-flow [hidden], #buy-start[hidden] { display: none !important; }
 #buy-flow:focus, #buy-flow h3:focus { outline: none; }
-#buy-flow h3 { margin: 0; font: 900 32px/1.1 'Big Shoulders Stencil', sans-serif; text-transform: uppercase; }
+#buy-flow h3 { margin: 0; font: 900 32px/1.1 'Big Shoulders', sans-serif; text-transform: uppercase; }
 #buy-flow p { margin: 14px 0 0; font-size: 17px; line-height: 1.55; max-width: 62ch; }
 #buy-flow label { display: block; margin-top: 20px; font: 700 16px 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 #buy-flow input { display: block; width: 100%; max-width: 420px; min-height: 52px; margin-top: 8px; padding: 0 14px; box-sizing: border-box; background: #fff; color: #1A1714; border: 2px solid #1A1714; border-radius: 0; font: 400 16px 'IBM Plex Mono', monospace; }

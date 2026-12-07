@@ -14,7 +14,7 @@ Version 1. Canonical copy: https://sealedin.ai/skill.md. Beta: some things may n
 
 ## Limits the owner sets
 
-The amount to spend and the allowed models come from the owner. If none were given, stop and ask. A purchase is 5 to 100 USD and is not refundable, not withdrawable and not transferable. A price above the owner's limit is a stop, not a reason to look for a workaround.
+The amount to spend and the allowed models come from the owner. If none were given, stop and ask. A purchase is 5 to 500 USD and is not refundable, not withdrawable and not transferable. A price above the owner's limit is a stop, not a reason to look for a workaround.
 
 ## Steps
 

@@ -5,7 +5,6 @@
   const PAY = 'https://pay.sealedin.ai';
   const STORE = 'sealedin.coin-order';
   const REPORTED = 'sealedin.reported-coin-order';
-  const SITE_MAX_USD = 100;
   const POLL_SECONDS = 20;
   const FIRST = ['btc', 'xmr', 'zec', 'ltc', 'eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
   // The picker lists each chain's own coin and the stablecoins. The service takes the forwarder's other tokens too, by its API.
@@ -26,7 +25,7 @@
   // On the home page the same picker leads: USDC on Solana is handed to buy.js, which buys inside the enclave.
   const sealed = document.getElementById('buy-key');
   const SEALED = 'sealed';
-  const SEALED_RANGE = [5, 100];
+  const SEALED_RANGE = [5, 500];
   const HEADING = panel.dataset.heading || 'h2';
   const QUIET = { preventScroll: Boolean(sealed) };
   let timer = null;
@@ -296,7 +295,7 @@
     if (sealed) entries.unshift({ value: SEALED, symbol: 'USDC', label: 'Solana, sealed', icon: 'usdc', popular: true, words: 'usdc usd coin solana sealed' });
     const picker = coinPicker(entries, () => describe());
     const chosen = () => picker.entry.value;
-    const coinRange = [Number(list.min_usd) || 5, Math.min(Number(list.max_usd) || SITE_MAX_USD, SITE_MAX_USD)];
+    const coinRange = [Number(list.min_usd) || 5, Number(list.max_usd) || 500];
     const range = () => (chosen() === SEALED ? SEALED_RANGE : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
@@ -326,10 +325,10 @@
     }, true);
     const least = el('p', { className: 'coins-least' });
     const describe = () => {
-      const [minUsd, maxUsd] = range();
+      const [minUsd] = range();
       least.hidden = chosen() === SEALED;
       least.textContent = `Smallest payment: ${picker.entry.minimum} ${picker.entry.symbol}. Less is lost.`;
-      amountLabel.textContent = `Amount in USD, ${minUsd} to ${maxUsd}`;
+      amountLabel.textContent = `Amount in USD, from ${minUsd}`;
       go.textContent = chosen() === SEALED ? 'Continue' : 'Get the address';
       if (chosen() === SEALED) about.replaceChildren('The key is made inside the enclave: no operator sees it. You pay from a Solana wallet, by QR or wallet link.');
       else about.replaceChildren('This coin goes through PayGate.to and a service we run outside the enclave, so we see a key bought this way. One order buys one new key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');

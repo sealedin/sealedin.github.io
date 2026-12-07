@@ -41,8 +41,8 @@ twq('config','rjb1j');
 <div style="font-family: 'Archivo', sans-serif; color: #F4F0E7; background: #1A1714; overflow-x: hidden">
   <main style="max-width: 980px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) 16px; font-size: 19px; line-height: 1.55">
     <a href="/" style="font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 30px; text-decoration: none; text-transform: uppercase; color: #F4F0E7">SealedIn</a>
-    <h1 style="margin: 32px 0 0; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Any coin <span style="color: #F3D02B">aboard.</span></h1>
-    <p style="margin: 28px 0 0; max-width: 720px">No USDC on Solana? Buy a key with Bitcoin, Monero, USDT on Tron or another coin from the list. No account. Choose 5 to 100 USD; a coin whose own minimum is worth more needs more, and the list shows each minimum.</p>
+    <h1 style="margin: 32px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Any coin <span style="color: #F3D02B">aboard.</span></h1>
+    <p style="margin: 28px 0 0; max-width: 720px">No USDC on Solana? Buy a key with Bitcoin, Monero, USDT on Tron or another coin from the list. No account. Choose 5 USD or more; a coin whose own minimum is worth more needs more, and the list shows each minimum.</p>
     <ol style="margin: 28px 0 0; padding-left: 28px; max-width: 720px">
       <li style="margin-bottom: 10px">Pick a coin and an amount. You get an address and the amount to send, priced for one hour.</li>
       <li style="margin-bottom: 10px">Send the coin from any wallet or exchange. Send less and the key is smaller, send more and it is larger. A later payment is priced when it arrives.</li>
@@ -50,7 +50,7 @@ twq('config','rjb1j');
     </ol>
     <div id="coins-flow" class="coins-flow" tabindex="-1"><p>This page needs JavaScript to ask for an address. Without it, and for agents, the calls are below.</p></div>
     <p style="margin: 28px 0 0; max-width: 720px">Read before you pay. This route is run by us, the operator, outside the enclave, so we see a key bought here. A key bought with USDC on Solana on <a href="/#buy">the home page</a> is derived inside the enclave and no operator sees it. The coins pass through PayGate.to, a forwarder that sends them on to us and tells us of the payment; we credit what it reports. One order buys one new key and cannot top up a key you have. Pay each address once: a second payment to it is credited by hand, through <a href="/support">support</a>. A payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.</p>
-    <h2 style="margin: 48px 0 0; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Without a browser</h2>
+    <h2 style="margin: 48px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Without a browser</h2>
     <p style="margin: 14px 0 0; max-width: 720px">The service is at <code>https://pay.sealedin.ai</code>.</p>
     <pre style="margin: 16px 0 0; padding: 14px; max-width: 980px; box-sizing: border-box; background: #F4F0E7; color: #1A1714; font: 400 14px/1.7 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">GET  /pay/coins                      coins on offer, each with the smallest payment that is forwarded, and the USD range
 POST /pay/orders                     {"ticker": "xmr", "usd": 20} -&gt; 201 {order, claim, address, amount, expires_at, status}

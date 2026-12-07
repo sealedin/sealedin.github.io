@@ -8,6 +8,8 @@ Ten open models in sealed hardware, five of them uncensored. Your prompts are op
 
 [Get your API key](#three-steps-then-it-runs)
 
+[Try free: 10 USD for a follow on X](/bonus.md)
+
 Freight prepaid: any coin, no account.
 
 Got an agent? Hand it this:
@@ -83,7 +85,7 @@ Do not take our word for it. [What is verified, and what is not](/trust.md)
 
 ### 01 Pay
 
-Pick a coin and an amount. USDC on Solana is the sealed route, from 5 USD, and the key is made inside the enclave, where no operator sees it. Any other coin, Bitcoin, Monero and USDT among them, starts at 5 USD and goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md). Credits never expire. They are not refundable, not withdrawable and not transferable.
+Pick a coin and an amount, from 5 USD. Credits never expire and are not refundable.
 
 No coins yet? [Follow us on X and get 10 USD of credit](/bonus.md).
 

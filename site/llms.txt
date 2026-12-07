@@ -16,5 +16,6 @@
 ## About
 - [Trust](https://sealedin.ai/trust.md): what is verified and what is not
 - [Terms](https://sealedin.ai/terms.md)
+- [Privacy](https://sealedin.ai/privacy.md)
 - [Support](https://sealedin.ai/support.md)
 - [All pages as one file](https://sealedin.ai/llms-full.txt)

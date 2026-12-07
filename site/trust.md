@@ -16,7 +16,7 @@ Your client checks the gateway (TDX quote and TLS endorsement). The gateway, in 
 
 ## What we can see
 
-Spend and balance per key. That is what billing needs from us. Model, token counts and timing are recorded inside the enclave and no route exposes them, per request or per prompt. Our hosting provider sees your IP address and the size and timing of encrypted traffic. Payments are public on Solana.
+Spend and balance per key. That is what billing needs from us. Model, token counts and timing are recorded inside the enclave and no route exposes them, per request or per prompt. Our hosting provider sees your IP address and the size and timing of encrypted traffic. Payments are as public as their chain: USDC on Solana and Bitcoin are public, Monero is not.
 
 ## What is verified
 

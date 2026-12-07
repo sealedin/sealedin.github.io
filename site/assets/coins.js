@@ -6,7 +6,7 @@
   const STORE = 'sealedin.coin-order';
   const REPORTED = 'sealedin.reported-coin-order';
   const POLL_SECONDS = 20;
-  const FIRST = ['btc', 'xmr', 'zec', 'ltc', 'eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
+  const FIRST = ['xmr', 'btc', 'zec', 'ltc', 'eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
   // The picker lists each chain's own coin and the stablecoins. The service takes the forwarder's other tokens too, by its API.
   const NATIVE = new Set(['btc', 'xmr', 'zec', 'ltc', 'eth', 'trx', 'sol/sol', 'ton/gram', 'bep20/bnb', 'avax-c/avax', 'polygon/pol', 'arbitrum/eth', 'base/eth', 'optimism/eth', 'linea/eth', 'monad/mon', 'bera/bera']);
   const STABLE = new Set(['usdt', 'usdt0', 'usdc', 'dai', 'pyusd', 'usdg', 'usd1', 'eurc', 'tusd', 'usdd', 'musd']);
@@ -292,10 +292,11 @@
     }
     const coins = list.coins.toSorted((a, b) => rank(a.ticker) - rank(b.ticker) || a.ticker.localeCompare(b.ticker));
     const entries = coins.map(entryOf);
-    if (sealed) entries.unshift({ value: SEALED, symbol: 'USDC', label: 'Solana, sealed', icon: 'usdc', popular: true, words: 'usdc usd coin solana sealed' });
+    // Monero leads; the sealed route comes right after it.
+    if (sealed) entries.splice(entries.length && entries[0].value === 'xmr' ? 1 : 0, 0, { value: SEALED, symbol: 'USDC', label: 'Solana, sealed', icon: 'usdc', popular: true, words: 'usdc usd coin solana sealed' });
     const picker = coinPicker(entries, () => describe());
     const chosen = () => picker.entry.value;
-    const coinRange = [Number(list.min_usd) || 5, Number(list.max_usd) || 500];
+    const coinRange = [Number(list.min_usd) || 5, Number(list.max_usd) || Infinity];
     const range = () => (chosen() === SEALED ? SEALED_RANGE : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
@@ -306,7 +307,7 @@
       const usd = Number(amount.value);
       const [minUsd, maxUsd] = range();
       if (!(usd >= minUsd && usd <= maxUsd)) {
-        error.textContent = `Choose ${minUsd} to ${maxUsd} USD.`;
+        error.textContent = Number.isFinite(maxUsd) ? `Choose ${minUsd} to ${maxUsd} USD.` : `Choose ${minUsd} USD or more.`;
         error.hidden = false;
         return;
       }

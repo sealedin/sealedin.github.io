@@ -6,8 +6,7 @@ Sealed at origin. Opened at destination. Not in between.
 
 Ten open models in sealed hardware, five of them uncensored. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
 
-- [I'm a human](#three-steps-then-it-runs)
-- [I'm an agent](/agents.md)
+[Get your API key](#three-steps-then-it-runs)
 
 Freight prepaid: any coin, no account.
 
@@ -43,6 +42,8 @@ USD per million tokens, input / output.
 
 Every model runs on an attested GPU in sealed hardware. [Model ids and the signed price sheet](/models.md)
 
+[Try in chat](https://oniongpt.xyz/)
+
 ## No name. No logs. No filter.
 
 ### Private
@@ -64,6 +65,17 @@ No email, no sign-up, no password. You pay and get a key. The key is all there i
 ### Zero data retention
 
 No prompt and no answer is ever stored. What stays is the bill: spend per key.
+
+## Against the usual routes.
+
+| | SealedIn | Plain routers, OpenRouter and alike | Model vendors, OpenAI and alike |
+|---|---|---|---|
+| Account | None | Email or a login | Email, often a phone |
+| Payment | Any coin, Monero included. No name | Card; some take crypto | Card |
+| Who can read your prompt | Only the sealed hardware that runs it | The router and every provider behind it | The vendor |
+| What is kept | Spend per key | Whatever their policy says | Whatever their policy says, 30 days or more |
+| Filter | None of ours. Five uncensored models | The provider's moderation | The vendor's rules |
+| Proof | Attestation you check yourself, open source | A privacy policy | A privacy policy |
 
 ## Three steps. Then it runs.
 

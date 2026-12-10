@@ -652,6 +652,28 @@ An LLM API router gives an application one interface for calling multiple langua
 
 For developers building chat products, coding tools or agents, the useful question is not how many model names a router lists. It is whether the router preserves the behavior, cost controls and data boundaries your application needs.
 
+## Field diagram
+
+A shared API, a deliberate model choice.
+
+### 1. Your application
+
+Keep task selection, output limits and retry policy in your application.
+
+Check: One client can serve several tested workloads.
+
+### 2. The router
+
+Send a request to one API endpoint and select an exact catalog model ID.
+
+Check: A common endpoint does not imply automatic fallback.
+
+### 3. The model
+
+Evaluate each model on the same tasks before switching traffic.
+
+Check: Compare correctness, latency and total task cost.
+
 ## Router, gateway and provider: what changes?
 
 A model provider operates or exposes inference. A gateway sits between your application and an inference service. A router decides where a request goes. One product can perform all three roles, but the terms alone do not describe its features.
@@ -708,6 +730,28 @@ Choose a model, read the API reference and test your workload with a small credi
 An OpenAI-compatible API router can let you reuse the chat request format your application already understands. The usual integration changes are the base URL, API key and model ID. The important work comes afterward: checking that the new model and endpoint handle your actual requests correctly.
 
 This walkthrough uses SealedIn's documented Chat Completions endpoint. It does not require the OpenAI SDK and does not assume that unrelated OpenAI endpoints are supported.
+
+## Field diagram
+
+Three settings. One integration to verify.
+
+### 1. Base URL
+
+Use https://api.sealedin.ai/v1 when your client appends /chat/completions.
+
+Check: Avoid accidentally joining /v1 twice.
+
+### 2. API key
+
+Load SEALEDIN_KEY from your server or local secret store.
+
+Check: Never embed a real API key in public browser code.
+
+### 3. Model ID
+
+Copy the complete ID from the current catalog and send a small streaming request.
+
+Check: Request compatibility still needs model-specific testing.
 
 ## Start with the endpoint and catalog
 
@@ -783,6 +827,28 @@ An uncensored LLM API exposes a language model intended to refuse fewer requests
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
 
+## Field diagram
+
+Behavior, capability and privacy are separate checks.
+
+### 1. Behavior
+
+Compare refusal frequency on the same legitimate application tasks.
+
+Check: A response is not automatically a successful result.
+
+### 2. Capability
+
+Check the actual output against tests, source data or a clear rubric.
+
+Check: Track factual errors separately from refusals.
+
+### 3. Privacy
+
+Review the full data path, retention policy and verification boundaries.
+
+Check: Uncensored describes behavior, not data access.
+
 ## Separate the model from the API service
 
 A model's behavior comes from its training, adjustments and runtime instructions. The API service adds another layer: request handling, authentication, rate limits and potentially its own filtering or transformations. Ask about both rather than treating an uncensored model name as a complete description of the service.
@@ -840,6 +906,28 @@ Choosing an uncensored LLM API by a few impressive answers is unreliable. A smal
 
 The goal is to select a model for a workload. It is not to maximize the number of prompts that receive any answer.
 
+## Field diagram
+
+Cost per accepted result, not just cost per token.
+
+### 1. Task set
+
+Use representative examples with synthetic data and fixed settings.
+
+Check: Record the model ID, prompt, output limit and date.
+
+### 2. Rubric
+
+Score refusal, correctness and task completion separately.
+
+Check: Use isolated tests for code and mocked tools for agents.
+
+### 3. Result
+
+Divide total evaluation spend, including retries, by accepted results.
+
+Check: Keep latency and task success visible beside cost.
+
 ## Build a task set from your product
 
 Start with 30 to 50 representative examples if that fits your time and budget. This is a practical starting point, not a statistical guarantee. Include routine requests, difficult but valid requests and incomplete inputs that should lead to a clarification rather than an invented answer.
@@ -870,6 +958,10 @@ Use a simple rubric your team can apply consistently. For a structured task, tha
 Calculate total evaluation spend divided by the number of accepted results. Include paid retries and follow-up corrections. This measure is more informative than input price alone when one model produces long answers or needs several attempts.
 
 Also measure time to first useful output and time to task completion. For a streaming chat, early text may improve the experience. For an agent, an early sentence matters less than completing the correct sequence of steps. Keep these measurements separate.
+
+### What does one useful result cost?
+
+Total spend ÷ accepted results. For example, $10 of total evaluation spend divided by 25 accepted results is $0.40 per accepted result. Include paid retries. These are illustrative inputs, not SealedIn prices. The HTML article includes a calculator that runs on your device.
 
 ## Add an operational test
 
@@ -903,6 +995,28 @@ Choose a model, read the API reference and test your workload with a small credi
 A private AI API router should be evaluated by who can access a request at each stage, not by whether the website uses the word private. The path can include your application, a gateway, a model provider, logging systems and external tools. A privacy promise about one stage does not automatically cover the others.
 
 For teams choosing an LLM API, the first step is to describe the data they will send and the access they need to prevent. That makes technical claims easier to test and policy questions easier to ask.
+
+## Field diagram
+
+Review each place where a prompt can be read.
+
+### 1. Your application
+
+Your client, logs and external tools need their own data controls.
+
+Check: A private endpoint cannot protect a copy in your application logs.
+
+### 2. Gateway
+
+SealedIn documents a gateway running in Intel TDX. Verify its evidence and connection binding.
+
+Check: HTTPS alone does not establish server-side confidentiality.
+
+### 3. Inference
+
+The gateway checks upstream attestation before using an instance.
+
+Check: The check does not prove which weights ran or what happened to the prompt.
 
 ## Map where plaintext exists
 
@@ -962,6 +1076,28 @@ Choose a model, read the API reference and test your workload with a small credi
 Remote attestation can provide evidence about the environment running a service. For a private AI API router, the useful question is how that evidence is connected to the software you expect and to the network connection receiving your request.
 
 An attestation endpoint is not a privacy guarantee on its own. You need to understand the measurements, the identity being bound and the limitations of the verification procedure.
+
+## Field diagram
+
+Downloading a quote is only the first step.
+
+### 1. Evidence
+
+Retrieve the gateway quote and TLS endorsement from the public API.
+
+Check: An HTTP 200 response is not a completed verification.
+
+### 2. Identity
+
+Validate signatures, measurements, key binding and freshness against your accepted build.
+
+Check: Review the current gateway verification procedure.
+
+### 3. Connection
+
+Match the endorsement to the certificate of the connection carrying your request.
+
+Check: If required checks fail, do not silently use an unverified route.
 
 ## The two checks in SealedIn's design
 

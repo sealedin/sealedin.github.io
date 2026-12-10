@@ -6,6 +6,28 @@ An uncensored LLM API exposes a language model intended to refuse fewer requests
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
 
+## Field diagram
+
+Behavior, capability and privacy are separate checks.
+
+### 1. Behavior
+
+Compare refusal frequency on the same legitimate application tasks.
+
+Check: A response is not automatically a successful result.
+
+### 2. Capability
+
+Check the actual output against tests, source data or a clear rubric.
+
+Check: Track factual errors separately from refusals.
+
+### 3. Privacy
+
+Review the full data path, retention policy and verification boundaries.
+
+Check: Uncensored describes behavior, not data access.
+
 ## Separate the model from the API service
 
 A model's behavior comes from its training, adjustments and runtime instructions. The API service adds another layer: request handling, authentication, rate limits and potentially its own filtering or transformations. Ask about both rather than treating an uncensored model name as a complete description of the service.

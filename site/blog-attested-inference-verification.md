@@ -6,6 +6,28 @@ Remote attestation can provide evidence about the environment running a service.
 
 An attestation endpoint is not a privacy guarantee on its own. You need to understand the measurements, the identity being bound and the limitations of the verification procedure.
 
+## Field diagram
+
+Downloading a quote is only the first step.
+
+### 1. Evidence
+
+Retrieve the gateway quote and TLS endorsement from the public API.
+
+Check: An HTTP 200 response is not a completed verification.
+
+### 2. Identity
+
+Validate signatures, measurements, key binding and freshness against your accepted build.
+
+Check: Review the current gateway verification procedure.
+
+### 3. Connection
+
+Match the endorsement to the certificate of the connection carrying your request.
+
+Check: If required checks fail, do not silently use an unverified route.
+
 ## The two checks in SealedIn's design
 
 SealedIn documents two stages: your client checks the gateway, and the gateway checks the upstream GPU instances. The gateway runs in an Intel TDX environment. The upstream checks run inside that measured gateway code.

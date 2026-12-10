@@ -6,6 +6,28 @@ An OpenAI-compatible API router can let you reuse the chat request format your a
 
 This walkthrough uses SealedIn's documented Chat Completions endpoint. It does not require the OpenAI SDK and does not assume that unrelated OpenAI endpoints are supported.
 
+## Field diagram
+
+Three settings. One integration to verify.
+
+### 1. Base URL
+
+Use https://api.sealedin.ai/v1 when your client appends /chat/completions.
+
+Check: Avoid accidentally joining /v1 twice.
+
+### 2. API key
+
+Load SEALEDIN_KEY from your server or local secret store.
+
+Check: Never embed a real API key in public browser code.
+
+### 3. Model ID
+
+Copy the complete ID from the current catalog and send a small streaming request.
+
+Check: Request compatibility still needs model-specific testing.
+
 ## Start with the endpoint and catalog
 
 The API host is `https://api.sealedin.ai`. OpenAI-compatible clients normally expect `https://api.sealedin.ai/v1` as their base URL, while the full chat URL ends in `/v1/chat/completions`. Check how your client joins paths so you do not accidentally produce `/v1/v1/chat/completions`.

@@ -6,6 +6,28 @@ Choosing an uncensored LLM API by a few impressive answers is unreliable. A smal
 
 The goal is to select a model for a workload. It is not to maximize the number of prompts that receive any answer.
 
+## Field diagram
+
+Cost per accepted result, not just cost per token.
+
+### 1. Task set
+
+Use representative examples with synthetic data and fixed settings.
+
+Check: Record the model ID, prompt, output limit and date.
+
+### 2. Rubric
+
+Score refusal, correctness and task completion separately.
+
+Check: Use isolated tests for code and mocked tools for agents.
+
+### 3. Result
+
+Divide total evaluation spend, including retries, by accepted results.
+
+Check: Keep latency and task success visible beside cost.
+
 ## Build a task set from your product
 
 Start with 30 to 50 representative examples if that fits your time and budget. This is a practical starting point, not a statistical guarantee. Include routine requests, difficult but valid requests and incomplete inputs that should lead to a clarification rather than an invented answer.
@@ -36,6 +58,10 @@ Use a simple rubric your team can apply consistently. For a structured task, tha
 Calculate total evaluation spend divided by the number of accepted results. Include paid retries and follow-up corrections. This measure is more informative than input price alone when one model produces long answers or needs several attempts.
 
 Also measure time to first useful output and time to task completion. For a streaming chat, early text may improve the experience. For an agent, an early sentence matters less than completing the correct sequence of steps. Keep these measurements separate.
+
+### What does one useful result cost?
+
+Total spend ÷ accepted results. For example, $10 of total evaluation spend divided by 25 accepted results is $0.40 per accepted result. Include paid retries. These are illustrative inputs, not SealedIn prices. The HTML article includes a calculator that runs on your device.
 
 ## Add an operational test
 

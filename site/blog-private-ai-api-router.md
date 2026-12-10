@@ -6,6 +6,28 @@ A private AI API router should be evaluated by who can access a request at each 
 
 For teams choosing an LLM API, the first step is to describe the data they will send and the access they need to prevent. That makes technical claims easier to test and policy questions easier to ask.
 
+## Field diagram
+
+Review each place where a prompt can be read.
+
+### 1. Your application
+
+Your client, logs and external tools need their own data controls.
+
+Check: A private endpoint cannot protect a copy in your application logs.
+
+### 2. Gateway
+
+SealedIn documents a gateway running in Intel TDX. Verify its evidence and connection binding.
+
+Check: HTTPS alone does not establish server-side confidentiality.
+
+### 3. Inference
+
+The gateway checks upstream attestation before using an instance.
+
+Check: The check does not prove which weights ran or what happened to the prompt.
+
 ## Map where plaintext exists
 
 Draw the path from the user's input to the final response. Mark where TLS connections end, where requests are decrypted and whether copies can enter logs or traces. Include browser extensions, analytics, error reporting and agent tools in the application you operate.

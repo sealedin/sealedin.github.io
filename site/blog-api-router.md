@@ -6,6 +6,28 @@ An LLM API router gives an application one interface for calling multiple langua
 
 For developers building chat products, coding tools or agents, the useful question is not how many model names a router lists. It is whether the router preserves the behavior, cost controls and data boundaries your application needs.
 
+## Field diagram
+
+A shared API, a deliberate model choice.
+
+### 1. Your application
+
+Keep task selection, output limits and retry policy in your application.
+
+Check: One client can serve several tested workloads.
+
+### 2. The router
+
+Send a request to one API endpoint and select an exact catalog model ID.
+
+Check: A common endpoint does not imply automatic fallback.
+
+### 3. The model
+
+Evaluate each model on the same tasks before switching traffic.
+
+Check: Compare correctness, latency and total task cost.
+
 ## Router, gateway and provider: what changes?
 
 A model provider operates or exposes inference. A gateway sits between your application and an inference service. A router decides where a request goes. One product can perform all three roles, but the terms alone do not describe its features.

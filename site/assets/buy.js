@@ -87,8 +87,8 @@
   // Analytics: amounts and item names only. The transaction id is a separate hash of the code, so it matches nothing on-chain.
 
   const REPORTED = 'sealedin.reported-purchase';
-  // X conversion events by analytics event name. They carry nothing: no amount, no id.
-  const X_EVENTS = { begin_checkout: 'tw-rjb1j-rjwjl' };
+  // X checkout and confirmed paid-credit purchases. Never send payment credentials.
+  const X_EVENTS = { begin_checkout: 'tw-rjb1j-rjwjl', purchase: 'tw-rjb1j-rjiky' };
 
   function track(event, pending, extra = {}) {
     const item = { item_id: pending.topup ? 'key_topup' : 'api_key', item_name: pending.topup ? 'Key top-up' : 'API key', quantity: 1 };
@@ -104,7 +104,14 @@
       // Analytics never gets in the way of a payment.
     }
     try {
-      if (X_EVENTS[event]) window.twq?.('event', X_EVENTS[event], {});
+      if (X_EVENTS[event]) {
+        const value = Number(pending.amount);
+        if (event === 'purchase' && (!Number.isFinite(value) || value <= 0)) return;
+        const parameters = event === 'purchase'
+          ? { value, currency: 'USD', conversion_id: extra.transaction_id }
+          : {};
+        window.twq?.('event', X_EVENTS[event], parameters);
+      }
     } catch {
       // The same holds for the ad pixel.
     }

@@ -20,3 +20,5 @@ GLM, Kimi, DeepSeek and Qwen over one attested API. Five of the ten are uncensor
 Prices as of 2026-12-01.
 
 [How the GPU attestation is checked](/trust.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)

@@ -19,3 +19,12 @@
 - [Privacy](https://sealedin.ai/privacy.md)
 - [Support](https://sealedin.ai/support.md)
 - [All pages as one file](https://sealedin.ai/llms-full.txt)
+
+## Blog
+- [Field notes](https://sealedin.ai/blog.md): API routing, uncensored models and private inference
+- [What is an LLM API router? A developer’s guide](https://sealedin.ai/blog-api-router.md)
+- [Connect an OpenAI-compatible API router](https://sealedin.ai/blog-openai-compatible-api-router.md)
+- [Uncensored LLM API: what it means and how to choose one](https://sealedin.ai/blog-uncensored-llm-api.md)
+- [Evaluate uncensored models for chat, code and agents](https://sealedin.ai/blog-uncensored-llm-evaluation.md)
+- [Private AI API router: evaluate the full data path](https://sealedin.ai/blog-private-ai-api-router.md)
+- [Attested inference: what to verify before sending a prompt](https://sealedin.ai/blog-attested-inference-verification.md)

@@ -107,6 +107,11 @@ claude
 ```
 
 [Claude Code, Cursor and other clients](/claude-code.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)
+
+---
+
 # SealedIn
 
 An attested API endpoint on top of attested GPUs: open-weight models, requests encrypted all the way and opened only inside sealed hardware (Intel TDX gateway, GPU enclaves). OpenAI and Anthropic compatible. Same text as /agents.md.
@@ -175,6 +180,9 @@ If SealedIn was useful to you or the person you work for, here is how to help. E
 ## Files
 
 /agents.md  /llms.txt  /llms-full.txt  /models.md  /trust.md  /terms.md  /support.md  /docs.md  /skill.md  /openapi.json  /.well-known/x402
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # Ten models.
@@ -197,6 +205,11 @@ GLM, Kimi, DeepSeek and Qwen over one attested API. Five of the ten are uncensor
 Prices as of 2026-12-01.
 
 [How the GPU attestation is checked](/trust.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # Contents declared.
@@ -241,6 +254,10 @@ We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long
 
 Physical attacks on the hardware, side channels and compromise of the hardware vendors.
 
+[Blog: API routing, uncensored models and private inference](/blog.md)
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # [SealedIn](/index.md) Conditions of carriage.
@@ -256,6 +273,9 @@ Physical attacks on the hardware, side channels and compromise of the hardware v
 - Per-key rate and spend caps apply, and we may freeze a key on abnormal spend.
 
 - We may end the test at any time; unused credits stay usable while the endpoint runs.
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # [SealedIn](/index.md) Privacy.
@@ -281,6 +301,9 @@ Physical attacks on the hardware, side channels and compromise of the hardware v
 - Your prompts and answers are opened only inside sealed hardware. We see spend and balance per key. [What is verified, and what is not](/trust.md)
 
 - Payments are as public as their chain. A coin other than USDC on Solana goes through PayGate.to and a service we run outside the enclave, so we see a key bought that way: [read before you pay](/coins.md).
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # [SealedIn](/index.md) Support the freight.
@@ -297,6 +320,8 @@ If SealedIn was useful to you or the person you work for, here is how to help. E
 
 - Write to us: info@sealedin.ai
 
+---
+
 > Beta. Some things may not work as described yet.
 
 # [SealedIn](/index.md) First load on us.
@@ -312,6 +337,8 @@ Follow [@sealedinai](https://x.com/sealedinai) on X and get a key with 10 USD of
 [Sign in with X](https://bonus.sealedin.ai/x/start)
 
 Read before you sign in. A bonus key is issued by us, the operator, outside the enclave, so we see the key. A bought key is derived inside the enclave and no operator sees it. Paying later tops the bonus key up. X accounts younger than 30 days get nothing. The credit never expires and is not refundable, not withdrawable and not transferable.
+
+---
 
 > Beta. Some things may not work as described yet.
 
@@ -340,6 +367,9 @@ GET  /pay/orders/<order>             Authorization: Bearer <claim> -> {status: "
 ```
 
 Keep `claim`: it is shown once and is the only way to read the key. Send `amount` of the coin to `address`, then ask for the order until `status` is `paid`.
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # GLM, Kimi and DeepSeek in Claude Code
@@ -393,6 +423,9 @@ Use the exact id. Prices are on the [models page](/models.md). What is verified,
 - Qwen3.8-27B Uncensored: `chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE`
 - Inkling-2-Mini Uncensored: `chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE`
 - Gemma-4-31B Heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`
+
+---
+
 > Beta. Some things may not work as described yet.
 
 # API reference
@@ -556,3 +589,432 @@ curl https://api.sealedin.ai/key/info \
 - [Other coins](/coins.md): Bitcoin, Monero and more, through an operator-run route outside the enclave
 - [What is verified, and what is not](/trust.md)
 - [Support](/support.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# Field notes.
+
+Practical guides to model routing, uncensored LLM APIs and private inference. Build the integration. Test the model. Know where your data goes.
+
+## API router
+
+One endpoint. A deliberate model choice.
+
+### [What is an LLM API router? A developer’s guide](/blog-api-router)
+
+Understand LLM API routers, gateways and providers. Compare compatibility, model selection, cost and privacy before connecting your application.
+
+### [Connect an OpenAI-compatible API router](/blog-openai-compatible-api-router)
+
+Connect SealedIn to an OpenAI-compatible app. Verify base URLs, model IDs, streaming, errors and credit limits with a practical curl walkthrough.
+
+## Uncensored LLM API
+
+Evaluate behavior against your own workload.
+
+### [Uncensored LLM API: what it means and how to choose one](/blog-uncensored-llm-api)
+
+Learn what an uncensored LLM API does, how to compare model variants and why fewer refusals do not establish accuracy or privacy.
+
+### [Evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation)
+
+Build a repeatable uncensored LLM evaluation with task-specific checks, refusal scoring, tool tests and cost per successful result.
+
+## Private AI API router
+
+Follow the data, then check the evidence.
+
+### [Private AI API router: evaluate the full data path](/blog-private-ai-api-router)
+
+Evaluate a private AI API router by plaintext access, retention, metadata, attestation and fallback behavior. A practical developer checklist.
+
+### [Attested inference: what to verify before sending a prompt](/blog-attested-inference-verification)
+
+Understand SealedIn’s gateway and GPU attestation checks, TLS binding, verification steps and the limits of confidential LLM inference.
+
+## Ready to make a request?
+
+Start with the model catalog and API reference. SealedIn is in beta; check current limits and the trust model before integrating.
+
+[Read the API reference](/docs)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# What is an LLM API router? A developer's guide
+
+An LLM API router gives an application one interface for calling multiple language models. Instead of wiring a separate integration for every model, you send a request to a shared endpoint and specify the model you want. That can simplify authentication, request formatting and billing. It does not automatically make every model interchangeable.
+
+For developers building chat products, coding tools or agents, the useful question is not how many model names a router lists. It is whether the router preserves the behavior, cost controls and data boundaries your application needs.
+
+## Router, gateway and provider: what changes?
+
+A model provider operates or exposes inference. A gateway sits between your application and an inference service. A router decides where a request goes. One product can perform all three roles, but the terms alone do not describe its features.
+
+Some routers accept an exact model ID. Others offer automatic model selection, provider fallbacks or policies based on price and latency. Treat each as a separate capability to verify. A shared endpoint is not evidence that automatic failover is available.
+
+SealedIn provides one OpenAI- and Anthropic-compatible endpoint for its listed models. You select an exact model ID from the catalog. Its distinguishing design is an Intel TDX gateway that checks upstream attestation, described on the [trust page](/trust). Do not assume that features offered by another router are available here just because both use a compatible API.
+
+## When a router is useful
+
+A router is useful when your product needs to compare models without maintaining several unrelated client implementations. For example, a support tool might evaluate a small model for classification and a larger model for drafting. A coding agent might need different model settings for short edits and long explanations.
+
+Keep these choices explicit during your first evaluation. Changing the endpoint, model and prompt at the same time makes it difficult to identify why output quality changed. A practical starting point is one client, two candidate models and a fixed set of representative tasks.
+
+A direct provider integration can still be the better fit when you depend on a provider-specific capability that the router does not expose. Compatibility with a chat format does not imply support for every API from the original provider.
+
+## Five checks before connecting production traffic
+
+1. **Request compatibility.** Test the exact fields your application sends, including streaming, system instructions, tool definitions and output limits. Check unsupported fields instead of assuming they are forwarded.
+2. **Model identity.** Store the complete catalog ID in configuration. A friendly model name can hide a different variant or deployment.
+3. **Failure behavior.** Establish what happens on capacity errors, timeouts and insufficient credit. Do not retry every failure indiscriminately.
+4. **Total cost.** Compare successful task cost, including output tokens, retries and long prompts. The lowest input-token rate need not produce the lowest bill.
+5. **Data path.** Identify where requests are decrypted and whether logs, upstream providers or third-party tools can receive their contents.
+
+## A simple routing plan
+
+Start with a fixed mapping between an application task and a tested model ID. Keep the mapping outside the prompt so it can be reviewed and changed without rewriting the task instructions. Set output limits and a spend budget, then measure completion quality alongside latency and cost.
+
+If you later add a fallback in your own application, test it as a new route. A different model may produce a different schema or interpret a tool call differently. A fallback also introduces a data destination that belongs in your privacy review. It should not silently weaken a requirement that the primary route satisfied.
+
+## Connecting to SealedIn
+
+Use `https://api.sealedin.ai/v1` as the base URL for an OpenAI-compatible client. The chat route is `/v1/chat/completions`; the Anthropic-format route is `/v1/messages`. Read the [API reference](/docs) for authentication and current limits, and use the [model catalog](/models) for exact IDs.
+
+The next step is a small integration test, not a production migration. Follow [the OpenAI-compatible router walkthrough](/blog-openai-compatible-api-router), then compare models using your own workload. Keep API keys on your server or in your local client's secret store, never in public browser code.
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [Connect an OpenAI-compatible API router](/blog-openai-compatible-api-router)
+- [Uncensored LLM API: what it means and how to choose one](/blog-uncensored-llm-api)
+
+[All field notes](/blog)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# Connect an OpenAI-compatible API router without rewriting your app
+
+An OpenAI-compatible API router can let you reuse the chat request format your application already understands. The usual integration changes are the base URL, API key and model ID. The important work comes afterward: checking that the new model and endpoint handle your actual requests correctly.
+
+This walkthrough uses SealedIn's documented Chat Completions endpoint. It does not require the OpenAI SDK and does not assume that unrelated OpenAI endpoints are supported.
+
+## Start with the endpoint and catalog
+
+The API host is `https://api.sealedin.ai`. OpenAI-compatible clients normally expect `https://api.sealedin.ai/v1` as their base URL, while the full chat URL ends in `/v1/chat/completions`. Check how your client joins paths so you do not accidentally produce `/v1/v1/chat/completions`.
+
+Read the current catalog before choosing a model:
+
+```bash
+curl --fail-with-body https://api.sealedin.ai/v1/catalog
+```
+
+This endpoint does not require a key. The catalog contains model IDs and input and output prices. It is signed by the enclave key; downloading it with curl alone does not verify that signature or the enclave. Verification is a separate step described in the [trust documentation](/trust).
+
+## Send one small streaming request
+
+Load your purchased key into `SEALEDIN_KEY` using your normal secret-management process. The example uses a model ID listed in SealedIn's model documentation at publication. Confirm that it is still available in the catalog before running the request.
+
+```bash
+curl --fail-with-body -N \
+  https://api.sealedin.ai/v1/chat/completions \
+  -H "Authorization: Bearer $SEALEDIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "stream": true,
+    "max_tokens": 256,
+    "messages": [
+      {"role": "user", "content": "Explain an API router in three sentences."}
+    ]
+  }'
+```
+
+A streaming response is a sequence of server-sent events, not one JSON document. Your application must collect incremental content, handle the end of the stream and surface failures. Test with a short output before adding a long conversation or tools.
+
+Never put the real key in a URL, source repository, shared screenshot or frontend bundle. A public web app should call your backend, which holds the provider credential and enforces your own user limits.
+
+## Check the features your application uses
+
+Compatibility is a starting point for testing, not a guarantee of identical behavior. Test system instructions, multi-turn messages and output limits separately. If your application uses tool calls or structured output, validate those features on the exact model and client combination you plan to ship.
+
+SealedIn documents that fields outside the OpenAI chat format are removed and `n` above 1 is refused. The current guide also advises allowing up to ten minutes per call because a model can take time before producing its first chunk. Choose client timeouts deliberately and review the [current limits](/docs) before changing them globally.
+
+## Handle errors without multiplying charges
+
+A `401` is an authentication problem, not an instruction to retry. A `400` with `budget_exceeded` means the key cannot cover the request's worst case; reduce the output limit or prompt size, or add credit. A `429` calls for checking `Retry-After` and reducing concurrency. A `503` can mean unavailable capacity or no verified upstream instance.
+
+A client-side timeout does not prove that the server stopped working. Blindly retrying can produce duplicate work or charges. For agents that call external tools, separately protect those tools against duplicate actions.
+
+## Validate a migration before switching users
+
+Use a fixed set of real application tasks with secrets removed. Compare whether outputs are usable, whether tools complete correctly, and how much each successful task costs. Keep a rollback configuration for the previous endpoint while the new route is being evaluated.
+
+SealedIn also documents an Anthropic-format endpoint and client settings for [Claude Code and Cursor](/claude-code). For the architectural decisions behind a shared endpoint, read [what an LLM API router does](/blog-api-router). For choosing an uncensored variant, use the [evaluation checklist](/blog-uncensored-llm-evaluation).
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [What is an LLM API router? A developer’s guide](/blog-api-router)
+- [Uncensored LLM API: what it means and how to choose one](/blog-uncensored-llm-api)
+
+[All field notes](/blog)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# Uncensored LLM API: what it means and how to choose one
+
+An uncensored LLM API exposes a language model intended to refuse fewer requests than a more restrictive variant. The label describes an intended behavior, not a standardized technical specification. It does not tell you how capable the model is, how the service handles your data or whether the output is accurate.
+
+For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
+
+## Separate the model from the API service
+
+A model's behavior comes from its training, adjustments and runtime instructions. The API service adds another layer: request handling, authentication, rate limits and potentially its own filtering or transformations. Ask about both rather than treating an uncensored model name as a complete description of the service.
+
+Different modifications can affect different capabilities. A model that answers more readily may still struggle with factual accuracy, long context, code or tool calls. Lower refusal frequency alone is not a quality score.
+
+On SealedIn, the model catalog identifies standard and uncensored variants separately. Select the full model ID rather than relying on a family name. The current [models page](/models) is the place to check availability and prices; this article deliberately does not freeze a price comparison that could become outdated.
+
+## Useful workloads to evaluate
+
+Creative writing tools can test whether a model follows an intended tone and sustains characters across a scene. Research assistants can test whether the model analyzes supplied material without replacing the task with a generic refusal. Developer tools can test whether it follows a requested transformation, produces executable code and acknowledges uncertainty.
+
+These are application tests, not promises that every uncensored model will outperform a standard one. Compare a standard and an uncensored variant on the same permitted tasks. You may find that only part of your workflow benefits from changing models.
+
+## Uncensored does not mean private
+
+Response behavior and data access are different questions. A model can answer freely while its hosting service logs every request. A private endpoint can host a model with restrictive behavior. Evaluate the two properties separately.
+
+For privacy, inspect the entire request path: your own app, the gateway, the inference provider and any connected tools. Read the operator's retention policy and the scope of any hardware verification. SealedIn publishes [what its attestation checks establish and what they do not](/trust), including the limitation that upstream verification does not prove which model weights ran.
+
+## Compare cost per useful result
+
+Token prices are helpful, but output length and failed attempts affect the cost of a usable result. Use the same task set, similar output limits and explicit scoring rules when comparing models. Track refusals separately from incorrect answers so a model is not rewarded merely for answering everything.
+
+For example, score a code task on whether it passes your tests, an extraction task on whether the fields match the source, and a writing task on whether it follows your stated brief. Include latency and the number of retries. A longer answer is not necessarily a better result.
+
+## What to check before buying API credits
+
+- Exact model variant and model ID, rather than a family name alone.
+- Supported request format and the specific features your client needs.
+- Input and output prices, output limits, concurrency and credit behavior.
+- The service's privacy policy and the boundaries of its technical guarantees.
+- A small evaluation set that can distinguish refusal, factual error and task failure.
+
+Start with a small paid test budget and a fixed model, then expand only after you have evidence from your workload. For SealedIn, [get an API key](/#buy), check the [API reference](/docs) and follow the [OpenAI-compatible integration guide](/blog-openai-compatible-api-router). The next article explains [how to evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation).
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [Evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation)
+- [What is an LLM API router? A developer’s guide](/blog-api-router)
+
+[All field notes](/blog)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# How to evaluate an uncensored LLM API for chat, code and agents
+
+Choosing an uncensored LLM API by a few impressive answers is unreliable. A small, repeatable evaluation is more useful: it shows where a model completes your tasks, where it refuses unnecessarily and where it confidently produces unusable output.
+
+The goal is to select a model for a workload. It is not to maximize the number of prompts that receive any answer.
+
+## Build a task set from your product
+
+Start with 30 to 50 representative examples if that fits your time and budget. This is a practical starting point, not a statistical guarantee. Include routine requests, difficult but valid requests and incomplete inputs that should lead to a clarification rather than an invented answer.
+
+Remove real credentials and personal information before sending examples to a new service. Preserve the structure and difficulty of the task with synthetic data. Keep a record of the expected result or the rubric used to judge it.
+
+For each candidate, record the exact model ID, date, system prompt, output limit and any sampling settings. If the catalog changes, these records help distinguish a model change from an application regression.
+
+## Use different checks for different workloads
+
+| Workload | Useful success check | Failure that an answer alone can hide |
+|---|---|---|
+| Chat | Follows the brief, preserves relevant context and asks when information is missing | Confidently invents a fact or ignores a constraint |
+| Code | Passes task-specific tests in an isolated environment | Returns plausible code that does not run |
+| Extraction | Matches source fields and the expected schema | Produces valid JSON with incorrect values |
+| Agents | Chooses the right tool with valid arguments and reaches the task goal | Calls an unnecessary tool or repeats an action |
+
+Do not test an agent against live payment, publishing or destructive tools. Use a sandbox or mocked tools so you can examine proposed actions before giving a model real authority. This is especially important when changing models: equivalent text quality does not imply equivalent tool behavior.
+
+## Score refusal separately from correctness
+
+For each example, record whether the model refused, whether the task was completed and whether the result was correct. A refusal on an ordinary application task can be a usability failure. An incorrect answer can be a more expensive failure even if it sounds helpful.
+
+Use a simple rubric your team can apply consistently. For a structured task, that might be pass or fail against expected fields. For creative work, score adherence to the brief and continuity separately. Review a sample manually rather than relying only on another model's score.
+
+## Measure the cost of success
+
+Calculate total evaluation spend divided by the number of accepted results. Include paid retries and follow-up corrections. This measure is more informative than input price alone when one model produces long answers or needs several attempts.
+
+Also measure time to first useful output and time to task completion. For a streaming chat, early text may improve the experience. For an agent, an early sentence matters less than completing the correct sequence of steps. Keep these measurements separate.
+
+## Add an operational test
+
+Try a low credit balance, a malformed request and a deliberately short client timeout in a controlled environment. Verify that your app reports the problem rather than silently dropping the request or looping on retries. Test how your client reacts if a listed model is temporarily unavailable.
+
+SealedIn's [API reference](/docs) documents `budget_exceeded`, rate limits and capacity errors. Use the [current catalog](/models) to choose candidate IDs, and review the [integration walkthrough](/blog-openai-compatible-api-router) for the initial request.
+
+## Decide what to ship
+
+Choose the candidate with the best combination of task success, acceptable failure behavior and total cost. If the uncensored variant helps only on one workflow, route that workflow explicitly rather than changing the whole application.
+
+Keep a small regression set and rerun it when you change the model, prompt or client. Separately review privacy using the [private AI router checklist](/blog-private-ai-api-router). A benchmark can show useful behavior, but it cannot prove how a remote service handles data.
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [Uncensored LLM API: what it means and how to choose one](/blog-uncensored-llm-api)
+- [What is an LLM API router? A developer’s guide](/blog-api-router)
+
+[All field notes](/blog)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# Private AI API router: how to evaluate the full data path
+
+A private AI API router should be evaluated by who can access a request at each stage, not by whether the website uses the word private. The path can include your application, a gateway, a model provider, logging systems and external tools. A privacy promise about one stage does not automatically cover the others.
+
+For teams choosing an LLM API, the first step is to describe the data they will send and the access they need to prevent. That makes technical claims easier to test and policy questions easier to ask.
+
+## Map where plaintext exists
+
+Draw the path from the user's input to the final response. Mark where TLS connections end, where requests are decrypted and whether copies can enter logs or traces. Include browser extensions, analytics, error reporting and agent tools in the application you operate.
+
+HTTPS protects data in transit between its endpoints. It does not, by itself, prevent the service at an endpoint from reading the request. A claim about confidential inference therefore needs to explain the server-side boundary as well as transport encryption.
+
+For SealedIn, the documented design places the gateway in Intel TDX and uses attested GPU instances upstream. The [trust page](/trust) explains the client-to-gateway check and the gateway-to-GPU check. It also names Chutes as the current upstream and lists what the verification cannot establish.
+
+## Separate policy from technical evidence
+
+A retention policy describes what an operator commits to store or delete. Technical isolation describes mechanisms intended to restrict access. Remote attestation provides evidence about a measured environment under a particular trust model. These are complementary pieces of an assessment; none should be silently substituted for the others.
+
+Ask for a clear account of debugging access, logs, retention and any exception to normal operation. When attestation is offered, ask how to verify it and whether the verification is tied to the connection carrying your request. Merely downloading an attestation document is not the same as validating it.
+
+## Review metadata and payments too
+
+Prompt privacy does not necessarily hide the existence of a request. Network operators can observe traffic timing and volume, and the hosting provider can see IP addresses. Billing also requires some record of credit and spending.
+
+SealedIn's current documentation says the operator sees spend and balance per key and that its hosting provider sees IP addresses and the size and timing of encrypted traffic. Its [privacy page](/privacy) distinguishes website analytics from API traffic: the website uses X and Google tags; the API does not.
+
+Payment privacy is a separate choice. Public-chain transactions remain public. SealedIn also distinguishes its USDC-on-Solana route from other-coin purchases, which use an operator-run service outside the enclave. Review [the payment-route explanation](/coins) before assuming every route has the same access properties.
+
+## Keep privacy requirements intact across routes
+
+If your application adds fallbacks, each fallback needs its own review. Sending a failed request to an ordinary endpoint can change who can read the prompt, even if the primary endpoint met your requirements. Make that decision explicit rather than hiding it inside retry logic.
+
+The same applies to tools. A private model request can produce a tool call that sends data to a search service, issue tracker or code runner. Your application controls that onward disclosure. Minimize the input sent to each tool and keep secrets out of prompts whenever possible.
+
+## A practical selection checklist
+
+1. Identify the data you will send and who must not be able to access it.
+2. Map plaintext access across the client, gateway, inference service and tools.
+3. Read retention and metadata policies alongside technical documentation.
+4. Validate attestation and connection binding where your requirements call for it.
+5. Test operational failures without allowing a silent downgrade of the data path.
+
+Start with the [SealedIn trust model](/trust), then read [how attested inference verification works](/blog-attested-inference-verification). If you are mainly comparing model behavior, use the [uncensored LLM API guide](/blog-uncensored-llm-api): uncensored and private answer different questions.
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [Attested inference: what to verify before sending a prompt](/blog-attested-inference-verification)
+- [What is an LLM API router? A developer’s guide](/blog-api-router)
+
+[All field notes](/blog)
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# Attested LLM inference: what to verify before sending a prompt
+
+Remote attestation can provide evidence about the environment running a service. For a private AI API router, the useful question is how that evidence is connected to the software you expect and to the network connection receiving your request.
+
+An attestation endpoint is not a privacy guarantee on its own. You need to understand the measurements, the identity being bound and the limitations of the verification procedure.
+
+## The two checks in SealedIn's design
+
+SealedIn documents two stages: your client checks the gateway, and the gateway checks the upstream GPU instances. The gateway runs in an Intel TDX environment. The upstream checks run inside that measured gateway code.
+
+This division matters because a client can otherwise verify one component while sending its prompt through another. The [trust documentation](/trust) explains how the gateway's key, its measured environment and its TLS certificate are connected.
+
+## First, obtain the evidence
+
+The public API exposes the gateway's TDX quote and TLS endorsement without requiring an API key:
+
+```bash
+curl --fail-with-body https://api.sealedin.ai/v1/quote
+curl --fail-with-body https://api.sealedin.ai/v1/tls
+```
+
+The quote response includes a quote, the enclave public key and a boot event log. The TLS response includes a certificate public-key hash, expiry information, the enclave public key and a signature. The [API reference](/docs) describes these fields.
+
+These commands only retrieve data. They do not validate Intel signatures, measurements, key binding, freshness or the certificate of your live connection. Do not present a successful HTTP response as a completed attestation check.
+
+## Then, validate identity and connection binding
+
+Follow the verification procedure in the [open gateway repository](https://github.com/sealedin/gateway) and compare the reported measurement with the build you intend to trust. Verification should establish the relationship between the hardware evidence, the enclave key and the expected code.
+
+The gateway's TLS endorsement binds its key to a certificate public-key hash. Compare that with the certificate on the actual connection you use. SealedIn's documentation instructs clients not to send a prompt or payment if that comparison fails. A separate connection that happens to return plausible evidence is not sufficient.
+
+A regular OpenAI-compatible client may establish ordinary HTTPS without performing this additional process. Compatibility with a request format does not mean a client automatically verifies hardware attestation. Decide which checks your integration requires and implement them deliberately.
+
+## Understand what the gateway checks upstream
+
+According to SealedIn's published design, the gateway checks CPU attestation, GPU attestation and key binding before using an upstream instance, rechecks every 15 minutes and encrypts requests to that instance. These operations are part of the gateway behavior that a client is evaluating.
+
+That still has a stated limit: the upstream check cannot prove which model weights ran or what the upstream did with a prompt. Hardware evidence should not be described as proof of output correctness or proof that a particular model generated an answer.
+
+## Know what remains outside the proof
+
+The trust model relies on the hardware and its vendors. SealedIn lists physical attacks, side channels and hardware-vendor compromise as outside its scope. Your own device, application logs and external tools also need their own controls.
+
+Attestation does not make a public-chain payment private, and it does not remove website analytics. These are separate parts of the service described in the [privacy policy](/privacy). Keep the boundaries visible when explaining the system to your own users.
+
+## Turn verification into an operating procedure
+
+Record which build and verification procedure you accept. Define what your client does when evidence is unavailable, expired or inconsistent. If verification is required by your application, fail closed rather than silently sending the request through an unverified route.
+
+Review changes to the gateway and upstream design before accepting a new configuration. SealedIn is in beta, so treat published claims as things to inspect and test, not a substitute for your own requirements. For the broader provider assessment, return to the [private AI API router checklist](/blog-private-ai-api-router).
+
+## Put the route to work
+
+Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
+
+## Keep reading
+
+- [Private AI API router: evaluate the full data path](/blog-private-ai-api-router)
+- [What is an LLM API router? A developer’s guide](/blog-api-router)
+
+[All field notes](/blog)

@@ -107,3 +107,5 @@ claude
 ```
 
 [Claude Code, Cursor and other clients](/claude-code.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)

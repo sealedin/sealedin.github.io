@@ -161,3 +161,5 @@ curl https://api.sealedin.ai/key/info \
 - [Other coins](/coins.md): Bitcoin, Monero and more, through an operator-run route outside the enclave
 - [What is verified, and what is not](/trust.md)
 - [Support](/support.md)
+
+[Blog: API routing, uncensored models and private inference](/blog.md)

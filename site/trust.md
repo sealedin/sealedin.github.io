@@ -42,3 +42,4 @@ We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long
 
 Physical attacks on the hardware, side channels and compromise of the hardware vendors.
 
+[Blog: API routing, uncensored models and private inference](/blog.md)

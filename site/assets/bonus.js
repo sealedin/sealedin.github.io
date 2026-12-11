@@ -12,7 +12,8 @@ const outcome = (() => {
 const OUTCOMES = {
   issued: { title: 'Your key', text: 'Save it now: it is shown once and cannot be recovered. It works as any key does, and paying later tops it up.' },
   not_following: { title: 'Follow us first', text: 'The bonus goes to accounts that follow @sealedinai on X. Follow, then sign in again.', retry: true },
-  too_new: { title: 'Account too new', text: 'The bonus goes to X accounts older than 30 days.' },
+  too_new: { title: 'Account too new', text: 'The bonus goes to X accounts older than 180 days.' },
+  too_few_followers: { title: 'Too few followers', text: 'The bonus goes to X accounts with at least 10 followers.' },
   taken: { title: 'Already taken', text: 'This X account got its bonus before. The key was shown then and cannot be shown again.' },
   over: { title: 'The promotion is over', text: 'Every bonus has been given. You can still buy a key on the home page.' },
   expired: { title: 'Sign-in expired', text: 'Start again from this browser.', retry: true },

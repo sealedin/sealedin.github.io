@@ -14,7 +14,7 @@
 
 - The site is served by GitHub Pages, which sees your IP address as any web host does.
 
-- The [follower bonus](/bonus.md) signs you in with X. We read your account id, its creation date and whether you follow us, and keep only a hash of the id.
+- The [follower bonus](/bonus.md) signs you in with X. We read your account id, its creation date, its follower count and whether you follow us, and keep only a hash of the id.
 
 ## The API
 

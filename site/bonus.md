@@ -6,7 +6,7 @@ Follow [@sealedinai](https://x.com/sealedinai) on X and get a key with 10 USD of
 
 1. Follow [@sealedinai](https://x.com/sealedinai) on X.
 
-2. Sign in with X below. We read your account id, its creation date and whether you follow us. We post nothing and keep only a hash of the id, so that one account gets one key.
+2. Sign in with X below. We read your account id, its creation date, its follower count and whether you follow us. We post nothing and keep only a hash of the id, so that one account gets one key.
 
 3. The key appears on this page, shown once. Use it like a bought key: [Claude Code, Cursor and other clients](/claude-code.md).
 

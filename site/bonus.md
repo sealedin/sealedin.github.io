@@ -12,5 +12,5 @@ Follow [@sealedinai](https://x.com/sealedinai) on X and get a key with 10 USD of
 
 [Sign in with X](https://bonus.sealedin.ai/x/start)
 
-Read before you sign in. A bonus key is issued by us, the operator, outside the enclave, so we see the key. A bought key is derived inside the enclave and no operator sees it. Paying later tops the bonus key up. X accounts younger than 30 days get nothing. The credit never expires and is not refundable, not withdrawable and not transferable.
+Read before you sign in. A bonus key is issued by us, the operator, outside the enclave, so we see the key. A bought key is derived inside the enclave and no operator sees it. Paying later tops the bonus key up. X accounts younger than 180 days or with fewer than 10 followers get nothing. The credit never expires and is not refundable, not withdrawable and not transferable.
 

@@ -36,9 +36,9 @@ Follow the data, then check the evidence.
 
 Evaluate a private AI API router by plaintext access, retention, metadata, attestation and fallback behavior. A practical developer checklist.
 
-### [Attested inference: what to verify before sending a prompt](/blog-attested-inference-verification)
+### [Attestation is not the connection](/blog-attested-inference-verification)
 
-Understand SealedIn’s gateway and GPU attestation checks, TLS binding, verification steps and the limits of confidential LLM inference.
+Follow the quote, TLS key and upstream admission checks through SealedIn’s implementation, including the beta access limits.
 
 ## Ready to make a request?
 

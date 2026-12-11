@@ -44,7 +44,8 @@
   if (navigator.clipboard && window.isSecureContext) document.querySelectorAll('.article-body pre:not(.stream-wire)').forEach(pre => {
     const bar = document.createElement('div'); bar.className = 'code-tools';
     const button = document.createElement('button'); button.type = 'button'; button.className = 'copy-code'; button.textContent = 'Copy code';
-    bar.append(button); pre.before(bar);
+    const label = document.createElement('span'); label.className = 'code-language'; label.textContent = pre.dataset.language || 'Code';
+    bar.append(label, button); pre.before(bar);
     button.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(pre.textContent); button.textContent = 'Copied'; }
       catch { button.textContent = 'Select and copy the code below'; }

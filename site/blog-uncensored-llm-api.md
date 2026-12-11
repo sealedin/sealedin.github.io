@@ -6,10 +6,6 @@ An uncensored LLM API exposes a language model intended to refuse fewer requests
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
 
-## Visual walkthrough
-
-SEALEDIN / EXPLORABLE FIELD NOTE Response behavior ≠ data privacy. Explore two independent properties. These quadrants are conceptual categories, not ratings of named providers. LESS RESTRICTIVE RESPONSE BEHAVIOR ↑ Fewer refusals / Unreviewed data path Fewer refusals / Reviewed data path More restrictions / Unreviewed data path More restrictions / Reviewed data path MORE EVIDENCE ABOUT THE DATA PATH → Fewer refusals and a reviewed data path still do not establish factual accuracy. Test task capability separately.
-
 ## Separate the model from the API service
 
 A model's behavior comes from its training, adjustments and runtime instructions. The API service adds another layer: request handling, authentication, rate limits and potentially its own filtering or transformations. Ask about both rather than treating an uncensored model name as a complete description of the service.
@@ -24,13 +20,21 @@ Creative writing tools can test whether a model follows an intended tone and sus
 
 These are application tests, not promises that every uncensored model will outperform a standard one. Compare a standard and an uncensored variant on the same permitted tasks. You may find that only part of your workflow benefits from changing models.
 
-### Diagram: Three independent evaluation lenses
+![Evaluate response behavior, task capability and data handling independently. Fewer refusals do not establish correctness or privacy.](/assets/blog/model-three-lenses.svg)
+
+- **Behavior**Does it respond to the task?
+
+- **Capability**Does the answer satisfy the acceptance test?
+
+- **Privacy**Who can access the data along the route?
+
+FIG. 01**Three independent evaluation lenses**
 
 Evaluate response behavior, task capability and data handling independently. Fewer refusals do not establish correctness or privacy.
 
-![Three independent evaluation lenses](/assets/blog/model-three-lenses.svg)
-
 ## Uncensored does not mean private
+
+There is a third distinction: a catalog name is not a cryptographic proof of model identity. SealedIn’s upstream verifier checks CPU and GPU evidence and encryption-key binding, but the evidence does not bind the requested chute ID or model weights. Model identity still depends on Chutes’ catalog and admission process. The [verification walkthrough](/blog-attested-inference-verification#limits) explains this limit and the beta operator-access exception.
 
 Response behavior and data access are different questions. A model can answer freely while its hosting service logs every request. A private endpoint can host a model with restrictive behavior. Evaluate the two properties separately.
 
@@ -42,29 +46,30 @@ Token prices are helpful, but output length and failed attempts affect the cost 
 
 For example, score a code task on whether it passes your tests, an extraction task on whether the fields match the source, and a writing task on whether it follows your stated brief. Include latency and the number of retries. A longer answer is not necessarily a better result.
 
-### Diagram: A useful answer needs evidence
+![Use tests for code, source matching for extraction, a brief for writing, and mocked tools for agents. The fact that a model answered is not an acceptance criterion.](/assets/blog/model-evidence-card.svg)
+
+- **Code**Run isolated task-specific tests.
+
+- **Extraction**Match values to source material.
+
+- **Writing**Check the brief and continuity.
+
+- **Agents**Validate tools, arguments and outcomes.
+
+FIG. 02**A useful answer needs evidence**
 
 Use tests for code, source matching for extraction, a brief for writing, and mocked tools for agents. The fact that a model answered is not an acceptance criterion.
-
-![A useful answer needs evidence](/assets/blog/model-evidence-card.svg)
 
 ## What to check before buying API credits
 
 - Exact model variant and model ID, rather than a family name alone.
+
 - Supported request format and the specific features your client needs.
+
 - Input and output prices, output limits, concurrency and credit behavior.
+
 - The service's privacy policy and the boundaries of its technical guarantees.
+
 - A small evaluation set that can distinguish refusal, factual error and task failure.
 
 Start with a small paid test budget and a fixed model, then expand only after you have evidence from your workload. For SealedIn, [get an API key](/#buy), check the [API reference](/docs) and follow the [OpenAI-compatible integration guide](/blog-openai-compatible-api-router). The next article explains [how to evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation).
-
-## Put the route to work
-
-Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
-
-## Keep reading
-
-- [Evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation)
-- [What is an LLM API router? A developer’s guide](/blog-api-router)
-
-[All field notes](/blog)

@@ -1,0 +1,14 @@
+<figure class="technical-figure verification-flow" data-verification-flow data-step="static">
+<div class="flow-heading"><p>Upstream admission inside the gateway</p><button class="motion-control" type="button" hidden aria-pressed="false">Pause animation</button></div>
+<div class="flow-legend" aria-hidden="true"><span class="legend-evidence">Evidence</span><span class="legend-request">Inference payload</span><span class="legend-result">Decision / response</span></div>
+<div class="flow-map" aria-hidden="true">
+<div class="flow-client flow-node"><span class="node-index">Client application</span><strong>HTTPS request</strong><small>Gateway verification is a separate client responsibility.</small></div>
+<div class="flow-link ingress-link"><span class="link-name">TLS</span><i class="payload-track"><b></b></i></div>
+<div class="flow-gateway flow-node"><span class="node-index">Gateway · Intel TDX</span><strong>Authorize, then select</strong><small>Edge → drain → LiteLLM</small><div class="egress-node"><strong>Attested egress</strong><span>Take → encrypt → send</span><em class="gate-state">Requires eligible target</em></div><small>Plaintext exists inside this boundary.</small></div>
+<div class="flow-link upstream-link"><i class="evidence-track"><b></b></i><span class="link-name">via relay</span><i class="payload-track"><b></b></i><i class="response-track"><b></b></i><span class="stop-marker">×</span></div>
+<div class="flow-upstream flow-node"><span class="node-index">Chutes instance</span><strong>CPU + GPU evidence</strong><small>TDX policy · GPU verdict · key binding</small><div class="inference-node">Inference</div><small>Payload opened in the upstream environment.</small></div>
+</div>
+<div class="flow-caption" aria-hidden="true"><span class="scenario-label">Two execution paths</span><p class="flow-explanation">An eligible target allows encryption and forwarding. With no eligible target, the upstream send is not reached.</p></div>
+<div class="flow-outcomes"><section><h3>Eligible target</h3><p>Evidence passes policy, key binding and expiry checks, or an eligible cached verification is available. The egress encrypts to that instance, sends the payload and decrypts the reply.</p></section><section><h3>No eligible target</h3><p>Here, the candidate’s E2EE-key binding fails and no other eligible instance remains. The egress returns an error before encrypting or sending the upstream request; it maps this condition to HTTP 503.</p></section></div>
+<figcaption>Illustrated execution, not a live verifier. The animation shows an uncached verification path after gateway authorization. The prompt has already entered the gateway. Evidence retrieval is not an inference request; payment behavior is not represented.</figcaption>
+</figure>

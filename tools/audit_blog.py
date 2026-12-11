@@ -40,8 +40,12 @@ for p in sorted(SITE.glob('blog*.html')):
  if slug!='blog':
   a=s.find('article',itemtype='https://schema.org/BlogPosting')
   for prop in ['headline','description','image','dateModified','datePublished','author','mainEntityOfPage','articleBody']:check(a.find(attrs={'itemprop':prop}) is not None,'schema '+prop)
-  check(len(s.select('[data-lab]'))==1,'one content-specific interactive')
-  check(len(s.select('.editorial-diagram'))==2,'two editorial diagrams')
+  check(not s.select('[data-proof], .verify-test, .stream-play, [data-copy]'),'no artificial verification or terminal controls')
+  if slug=='blog-attested-inference-verification':
+   check(len(s.select('[data-verification-flow]'))==1,'one source-backed verification animation')
+   check(len(s.select('.flow-outcomes section'))==2,'static success and failure explanations')
+   check(s.find('script',src='/assets/blog-verification.js') is not None,'animation enhancement present')
+  check(len(s.select('.technical-figure' if slug=='blog-attested-inference-verification' else '.editorial-diagram'))>=2,'technical illustrations present')
   md=(SITE/(slug+'.md')).read_text()
   for fig in s.select('.editorial-diagram'):
    check(fig.find('img')['alt'] in md,'diagram description in Markdown')

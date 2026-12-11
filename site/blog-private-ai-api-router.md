@@ -6,11 +6,22 @@ A private AI API router should be evaluated by who can access a request at each 
 
 For teams choosing an LLM API, the first step is to describe the data they will send and the access they need to prevent. That makes technical claims easier to test and policy questions easier to ask.
 
-## Visual walkthrough
-
-SEALEDIN / EXPLORABLE FIELD NOTE A private route can still have exposed edges. Switch on common application-side copies to see which boundaries need their own controls. This is a conceptual data-flow map. Application logs contain prompts Agent sends input to an external tool YOUR APPLICATION DOCUMENTED INFERENCE PATH TDX gateway → Attested upstream APPLICATION LOGS No prompt copy selected EXTERNAL TOOL No onward disclosure selected The application, gateway and upstream each need review. The highlighted inference boundary does not include your logs or tools.
-
 ## Map where plaintext exists
+
+For SealedIn, the payload is not opaque to the gateway. TLS terminates at the in-TD edge; the drain, LiteLLM and egress process plaintext before egress encrypts to the upstream instance. The two encryption legs protect different boundaries.
+
+**The beta access exception**
+
+The [gateway repository](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/README.md) documents an operator root login in the beta guest. Its holder can read prompts, customer keys and secrets inside the CVM. A valid TDX quote does not remove access deliberately granted within the guest. Accepting a guest-image measurement means accepting that image’s access policy.
+
+| Party or component | What remains visible |
+| --- | --- |
+| Client and gateway services | Plaintext request and response; client logs and tools require their own controls. |
+| Beta CVM root holder | Prompts, keys and secrets inside the guest. |
+| Chutes relay | Encrypted payload, routing headers, size and timing. Compression can leak information through length. |
+| Upstream inference environment | Plaintext needed to run inference; evidence does not establish model weights or output correctness. |
+
+Source: [payload encryption](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/e2ee.go), [relay headers](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/invoke.go) and the [trust model](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/README.md).
 
 Draw the path from the user's input to the final response. Mark where TLS connections end, where requests are decrypted and whether copies can enter logs or traces. Include browser extensions, analytics, error reporting and agent tools in the application you operate.
 
@@ -24,17 +35,23 @@ A retention policy describes what an operator commits to store or delete. Techni
 
 Ask for a clear account of debugging access, logs, retention and any exception to normal operation. When attestation is offered, ask how to verify it and whether the verification is tied to the connection carrying your request. Merely downloading an attestation document is not the same as validating it.
 
-### Diagram: Privacy has more than one boundary
+![The application is a separate trust boundary. SealedIn documents a TDX gateway and attested upstream instances. Your logs, tools and payment metadata require their own review.](/assets/blog/privacy-boundaries.svg)
+
+- **Your application**Plaintext, logs and external tools.
+
+- **Gateway trust domain**Plaintext inside TDX; documented beta root access remains.
+
+- **Upstream environment**Evidence and key binding checked by the gateway; model identity is a separate assumption.
+
+FIG. 01**Privacy has more than one boundary**
 
 The application is a separate trust boundary. SealedIn documents a TDX gateway and attested upstream instances. Your logs, tools and payment metadata require their own review.
-
-![Privacy has more than one boundary](/assets/blog/privacy-boundaries.svg)
 
 ## Review metadata and payments too
 
 Prompt privacy does not necessarily hide the existence of a request. Network operators can observe traffic timing and volume, and the hosting provider can see IP addresses. Billing also requires some record of credit and spending.
 
-SealedIn's current documentation says the operator sees spend and balance per key and that its hosting provider sees IP addresses and the size and timing of encrypted traffic. Its [privacy page](/privacy) distinguishes website analytics from API traffic: the website uses X and Google tags; the API does not.
+The operator can inspect spend and balance per key; the documented beta egress log also contains routing, timings and token counts. These records can be correlated. The hosting provider sees network metadata, and the beta root-access exception applies separately. The [privacy policy](/privacy) distinguishes website analytics from API traffic: the website uses X and Google tags; the API does not.
 
 Payment privacy is a separate choice. Public-chain transactions remain public. SealedIn also distinguishes its USDC-on-Solana route from other-coin purchases, which use an operator-run service outside the enclave. Review [the payment-route explanation](/coins) before assuming every route has the same access properties.
 
@@ -44,29 +61,28 @@ If your application adds fallbacks, each fallback needs its own review. Sending 
 
 The same applies to tools. A private model request can produce a tool call that sends data to a search service, issue tracker or code runner. Your application controls that onward disclosure. Minimize the input sent to each tool and keep secrets out of prompts whenever possible.
 
-### Diagram: Payment routes have different boundaries
+![USDC on Solana is bought inside the enclave. Other-coin purchases use an operator-run service outside the enclave whose keys the operator sees. Public-chain transactions remain public.](/assets/blog/payment-boundaries.svg)
+
+- **USDC on Solana**Purchase and claim services inside the gateway TD.
+
+- **Other coins**Operator-run purchase service outside it sees newly issued keys.
+
+- **Public-chain transactions**Inference confidentiality does not make payments private.
+
+FIG. 02**Payment routes have different boundaries**
 
 USDC on Solana is bought inside the enclave. Other-coin purchases use an operator-run service outside the enclave whose keys the operator sees. Public-chain transactions remain public.
 
-![Payment routes have different boundaries](/assets/blog/payment-boundaries.svg)
-
 ## A practical selection checklist
 
-1. Identify the data you will send and who must not be able to access it.
-2. Map plaintext access across the client, gateway, inference service and tools.
-3. Read retention and metadata policies alongside technical documentation.
-4. Validate attestation and connection binding where your requirements call for it.
-5. Test operational failures without allowing a silent downgrade of the data path.
+- Identify the data you will send and who must not be able to access it.
+
+- Map plaintext access across the client, gateway, inference service and tools.
+
+- Read retention and metadata policies alongside technical documentation.
+
+- Validate attestation and connection binding where your requirements call for it.
+
+- Test operational failures without allowing a silent downgrade of the data path.
 
 Start with the [SealedIn trust model](/trust), then read [how attested inference verification works](/blog-attested-inference-verification). If you are mainly comparing model behavior, use the [uncensored LLM API guide](/blog-uncensored-llm-api): uncensored and private answer different questions.
-
-## Put the route to work
-
-Choose a model, read the API reference and test your workload with a small credit budget. [Get your API key](/#buy).
-
-## Keep reading
-
-- [Attested inference: what to verify before sending a prompt](/blog-attested-inference-verification)
-- [What is an LLM API router? A developer’s guide](/blog-api-router)
-
-[All field notes](/blog)

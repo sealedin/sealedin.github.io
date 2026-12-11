@@ -6,27 +6,9 @@ Remote attestation can provide evidence about the environment running a service.
 
 An attestation endpoint is not a privacy guarantee on its own. You need to understand the measurements, the identity being bound and the limitations of the verification procedure.
 
-## Field diagram
+## Visual walkthrough
 
-Downloading a quote is only the first step.
-
-### 1. Evidence
-
-Retrieve the gateway quote and TLS endorsement from the public API.
-
-Check: An HTTP 200 response is not a completed verification.
-
-### 2. Identity
-
-Validate signatures, measurements, key binding and freshness against your accepted build.
-
-Check: Review the current gateway verification procedure.
-
-### 3. Connection
-
-Match the endorsement to the certificate of the connection carrying your request.
-
-Check: If required checks fail, do not silently use an unverified route.
+SEALEDIN / EXPLORABLE FIELD NOTE Make the send decision fail closed. A local logic demonstration, not an attestation verifier. Mark the required checks as passed, then test the decision. Required checks in this simplified example Signature and freshness validated Measurement and key binding match the accepted build TLS endorsement matches the actual connection HOLD CHECK EVIDENCE Test send decision HOLD: all three checks must pass. Real verification also requires the current documented procedure and hardware trust assumptions.
 
 ## The two checks in SealedIn's design
 
@@ -55,6 +37,12 @@ The gateway's TLS endorsement binds its key to a certificate public-key hash. Co
 
 A regular OpenAI-compatible client may establish ordinary HTTPS without performing this additional process. Compatibility with a request format does not mean a client automatically verifies hardware attestation. Decide which checks your integration requires and implement them deliberately.
 
+### Diagram: Connect the evidence to the live request
+
+Validate the quote, expected measurement and enclave key. Verify the TLS endorsement and compare its certificate hash with the actual connection. Fetching evidence alone does not complete the check.
+
+![Connect the evidence to the live request](/assets/blog/attestation-binding.svg)
+
 ## Understand what the gateway checks upstream
 
 According to SealedIn's published design, the gateway checks CPU attestation, GPU attestation and key binding before using an upstream instance, rechecks every 15 minutes and encrypts requests to that instance. These operations are part of the gateway behavior that a client is evaluating.
@@ -66,6 +54,12 @@ That still has a stated limit: the upstream check cannot prove which model weigh
 The trust model relies on the hardware and its vendors. SealedIn lists physical attacks, side channels and hardware-vendor compromise as outside its scope. Your own device, application logs and external tools also need their own controls.
 
 Attestation does not make a public-chain payment private, and it does not remove website analytics. These are separate parts of the service described in the [privacy policy](/privacy). Keep the boundaries visible when explaining the system to your own users.
+
+### Diagram: What evidence can and cannot establish
+
+Attestation supports checks of measured environments and key binding under a hardware trust model. It does not prove which model weights ran, output correctness, or the safety of external tools.
+
+![What evidence can and cannot establish](/assets/blog/attestation-scope.svg)
 
 ## Turn verification into an operating procedure
 

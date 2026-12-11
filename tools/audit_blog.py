@@ -40,11 +40,11 @@ for p in sorted(SITE.glob('blog*.html')):
  if slug!='blog':
   a=s.find('article',itemtype='https://schema.org/BlogPosting')
   for prop in ['headline','description','image','dateModified','datePublished','author','mainEntityOfPage','articleBody']:check(a.find(attrs={'itemprop':prop}) is not None,'schema '+prop)
-  check(len(s.select('.route-step'))==3,'diagram steps')
-  check(len(s.select('.route-panel'))==3,'diagram panels')
+  check(len(s.select('[data-lab]'))==1,'one content-specific interactive')
+  check(len(s.select('.editorial-diagram'))==2,'two editorial diagrams')
   md=(SITE/(slug+'.md')).read_text()
-  for panel in s.select('.route-panel'):
-   for e in panel.find_all(['h3','p']):check(e.get_text(' ',strip=True) in md,'Markdown parity: '+e.get_text(' ',strip=True))
+  for fig in s.select('.editorial-diagram'):
+   check(fig.find('img')['alt'] in md,'diagram description in Markdown')
   check(md.strip() in (SITE/'llms-full.txt').read_text(),'LLM twin synchronized')
  results.append({'page':slug,'html_bytes':p.stat().st_size,'cover_bytes':(SITE/urlsplit(cover).path.lstrip('/')).stat().st_size})
 print(json.dumps({'pages':results,'errors':errors},indent=2))

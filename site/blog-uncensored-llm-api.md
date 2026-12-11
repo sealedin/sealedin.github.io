@@ -6,27 +6,9 @@ An uncensored LLM API exposes a language model intended to refuse fewer requests
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
 
-## Field diagram
+## Visual walkthrough
 
-Behavior, capability and privacy are separate checks.
-
-### 1. Behavior
-
-Compare refusal frequency on the same legitimate application tasks.
-
-Check: A response is not automatically a successful result.
-
-### 2. Capability
-
-Check the actual output against tests, source data or a clear rubric.
-
-Check: Track factual errors separately from refusals.
-
-### 3. Privacy
-
-Review the full data path, retention policy and verification boundaries.
-
-Check: Uncensored describes behavior, not data access.
+SEALEDIN / EXPLORABLE FIELD NOTE Response behavior ≠ data privacy. Explore two independent properties. These quadrants are conceptual categories, not ratings of named providers. LESS RESTRICTIVE RESPONSE BEHAVIOR ↑ Fewer refusals / Unreviewed data path Fewer refusals / Reviewed data path More restrictions / Unreviewed data path More restrictions / Reviewed data path MORE EVIDENCE ABOUT THE DATA PATH → Fewer refusals and a reviewed data path still do not establish factual accuracy. Test task capability separately.
 
 ## Separate the model from the API service
 
@@ -42,6 +24,12 @@ Creative writing tools can test whether a model follows an intended tone and sus
 
 These are application tests, not promises that every uncensored model will outperform a standard one. Compare a standard and an uncensored variant on the same permitted tasks. You may find that only part of your workflow benefits from changing models.
 
+### Diagram: Three independent evaluation lenses
+
+Evaluate response behavior, task capability and data handling independently. Fewer refusals do not establish correctness or privacy.
+
+![Three independent evaluation lenses](/assets/blog/model-three-lenses.svg)
+
 ## Uncensored does not mean private
 
 Response behavior and data access are different questions. A model can answer freely while its hosting service logs every request. A private endpoint can host a model with restrictive behavior. Evaluate the two properties separately.
@@ -53,6 +41,12 @@ For privacy, inspect the entire request path: your own app, the gateway, the inf
 Token prices are helpful, but output length and failed attempts affect the cost of a usable result. Use the same task set, similar output limits and explicit scoring rules when comparing models. Track refusals separately from incorrect answers so a model is not rewarded merely for answering everything.
 
 For example, score a code task on whether it passes your tests, an extraction task on whether the fields match the source, and a writing task on whether it follows your stated brief. Include latency and the number of retries. A longer answer is not necessarily a better result.
+
+### Diagram: A useful answer needs evidence
+
+Use tests for code, source matching for extraction, a brief for writing, and mocked tools for agents. The fact that a model answered is not an acceptance criterion.
+
+![A useful answer needs evidence](/assets/blog/model-evidence-card.svg)
 
 ## What to check before buying API credits
 

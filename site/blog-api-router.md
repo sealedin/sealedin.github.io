@@ -6,27 +6,9 @@ An LLM API router gives an application one interface for calling multiple langua
 
 For developers building chat products, coding tools or agents, the useful question is not how many model names a router lists. It is whether the router preserves the behavior, cost controls and data boundaries your application needs.
 
-## Field diagram
+## Visual walkthrough
 
-A shared API, a deliberate model choice.
-
-### 1. Your application
-
-Keep task selection, output limits and retry policy in your application.
-
-Check: One client can serve several tested workloads.
-
-### 2. The router
-
-Send a request to one API endpoint and select an exact catalog model ID.
-
-Check: A common endpoint does not imply automatic fallback.
-
-### 3. The model
-
-Evaluate each model on the same tasks before switching traffic.
-
-Check: Compare correctness, latency and total task cost.
+SEALEDIN / EXPLORABLE FIELD NOTE One endpoint. Three deliberate routes. Choose a workload to follow its path. This illustrates a mapping in your application, not automatic model selection by SealedIn. Chat Code Extraction YOUR APP task + model ID ONE API explicit selection CHAT CODE EXTRACTION Chat: test continuity and instruction following before selecting a catalog model ID.
 
 ## Router, gateway and provider: what changes?
 
@@ -35,6 +17,12 @@ A model provider operates or exposes inference. A gateway sits between your appl
 Some routers accept an exact model ID. Others offer automatic model selection, provider fallbacks or policies based on price and latency. Treat each as a separate capability to verify. A shared endpoint is not evidence that automatic failover is available.
 
 SealedIn provides one OpenAI- and Anthropic-compatible endpoint for its listed models. You select an exact model ID from the catalog. Its distinguishing design is an Intel TDX gateway that checks upstream attestation, described on the [trust page](/trust). Do not assume that features offered by another router are available here just because both use a compatible API.
+
+### Diagram: One client, explicit model choices
+
+The application calls one router and supplies an exact model ID. Task mappings live in your application, not an assumed automatic router policy.
+
+![One client, explicit model choices](/assets/blog/routing-topology.svg)
 
 ## When a router is useful
 
@@ -57,6 +45,12 @@ A direct provider integration can still be the better fit when you depend on a p
 Start with a fixed mapping between an application task and a tested model ID. Keep the mapping outside the prompt so it can be reviewed and changed without rewriting the task instructions. Set output limits and a spend budget, then measure completion quality alongside latency and cost.
 
 If you later add a fallback in your own application, test it as a new route. A different model may produce a different schema or interpret a tool call differently. A fallback also introduces a data destination that belongs in your privacy review. It should not silently weaken a requirement that the primary route satisfied.
+
+### Diagram: A deliberate retry policy
+
+Classify the failure first. Authentication and malformed input require a fix; rate limits call for backoff; uncertain completion requires checking duplicate work.
+
+![A deliberate retry policy](/assets/blog/retry-decision.svg)
 
 ## Connecting to SealedIn
 

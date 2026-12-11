@@ -6,27 +6,12 @@ An OpenAI-compatible API router can let you reuse the chat request format your a
 
 This walkthrough uses SealedIn's documented Chat Completions endpoint. It does not require the OpenAI SDK and does not assume that unrelated OpenAI endpoints are supported.
 
-## Field diagram
+## Visual walkthrough
 
-Three settings. One integration to verify.
-
-### 1. Base URL
-
-Use https://api.sealedin.ai/v1 when your client appends /chat/completions.
-
-Check: Avoid accidentally joining /v1 twice.
-
-### 2. API key
-
-Load SEALEDIN_KEY from your server or local secret store.
-
-Check: Never embed a real API key in public browser code.
-
-### 3. Model ID
-
-Copy the complete ID from the current catalog and send a small streaming request.
-
-Check: Request compatibility still needs model-specific testing.
+SEALEDIN / EXPLORABLE FIELD NOTE Watch an answer arrive in pieces. A simulated server-sent event stream. No request is sent and no API credit is used. POST /v1/chat/completions SAMPLE STREAM data: {"choices":[{"delta":{"content":"One "}}]}
+data: {"choices":[{"delta":{"content":"endpoint. "}}]}
+data: {"choices":[{"delta":{"content":"Your model choice."}}]}
+data: [DONE] ASSEMBLED TEXT One endpoint. Your model choice. Replay sample stream Append content deltas; the completion marker is not part of the answer.
 
 ## Start with the endpoint and catalog
 
@@ -39,6 +24,12 @@ curl --fail-with-body https://api.sealedin.ai/v1/catalog
 ```
 
 This endpoint does not require a key. The catalog contains model IDs and input and output prices. It is signed by the enclave key; downloading it with curl alone does not verify that signature or the enclave. Verification is a separate step described in the [trust documentation](/trust).
+
+### Diagram: A streaming request is a conversation
+
+The client sends one authenticated request. The server returns multiple incremental events followed by a completion marker. Collect the deltas rather than treating each event as a complete answer.
+
+![A streaming request is a conversation](/assets/blog/stream-sequence.svg)
 
 ## Send one small streaming request
 
@@ -74,6 +65,12 @@ SealedIn documents that fields outside the OpenAI chat format are removed and `n
 A `401` is an authentication problem, not an instruction to retry. A `400` with `budget_exceeded` means the key cannot cover the request's worst case; reduce the output limit or prompt size, or add credit. A `429` calls for checking `Retry-After` and reducing concurrency. A `503` can mean unavailable capacity or no verified upstream instance.
 
 A client-side timeout does not prove that the server stopped working. Blindly retrying can produce duplicate work or charges. For agents that call external tools, separately protect those tools against duplicate actions.
+
+### Diagram: Three settings to change
+
+Configure the base URL, keep the API key on your backend, and copy an exact model ID from the catalog. Test streaming and unsupported fields before migration.
+
+![Three settings to change](/assets/blog/client-config.svg)
 
 ## Validate a migration before switching users
 

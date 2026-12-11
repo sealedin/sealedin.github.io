@@ -8,4 +8,6 @@ Install the pinned packages in `requirements-blog.txt` in a virtual environment.
 
 Local preview: `python3 -m http.server 4173 --directory site`. Use `.html` URLs locally. Production GitHub Pages serves extensionless URLs.
 
-Manual checks: desktop and 320/390 px layouts, keyboard controls, all three diagram steps, play/stop, reduced-motion preference, calculator positive/empty/zero/invalid inputs, code-copy result. Animations only run on interaction and the timed walkthrough stops after one pass. Diagram text remains available without JavaScript. No calculator inputs leave the device; the existing site analytics are unchanged.
+Manual checks: desktop and 320/390 px layouts, keyboard controls, workload routing, stream replay/stop, all four matrix quadrants, both benchmark metrics, privacy checkboxes, verification HOLD/PASS, reduced-motion preference, calculator positive/empty/zero/invalid inputs, code-copy result. Animations only run on interaction and stream playback stops after one pass. Diagram text remains available without JavaScript. No calculator inputs leave the device; the existing site analytics are unchanged.
+
+`visual_blog.py` generates the six content-specific interactive labs and twelve original SVG diagrams. Run it after changes to its diagram content, then run the audit. It updates HTML, Markdown twins and `llms-full.txt` together. The labs use local CSS and JavaScript with no API calls. Also run `node --check site/assets/blog-visuals.js`.

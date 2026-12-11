@@ -6,27 +6,9 @@ A private AI API router should be evaluated by who can access a request at each 
 
 For teams choosing an LLM API, the first step is to describe the data they will send and the access they need to prevent. That makes technical claims easier to test and policy questions easier to ask.
 
-## Field diagram
+## Visual walkthrough
 
-Review each place where a prompt can be read.
-
-### 1. Your application
-
-Your client, logs and external tools need their own data controls.
-
-Check: A private endpoint cannot protect a copy in your application logs.
-
-### 2. Gateway
-
-SealedIn documents a gateway running in Intel TDX. Verify its evidence and connection binding.
-
-Check: HTTPS alone does not establish server-side confidentiality.
-
-### 3. Inference
-
-The gateway checks upstream attestation before using an instance.
-
-Check: The check does not prove which weights ran or what happened to the prompt.
+SEALEDIN / EXPLORABLE FIELD NOTE A private route can still have exposed edges. Switch on common application-side copies to see which boundaries need their own controls. This is a conceptual data-flow map. Application logs contain prompts Agent sends input to an external tool YOUR APPLICATION DOCUMENTED INFERENCE PATH TDX gateway → Attested upstream APPLICATION LOGS No prompt copy selected EXTERNAL TOOL No onward disclosure selected The application, gateway and upstream each need review. The highlighted inference boundary does not include your logs or tools.
 
 ## Map where plaintext exists
 
@@ -42,6 +24,12 @@ A retention policy describes what an operator commits to store or delete. Techni
 
 Ask for a clear account of debugging access, logs, retention and any exception to normal operation. When attestation is offered, ask how to verify it and whether the verification is tied to the connection carrying your request. Merely downloading an attestation document is not the same as validating it.
 
+### Diagram: Privacy has more than one boundary
+
+The application is a separate trust boundary. SealedIn documents a TDX gateway and attested upstream instances. Your logs, tools and payment metadata require their own review.
+
+![Privacy has more than one boundary](/assets/blog/privacy-boundaries.svg)
+
 ## Review metadata and payments too
 
 Prompt privacy does not necessarily hide the existence of a request. Network operators can observe traffic timing and volume, and the hosting provider can see IP addresses. Billing also requires some record of credit and spending.
@@ -55,6 +43,12 @@ Payment privacy is a separate choice. Public-chain transactions remain public. S
 If your application adds fallbacks, each fallback needs its own review. Sending a failed request to an ordinary endpoint can change who can read the prompt, even if the primary endpoint met your requirements. Make that decision explicit rather than hiding it inside retry logic.
 
 The same applies to tools. A private model request can produce a tool call that sends data to a search service, issue tracker or code runner. Your application controls that onward disclosure. Minimize the input sent to each tool and keep secrets out of prompts whenever possible.
+
+### Diagram: Payment routes have different boundaries
+
+USDC on Solana is bought inside the enclave. Other-coin purchases use an operator-run service outside the enclave whose keys the operator sees. Public-chain transactions remain public.
+
+![Payment routes have different boundaries](/assets/blog/payment-boundaries.svg)
 
 ## A practical selection checklist
 

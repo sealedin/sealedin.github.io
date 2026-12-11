@@ -6,27 +6,9 @@ Choosing an uncensored LLM API by a few impressive answers is unreliable. A smal
 
 The goal is to select a model for a workload. It is not to maximize the number of prompts that receive any answer.
 
-## Field diagram
+## Visual walkthrough
 
-Cost per accepted result, not just cost per token.
-
-### 1. Task set
-
-Use representative examples with synthetic data and fixed settings.
-
-Check: Record the model ID, prompt, output limit and date.
-
-### 2. Rubric
-
-Score refusal, correctness and task completion separately.
-
-Check: Use isolated tests for code and mocked tools for agents.
-
-### 3. Result
-
-Divide total evaluation spend, including retries, by accepted results.
-
-Check: Keep latency and task success visible beside cost.
+SEALEDIN / EXPLORABLE FIELD NOTE Change the metric. Change the apparent winner. Fictional candidates, 40 tasks each. These numbers illustrate scoring choices, not a SealedIn model benchmark. Accepted results Any answer Candidate A 20 / 40 Candidate B 24 / 40 On accepted results, B leads: 24 versus 20. A produced 30 answers, but 10 were incorrect. B produced 26 answers, with 2 incorrect.
 
 ## Build a task set from your product
 
@@ -53,6 +35,12 @@ For each example, record whether the model refused, whether the task was complet
 
 Use a simple rubric your team can apply consistently. For a structured task, that might be pass or fail against expected fields. For creative work, score adherence to the brief and continuity separately. Review a sample manually rather than relying only on another model's score.
 
+### Diagram: An answer is not the same as a pass
+
+Illustrative evaluation of 40 tasks: 24 accepted results, 8 incorrect answers and 8 refusals. Score correctness and refusals separately.
+
+![An answer is not the same as a pass](/assets/blog/eval-outcome-ledger.svg)
+
 ## Measure the cost of success
 
 Calculate total evaluation spend divided by the number of accepted results. Include paid retries and follow-up corrections. This measure is more informative than input price alone when one model produces long answers or needs several attempts.
@@ -68,6 +56,12 @@ Total spend ÷ accepted results. For example, $10 of total evaluation spend divi
 Try a low credit balance, a malformed request and a deliberately short client timeout in a controlled environment. Verify that your app reports the problem rather than silently dropping the request or looping on retries. Test how your client reacts if a listed model is temporarily unavailable.
 
 SealedIn's [API reference](/docs) documents `budget_exceeded`, rate limits and capacity errors. Use the [current catalog](/models) to choose candidate IDs, and review the [integration walkthrough](/blog-openai-compatible-api-router) for the initial request.
+
+### Diagram: Keep a small regression loop
+
+Keep a fixed task set, record the model and prompt, run isolated evaluations, and review regressions before shipping a change.
+
+![Keep a small regression loop](/assets/blog/evaluation-loop.svg)
 
 ## Decide what to ship
 

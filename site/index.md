@@ -2,7 +2,7 @@
 
 Sealed at origin. Opened at destination. Not in between.
 
-# Private, uncensored LLMs. One endpoint.
+# Private AI router. Uncensored LLM API.
 
 Ten open models in sealed hardware, five of them uncensored. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
 
@@ -109,3 +109,14 @@ claude
 [Claude Code, Cursor and other clients](/claude-code.md)
 
 [Blog: API routing, uncensored models and private inference](/blog.md)
+
+## One AI API router for your LLM applications
+
+SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit: a shared endpoint does not imply automatic fallback or task-based routing.
+
+- [How an AI API router works](/blog-api-router.md): model selection, integration and cost.
+- [Private AI LLM routing](/blog-private-ai-api-router.md): data flow, attestation and trust boundaries.
+- [Uncensored AI APIs and abliterated models](/blog-uncensored-llm-api.md): model behavior and what to verify.
+- [OpenAI-compatible API setup](/blog-openai-compatible-api-router.md): base URL, key and model ID.
+
+Start with the [model catalog and token prices](/models.md), then follow the [API reference](/docs.md). Review the [current beta trust limits](/trust.md) before sending sensitive data.

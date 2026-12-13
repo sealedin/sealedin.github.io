@@ -2,7 +2,7 @@
 
 Sealed at origin. Opened at destination. Not in between.
 
-# Private, uncensored LLMs. One endpoint.
+# Private AI router. Uncensored LLM API.
 
 Ten open models in sealed hardware, five of them uncensored. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
 
@@ -109,6 +109,17 @@ claude
 [Claude Code, Cursor and other clients](/claude-code.md)
 
 [Blog: API routing, uncensored models and private inference](/blog.md)
+
+## One AI API router for your LLM applications
+
+SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit: a shared endpoint does not imply automatic fallback or task-based routing.
+
+- [How an AI API router works](/blog-api-router.md): model selection, integration and cost.
+- [Private AI LLM routing](/blog-private-ai-api-router.md): data flow, attestation and trust boundaries.
+- [Uncensored AI APIs and abliterated models](/blog-uncensored-llm-api.md): model behavior and what to verify.
+- [OpenAI-compatible API setup](/blog-openai-compatible-api-router.md): base URL, key and model ID.
+
+Start with the [model catalog and token prices](/models.md), then follow the [API reference](/docs.md). Review the [current beta trust limits](/trust.md) before sending sensitive data.
 
 ---
 
@@ -820,6 +831,16 @@ SealedIn also documents an Anthropic-format endpoint and client settings for [Cl
 An uncensored LLM API exposes a language model intended to refuse fewer requests than a more restrictive variant. The label describes an intended behavior, not a standardized technical specification. It does not tell you how capable the model is, how the service handles your data or whether the output is accurate.
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
+
+## What is an abliterated API?
+
+An abliterated API serves a model whose weights have been modified to reduce refusal behavior. Abliteration is a model modification technique; an API router is the service that carries requests to a selected model. The two describe different parts of the system.
+
+Uncensored is a broader behavioral label. It does not establish that a particular model was abliterated, and neither label guarantees that every request will be answered correctly. Check the exact model card and revision instead of inferring the training method from a marketing name.
+
+SealedIn lists uncensored variants in its model catalog. Availability, model IDs and prices can change. Select the exact catalog ID, check the upstream model documentation and evaluate representative tasks before using a variant in production.
+
+For technical background, read [Maxime Labonne’s explanation of abliteration](https://huggingface.co/blog/mlabonne/abliteration). For available routes, see the [SealedIn model catalog](/models.md) and [API integration guide](/blog-openai-compatible-api-router.md).
 
 ## Separate the model from the API service
 

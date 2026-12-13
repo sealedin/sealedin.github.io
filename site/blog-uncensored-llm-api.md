@@ -6,6 +6,16 @@ An uncensored LLM API exposes a language model intended to refuse fewer requests
 
 For a developer, the useful test is concrete: does this exact model complete your legitimate application tasks more reliably, at an acceptable cost, while preserving the controls your product needs?
 
+## What is an abliterated API?
+
+An abliterated API serves a model whose weights have been modified to reduce refusal behavior. Abliteration is a model modification technique; an API router is the service that carries requests to a selected model. The two describe different parts of the system.
+
+Uncensored is a broader behavioral label. It does not establish that a particular model was abliterated, and neither label guarantees that every request will be answered correctly. Check the exact model card and revision instead of inferring the training method from a marketing name.
+
+SealedIn lists uncensored variants in its model catalog. Availability, model IDs and prices can change. Select the exact catalog ID, check the upstream model documentation and evaluate representative tasks before using a variant in production.
+
+For technical background, read [Maxime Labonne’s explanation of abliteration](https://huggingface.co/blog/mlabonne/abliteration). For available routes, see the [SealedIn model catalog](/models.md) and [API integration guide](/blog-openai-compatible-api-router.md).
+
 ## Separate the model from the API service
 
 A model's behavior comes from its training, adjustments and runtime instructions. The API service adds another layer: request handling, authentication, rate limits and potentially its own filtering or transformations. Ask about both rather than treating an uncensored model name as a complete description of the service.

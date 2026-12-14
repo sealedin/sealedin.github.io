@@ -3,7 +3,7 @@
 .scheme b { display: inline; }
 .sch-label { font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 .sch-dark .sch-label { color: #F3D02B; }
-.sch-name { font: 900 40px/1.1 'Big Shoulders Stencil', sans-serif; text-transform: uppercase; }
+.sch-name { font: 900 40px/1.1 'Big Shoulders', sans-serif; text-transform: uppercase; }
 .sch-note { font-size: 14px; line-height: 1.4; }
 .sch-box { box-sizing: border-box; display: flex; align-items: center; background: #F4F0E7; border: 3px solid #1A1714; }
 .sch-dark { background: #1A1714; color: #F4F0E7; border: 0; }

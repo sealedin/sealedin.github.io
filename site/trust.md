@@ -34,6 +34,10 @@ Spend and balance per key. That is what billing needs from us. Model, token coun
 
 - The check of the upstream cannot prove which weights ran, or what the upstream did with the prompt.
 
+- On NEAR AI Cloud the gateway checks the enclave, its application and its key service, not the build of the container image NEAR AI deploys inside it. The privacy of a request served there rests on NEAR AI's control of its deployments.
+
+- A class id is answered by either of its two upstream models, which differ in weights. The `model` field of the reply names the one that answered.
+
 ## Security model
 
 We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstreams today are Chutes and NEAR AI Cloud.

@@ -160,7 +160,7 @@ The same request with an existing key as bearer tops it up.
 This spends the owner's money. Credits are not refundable, not withdrawable and not transferable. Credits never expire.
 
 Other coins, Bitcoin and Monero among them, are sold at https://pay.sealedin.ai. That route is run by the operator outside the enclave, so the operator sees a key bought there.
-GET /pay/coins lists the coins, each with its smallest payment. POST /pay/orders with {"ticker": "xmr", "usd": 5 to 500} answers 201 with order, claim, address and amount.
+GET /pay/coins lists the coins, each with its smallest payment. POST /pay/orders with {"ticker": "xmr", "usd": 5 or more} answers 201 with order, claim, address and amount.
 Keep claim: it is shown once. Send amount of the coin to address, then GET /pay/orders/ORDER with Authorization: Bearer CLAIM until status is paid; the key is in that reply.
 One order buys one new key and cannot top one up. More: https://sealedin.ai/coins.md
 
@@ -298,6 +298,10 @@ Spend and balance per key. That is what billing needs from us. Model, token coun
 ## What cannot be verified
 
 - The check of the upstream cannot prove which weights ran, or what the upstream did with the prompt.
+
+- On NEAR AI Cloud the gateway checks the enclave, its application and its key service, not the build of the container image NEAR AI deploys inside it. The privacy of a request served there rests on NEAR AI's control of its deployments.
+
+- A class id is answered by either of its two upstream models, which differ in weights. The `model` field of the reply names the one that answered.
 
 ## Security model
 

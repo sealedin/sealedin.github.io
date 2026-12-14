@@ -101,6 +101,8 @@ twq('config','rjb1j');
     <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What cannot be verified</h2>
     <ul style="margin: 0; padding-left: 22px">
       <li>The check of the upstream cannot prove which weights ran, or what the upstream did with the prompt.</li>
+      <li>On NEAR AI Cloud the gateway checks the enclave, its application and its key service, not the build of the container image NEAR AI deploys inside it. The privacy of a request served there rests on NEAR AI's control of its deployments.</li>
+      <li>A class id is answered by either of its two upstream models, which differ in weights. The <code>model</code> field of the reply names the one that answered.</li>
     </ul>
 
     <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Security model</h2>

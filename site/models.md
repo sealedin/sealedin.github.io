@@ -1,23 +1,45 @@
 > Beta. Some things may not work as described yet.
 
-# Ten models.
+# <!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> models.
 
-GLM, Kimi, DeepSeek and Qwen over one attested API. Five of the ten are uncensored variants. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at `https://api.sealedin.ai/v1/catalog`.
+Open-weight models over one attested API, uncensored variants among them. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at `https://api.sealedin.ai/v1/catalog`.
+
+<!-- catalog:models-table -->
+
+### Two upstreams, automatic failover
 
 | Model | Price |
 |---|---:|
-| GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1.25 / 3.95 |
-| Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1.85 / 9.5 |
-| DeepSeek-V4-Flash `chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE` | 0.44 / 1.32 |
-| Qwen3.5-397B `chutes/Qwen/Qwen3.5-397B-A17B-TEE` | 0.45 / 3 |
-| Qwen3.8-27B `chutes/Qwen/Qwen3.8-27B-TEE` | 0.039 / 1.25 |
-| GLM-5.3-Flash Uncensored `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 0.12 / 0.45 |
-| DeepSeek-V4.1-Flash Uncensored `chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE` | 0.25 / 1.07 |
-| Qwen3.8-27B Uncensored `chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE` | 0.039 / 1.25 |
-| Inkling-2-Mini Uncensored `chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE` | 0.1 / 0.4 |
-| Gemma-4-31B Heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` | 0.12 / 0.37 |
+| `deepseek-v4.1-flash-uncensored`: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE | 0.35 / 1.4 |
+| `qwen3.8-27b`: Chutes Qwen/Qwen3.8-27B-TEE, then NEAR AI Qwen/Qwen3.8-27B | 0.06 / 1.35 |
+| `qwen3.8-27b-uncensored`: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE | 0.06 / 1.5 |
 
-Prices as of 2026-12-01.
+### Chutes
+
+| Model | Price |
+|---|---:|
+| Ergo `chutes/Amazon-FMR/Ergo-TEE` | 0.85 / 2.65 |
+| Qwen4-35B-A3B `chutes/Qwen/Qwen4-35B-A3B-TEE` | 0.029 / 0.175 |
+| gemma-4-31B-it-heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` | 0.4 / 1.2 |
+| GLM-5.3-Flash-UNCENSORED `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 0.165 / 0.55 |
+| gemma-4-26B-A4B-it `chutes/google/gemma-4-26B-A4B-it-TEE` | 0.032 / 0.117 |
+| gemma-4-31B-turbo `chutes/google/gemma-4-31B-turbo-TEE` | 0.12 / 0.37 |
+| Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1.85 / 9.5 |
+| Inkling-2-Mini `chutes/thinkingmachines/Inkling-2-Mini-TEE` | 0.0241 / 0.0965 |
+| GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1.25 / 3.95 |
+
+### NEAR AI
+
+| Model | Price |
+|---|---:|
+| DeepSeek-V4.1-Flash-1017 `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.3 / 1.2 |
+| glm-5.3-flash `nearai/z-ai/glm-5.3-flash` | 0.08 / 0.5 |
+
+<!-- /catalog:models-table -->
+
+An id without a provider prefix is a class: one model at two upstreams. The first one answers; if it fails before the reply starts, the second one answers instead. The `model` field of the reply names the upstream that answered. A class costs the higher of its two list prices. A key works with the ids that were sold when it was issued; `GET /v1/models` lists them.
+
+Prices as of <!-- catalog:list-date -->2026-12-14<!-- /catalog:list-date -->.
 
 [How the GPU attestation is checked](/trust.md)
 

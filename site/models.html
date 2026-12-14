@@ -21,6 +21,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
+<script src="/assets/catalog.js" defer></script>
 <style>body{margin:0;background:#F4F0E7}a{color:#1A1714}a:hover{color:#7A5A1E}</style>
 <!-- X conversion tracking base code -->
 <script>
@@ -42,8 +43,8 @@ twq('config','rjb1j');
     <a href="/#buy" style="background: #F3D02B; border: 2px solid #1A1714; padding: 10px 16px; text-decoration: none">Get a key</a>
   </header>
   <main style="max-width: 1120px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(16px, 4.4vw, 64px)">
-    <h1 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 72px); line-height: 0.95; text-transform: uppercase">Ten models.</h1>
-    <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.55">GLM, Kimi, DeepSeek and Qwen over one attested API. Five of the ten are uncensored variants. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at <code style="font: 400 15px 'IBM Plex Mono', monospace; overflow-wrap: anywhere">https://api.sealedin.ai/v1/catalog</code>.</p>
+    <h1 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 72px); line-height: 0.95; text-transform: uppercase"><span data-catalog="count-cap"><!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --></span> models.</h1>
+    <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.55">Open-weight models over one attested API, uncensored variants among them. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at <code style="font: 400 15px 'IBM Plex Mono', monospace; overflow-wrap: anywhere">https://api.sealedin.ai/v1/catalog</code>.</p>
     <div style="margin-top: 36px; overflow-x: auto; border-top: 3px solid #1A1714">
       <table style="width: 100%; border-collapse: collapse">
         <thead>
@@ -52,92 +53,29 @@ twq('config','rjb1j');
             <th scope="col" style="padding: 12px 0 12px 8px; text-align: right">Price</th>
           </tr>
         </thead>
-        <tbody>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">GLM-5.2</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/zai-org/GLM-5.2-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">1.25 / 3.95</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Kimi-K3</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/moonshotai/Kimi-K3-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">1.85 / 9.5</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">DeepSeek-V4-Flash</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.44 / 1.32</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Qwen3.5-397B</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/Qwen/Qwen3.5-397B-A17B-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.45 / 3</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Qwen3.8-27B</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/Qwen/Qwen3.8-27B-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.039 / 1.25</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">GLM-5.3-Flash Uncensored</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.12 / 0.45</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">DeepSeek-V4.1-Flash Uncensored</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.25 / 1.07</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Qwen3.8-27B Uncensored</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.039 / 1.25</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Inkling-2-Mini Uncensored</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.1 / 0.4</td>
-            </tr>
-          
-            <tr style="border-top: 1px solid #1A1714">
-              <td style="padding: 14px 8px 14px 0">
-                <span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Gemma-4-31B Heretic</span>
-                <code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/coder3101/gemma-4-31B-it-heretic-TEE</code>
-              </td>
-              <td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.12 / 0.37</td>
-            </tr>
-          
-        </tbody>
+        <tbody data-catalog="models-table"><!-- catalog:models-table -->
+<tr style="border-top: 3px solid #1A1714"><th colspan="2" scope="colgroup" style="padding: 22px 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5A1E; text-align: left">Two upstreams, automatic failover</th></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">deepseek-v4.1-flash-uncensored</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">deepseek-v4.1-flash-uncensored</code><span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere">NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE</span></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.35 / 1.4</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">qwen3.8-27b</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">qwen3.8-27b</code><span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere">Chutes Qwen/Qwen3.8-27B-TEE, then NEAR AI Qwen/Qwen3.8-27B</span></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.06 / 1.35</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">qwen3.8-27b-uncensored</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">qwen3.8-27b-uncensored</code><span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere">NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE</span></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.06 / 1.5</td></tr>
+<tr style="border-top: 3px solid #1A1714"><th colspan="2" scope="colgroup" style="padding: 22px 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5A1E; text-align: left">Chutes</th></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Ergo</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/Amazon-FMR/Ergo-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.85 / 2.65</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Qwen4-35B-A3B</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/Qwen/Qwen4-35B-A3B-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.029 / 0.175</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">gemma-4-31B-it-heretic</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/coder3101/gemma-4-31B-it-heretic-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.4 / 1.2</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">GLM-5.3-Flash-UNCENSORED</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.165 / 0.55</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">gemma-4-26B-A4B-it</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/google/gemma-4-26B-A4B-it-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.032 / 0.117</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">gemma-4-31B-turbo</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/google/gemma-4-31B-turbo-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.12 / 0.37</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Kimi-K3</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/moonshotai/Kimi-K3-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">1.85 / 9.5</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">Inkling-2-Mini</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/thinkingmachines/Inkling-2-Mini-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.0241 / 0.0965</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">GLM-5.2</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">chutes/zai-org/GLM-5.2-TEE</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">1.25 / 3.95</td></tr>
+<tr style="border-top: 3px solid #1A1714"><th colspan="2" scope="colgroup" style="padding: 22px 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5A1E; text-align: left">NEAR AI</th></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">DeepSeek-V4.1-Flash-1017</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.3 / 1.2</td></tr>
+<tr style="border-top: 1px solid #1A1714"><td style="padding: 14px 8px 14px 0"><span style="display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase">glm-5.3-flash</span><code style="display: block; margin-top: 4px; font: 400 12px/1.45 'IBM Plex Mono', monospace; overflow-wrap: anywhere">nearai/z-ai/glm-5.3-flash</code></td><td style="padding: 14px 0 14px 8px; text-align: right; white-space: nowrap; vertical-align: top; font: 400 clamp(14px, 2vw, 22px) 'IBM Plex Mono', monospace">0.08 / 0.5</td></tr>
+<!-- /catalog:models-table --></tbody>
       </table>
     </div>
-    <p style="margin: 18px 0 0; font-size: 14px; line-height: 1.55">Prices as of 2026-12-01.</p>
+    <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.55">An id without a provider prefix is a class: one model at two upstreams. The first one answers; if it fails before the reply starts, the second one answers instead. The <code style="font: 400 15px 'IBM Plex Mono', monospace; overflow-wrap: anywhere">model</code> field of the reply names the upstream that answered. A class costs the higher of its two list prices. A key works with the ids that were sold when it was issued; <code style="font: 400 15px 'IBM Plex Mono', monospace; overflow-wrap: anywhere">GET /v1/models</code> lists them.</p>
+    <p style="margin: 18px 0 0; font-size: 14px; line-height: 1.55">Prices as of <span data-catalog="list-date"><!-- catalog:list-date -->2026-12-14<!-- /catalog:list-date --></span>.</p>
     <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.55"><a href="/trust">How the GPU attestation is checked</a></p>
   </main>
   <footer style="padding: 24px clamp(16px, 4.4vw, 64px); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">

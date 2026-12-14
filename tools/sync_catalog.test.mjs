@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fill, sync } from './sync_catalog.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const catalog = createRequire(import.meta.url)('../site/assets/catalog.js');
+const live = () => JSON.parse(readFileSync(join(here, 'testdata/catalog.json'), 'utf8'));
+const model = (over) => ({ id: 'chutes/a/B-TEE', provider: 'chutes', input_usd_per_mtok: '1', output_usd_per_mtok: '2', ...over });
+const one = (over) => ({ list_as_of: '2026-12-14', models: [model(over)] });
+
+function copyOfSite() {
+  const dir = mkdtempSync(join(tmpdir(), 'site-'));
+  cpSync(join(here, '../site'), dir, { recursive: true });
+  return dir;
+}
+
+test('the committed site is what the fixture catalog renders', () => {
+  assert.deepEqual(sync(copyOfSite(), live()), []);
+});
+
+test('a changed catalog reaches pages, twins and llms-full.txt, and a second run writes nothing', () => {
+  const dir = copyOfSite();
+  const c = live();
+  c.models = c.models.filter((m) => m.id !== 'chutes/moonshotai/Kimi-K3-TEE');
+  c.models[0].output_usd_per_mtok = '7.77';
+  c.list_as_of = '2027-01-02';
+  const changed = sync(dir, c).map((p) => p.slice(dir.length + 1)).sort();
+  assert.deepEqual(changed, ['agents.html', 'agents.md', 'claude-code.html', 'claude-code.md', 'index.html', 'index.md', 'llms-full.txt', 'models.html', 'models.md']);
+  for (const name of ['models.html', 'models.md', 'agents.html', 'agents.md', 'index.html', 'index.md', 'llms-full.txt']) {
+    const text = readFileSync(join(dir, name), 'utf8');
+    assert.ok(!text.includes('Kimi-K3'), `${name} still lists the removed model`);
+    assert.ok(text.includes('7.77'), `${name} lacks the new price`);
+  }
+  assert.ok(readFileSync(join(dir, 'models.md'), 'utf8').includes('# <!-- catalog:count-cap -->Thirteen<!-- /catalog:count-cap --> models.'));
+  assert.ok(readFileSync(join(dir, 'agents.md'), 'utf8').includes('2027-01-02'));
+  assert.deepEqual(sync(dir, c), []);
+});
+
+test('agents.html and agents.md carry the same list', () => {
+  const region = /<!-- catalog:agents-models -->([\s\S]*?)<!-- \/catalog:agents-models -->/;
+  const html = readFileSync(join(here, '../site/agents.html'), 'utf8').match(region)[1];
+  const md = readFileSync(join(here, '../site/agents.md'), 'utf8').match(region)[1];
+  assert.equal(html, md);
+});
+
+test('every hook in a page names a region with a marker pair inside it', () => {
+  for (const name of readdirSync(join(here, '../site')).filter((n) => n.endsWith('.html'))) {
+    const text = readFileSync(join(here, '../site', name), 'utf8');
+    for (const [, region, inner] of text.matchAll(/data-catalog="([^"]*)"[^>]*>(<!-- catalog:([a-z-]+) -->)?/g)) {
+      assert.ok(catalog.regions[region], `${name}: unknown region ${region}`);
+      assert.equal(inner, `<!-- catalog:${region} -->`, `${name}: hook ${region} without its marker`);
+    }
+  }
+});
+
+test('a catalog that cannot be shown is refused and nothing is written', () => {
+  const bad = [
+    {}, { list_as_of: '2026-12-14', models: [] }, { ...one(), list_as_of: 'today' },
+    one({ id: 'a<b' }), one({ id: 'a b' }), one({ input_usd_per_mtok: '1e3' }), one({ output_usd_per_mtok: '<b>' }),
+    one({ provider: 'Chutes!' }), one({ provider: 'class' }), one({ members: [{ provider: 'chutes', upstream_id: 'x' }] }),
+    one({ provider: 'class', members: [{ provider: 'chutes', upstream_id: 'x|y' }] }),
+    { list_as_of: '2026-12-14', models: [model(), model()] },
+  ];
+  for (const c of bad) assert.notEqual(catalog.check(c), '', JSON.stringify(c));
+  const dir = copyOfSite();
+  const before = readFileSync(join(dir, 'models.html'), 'utf8');
+  assert.throws(() => sync(dir, one({ id: 'a<b' })), /catalog refused/);
+  assert.equal(readFileSync(join(dir, 'models.html'), 'utf8'), before);
+});
+
+test('an unknown region or a marker without its pair stops the run before any write', () => {
+  assert.throws(() => fill('<!-- catalog:nope -->x<!-- /catalog:nope -->', live(), false), /unknown region nope/);
+  assert.throws(() => fill('<!-- catalog:count -->x', live(), false), /no pair/);
+  const dir = copyOfSite();
+  const before = readFileSync(join(dir, 'agents.md'), 'utf8');
+  writeFileSync(join(dir, 'trust.md'), readFileSync(join(dir, 'trust.md'), 'utf8') + '\n<!-- catalog:count -->x\n');
+  const c = live();
+  c.list_as_of = '2027-01-02';
+  assert.throws(() => sync(dir, c), /trust\.md/);
+  assert.equal(readFileSync(join(dir, 'agents.md'), 'utf8'), before);
+});
+
+test('markup is escaped and a provider the site does not know is shown under its own name', () => {
+  assert.equal(catalog.toHTML({ tag: 'b', style: 'a"b', attrs: { x: '<' }, children: ['<i>&'] }), '<b x="&lt;" style="a&quot;b">&lt;i&gt;&amp;</b>');
+  const c = one({ id: 'newone/x/Y-TEE', provider: 'newone' });
+  assert.ok(catalog.regions['models-table'].md(c).startsWith('### newone\n'));
+  assert.equal(catalog.label(c.models[0]), 'Y');
+});

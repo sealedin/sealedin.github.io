@@ -4,7 +4,7 @@ Sealed at origin. Opened at destination. Not in between.
 
 # Private AI router. Uncensored LLM API.
 
-Ten open models in sealed hardware, five of them uncensored. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
+<!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> open models in sealed hardware, uncensored ones among them. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
 
 [Get your API key](#three-steps-then-it-runs)
 
@@ -18,29 +18,42 @@ Got an agent? Hand it this:
 Read https://sealedin.ai/agents.md and set up SealedIn as the model endpoint.
 ```
 
-## Ten models. One key.
+## <!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> models. One key.
 
 USD per million tokens, input / output.
 
-### Standard
+<!-- catalog:home-models -->
+
+### Two upstreams, automatic failover
 
 | Model | Price |
 |---|---:|
-| GLM-5.2 | 1.25 / 3.95 |
+| deepseek-v4.1-flash-uncensored | 0.35 / 1.4 |
+| qwen3.8-27b | 0.06 / 1.35 |
+| qwen3.8-27b-uncensored | 0.06 / 1.5 |
+
+### Chutes
+
+| Model | Price |
+|---|---:|
+| Ergo | 0.85 / 2.65 |
+| Qwen4-35B-A3B | 0.029 / 0.175 |
+| gemma-4-31B-it-heretic | 0.4 / 1.2 |
+| GLM-5.3-Flash-UNCENSORED | 0.165 / 0.55 |
+| gemma-4-26B-A4B-it | 0.032 / 0.117 |
+| gemma-4-31B-turbo | 0.12 / 0.37 |
 | Kimi-K3 | 1.85 / 9.5 |
-| DeepSeek-V4-Flash | 0.44 / 1.32 |
-| Qwen3.5-397B | 0.45 / 3 |
-| Qwen3.8-27B | 0.039 / 1.25 |
+| Inkling-2-Mini | 0.0241 / 0.0965 |
+| GLM-5.2 | 1.25 / 3.95 |
 
-### Uncensored
+### NEAR AI
 
 | Model | Price |
 |---|---:|
-| GLM-5.3-Flash Uncensored | 0.12 / 0.45 |
-| DeepSeek-V4.1-Flash Uncensored | 0.25 / 1.07 |
-| Qwen3.8-27B Uncensored | 0.039 / 1.25 |
-| Inkling-2-Mini Uncensored | 0.1 / 0.4 |
-| Gemma-4-31B Heretic | 0.12 / 0.37 |
+| DeepSeek-V4.1-Flash-1017 | 0.3 / 1.2 |
+| glm-5.3-flash | 0.08 / 0.5 |
+
+<!-- /catalog:home-models -->
 
 Every model runs on an attested GPU in sealed hardware. [Model ids and the signed price sheet](/models.md)
 
@@ -54,7 +67,7 @@ Your prompt is encrypted on the way and opened only inside sealed hardware. We c
 
 ### Uncensored
 
-Five uncensored models, and no filter of ours on any of the ten. What you ask is your business.
+Uncensored models, and no filter of ours on any model. What you ask is your business.
 
 ### Anonymous payment
 
@@ -78,7 +91,7 @@ Do not take our word for it. [What is verified, and what is not](/trust.md)
 | Payment | Any coin, Monero included. No name | Card; some take crypto | Card |
 | Who can read your prompt | Only the sealed hardware that runs it | The router and every provider behind it | The vendor |
 | What is kept | Spend per key | Whatever their policy says | Whatever their policy says, 30 days or more |
-| Filter | None of ours. Five uncensored models | The provider's moderation | The vendor's rules |
+| Filter | None of ours. Uncensored models | The provider's moderation | The vendor's rules |
 | Proof | Attestation you check yourself, open source | A privacy policy | A privacy policy |
 
 ## Three steps. Then it runs.

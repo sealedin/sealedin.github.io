@@ -41,13 +41,21 @@ curl https://api.sealedin.ai/v1/chat/completions \
 
 Use the exact id. Prices are on the [models page](/models.md). What is verified, and what is not, is on the [trust page](/trust.md).
 
-- GLM-5.2: `chutes/zai-org/GLM-5.2-TEE`
+<!-- catalog:model-ids -->
+
+- `deepseek-v4.1-flash-uncensored`
+- `qwen3.8-27b`
+- `qwen3.8-27b-uncensored`
+- Ergo: `chutes/Amazon-FMR/Ergo-TEE`
+- Qwen4-35B-A3B: `chutes/Qwen/Qwen4-35B-A3B-TEE`
+- gemma-4-31B-it-heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`
+- GLM-5.3-Flash-UNCENSORED: `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`
+- gemma-4-26B-A4B-it: `chutes/google/gemma-4-26B-A4B-it-TEE`
+- gemma-4-31B-turbo: `chutes/google/gemma-4-31B-turbo-TEE`
 - Kimi-K3: `chutes/moonshotai/Kimi-K3-TEE`
-- DeepSeek-V4-Flash: `chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE`
-- Qwen3.5-397B: `chutes/Qwen/Qwen3.5-397B-A17B-TEE`
-- Qwen3.8-27B: `chutes/Qwen/Qwen3.8-27B-TEE`
-- GLM-5.3-Flash Uncensored: `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`
-- DeepSeek-V4.1-Flash Uncensored: `chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE`
-- Qwen3.8-27B Uncensored: `chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE`
-- Inkling-2-Mini Uncensored: `chutes/OpenUncensored/Inkling-2-Mini-Uncensored-TEE`
-- Gemma-4-31B Heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`
+- Inkling-2-Mini: `chutes/thinkingmachines/Inkling-2-Mini-TEE`
+- GLM-5.2: `chutes/zai-org/GLM-5.2-TEE`
+- DeepSeek-V4.1-Flash-1017: `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017`
+- glm-5.3-flash: `nearai/z-ai/glm-5.3-flash`
+
+<!-- /catalog:model-ids -->

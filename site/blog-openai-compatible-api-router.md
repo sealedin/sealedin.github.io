@@ -40,7 +40,7 @@ https://api.sealedin.ai/v1/chat/completions \
 -H "Authorization: Bearer $SEALEDIN_KEY" \
 -H "Content-Type: application/json" \
 -d '{
-"model": "chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE",
+"model": "qwen3.8-27b-uncensored",
 "stream": true,
 "max_tokens": 256,
 "messages": [

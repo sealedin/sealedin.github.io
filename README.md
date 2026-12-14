@@ -4,11 +4,13 @@ purpose: Overview of the SealedIn static site and how it is deployed on GitHub P
 
 # SealedIn site
 
-Plain static site in `site/`, no build step. Each page has a Markdown twin next to it, and `agents.html` and `agents.md` carry the same text.
+Plain static site in `site/`. Each page has a Markdown twin next to it, and `agents.html` and `agents.md` carry the same text.
+
+The model list, prices, model count and list date come from the catalog the enclave signs at `https://api.sealedin.ai/v1/catalog`. `node tools/sync_catalog.mjs` writes them into the marked regions of the pages, the twins and `llms-full.txt` (`--from file.json` reads a saved catalog instead); `site/assets/catalog.js` is the renderer, and in the browser it refreshes the same regions from the live catalog. Tests: `node --test tools/sync_catalog.test.mjs`. Needs Node 20 or later, no packages.
 
 Preview: `python3 -m http.server 4173 --directory site`. Page addresses without `.html` work only on GitHub Pages.
 
-Deploy: `.github/workflows/pages.yml` publishes `site/` on push to `main`.
+Deploy: `.github/workflows/pages.yml` writes the catalog into the pages and publishes `site/`, on push to `main` and every six hours. If the catalog does not answer, the committed copy is published.
 
 ## License
 

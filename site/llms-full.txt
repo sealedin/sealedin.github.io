@@ -154,7 +154,7 @@ GET  /v1/tls                TLS endorsement
 
 ## Buying a key
 
-POST /v1/keys/buy with {"amount_usd": 5 to 500} answers 402 with an x402 `exact` challenge on Solana: USDC, treasury address, fee payer.
+POST /v1/keys/buy with {"amount_usd": 5 or more} answers 402 with an x402 `exact` challenge on Solana: USDC, treasury address, fee payer.
 Retry with the signed transaction in PAYMENT-SIGNATURE. The key is in the response after confirmation.
 The same request with an existing key as bearer tops it up.
 This spends the owner's money. Credits are not refundable, not withdrawable and not transferable. Credits never expire.
@@ -301,7 +301,7 @@ Spend and balance per key. That is what billing needs from us. Model, token coun
 
 ## Security model
 
-We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstream today is Chutes.
+We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstreams today are Chutes and NEAR AI Cloud.
 
 ## Out of scope
 
@@ -319,7 +319,7 @@ Physical attacks on the hardware, side channels and compromise of the hardware v
 
 - You are responsible for your prompts and for the content you generate.
 
-- The terms of the upstream provider, today Chutes, apply to you as well, including its indemnity for prompts and content.
+- The terms of the upstream provider that serves your request, today Chutes or NEAR AI Cloud, apply to you as well, including any indemnity for prompts and content.
 
 - Deposits are credits for inference on this endpoint and nothing else: they are not refundable, not withdrawable and not transferable. Credits never expire.
 
@@ -528,7 +528,7 @@ Returns `spki_sha256`, `not_after`, `pubkey` and `signature`. Compare `spki_sha2
 
 ### GET /v1/catalog
 
-Returns `models`, each with `id`, `input_usd_per_mtok` and `output_usd_per_mtok`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. The reply is signed by the same `pubkey`.
+Returns `models`, each with `id`, `provider`, `upstream_id`, `tier`, `input_usd_per_mtok` and `output_usd_per_mtok`, then `markup_percent`, `list_as_of`, `list_source`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. A model whose `provider` is `class` is one id served by two upstreams: its `members` name the `provider` and `upstream_id` of each in the order they are tried, and the `model` field of a reply names the one that answered. The reply is signed by the same `pubkey`. The model lists and prices on this site are written from this reply. A key works with the ids that were sold when it was issued.
 
 ```bash
 curl https://api.sealedin.ai/v1/catalog
@@ -538,7 +538,7 @@ curl https://api.sealedin.ai/v1/catalog
 
 ### POST /v1/keys/buy
 
-Body: `{"amount_usd": 20}`, from 5 to 500, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
+Body: `{"amount_usd": 20}`, 5 or more, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
 
 The 200 reply holds `key`, `alias`, `max_budget_usd`, `rpm_limit`, `models` and `transaction`. Credits are USD 1:1 with the USDC paid, not refundable, not withdrawable and not transferable. The transaction layout is in [skill.md](/skill.md).
 
@@ -641,7 +641,7 @@ curl https://api.sealedin.ai/key/info \
 - Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
 - A request body is at most 32 MiB.
 - At most 10 requests run on one key at a time.
-- A purchase is 5 to 500 USD.
+- A purchase is 5 USD or more.
 
 ## More
 
@@ -755,7 +755,7 @@ A direct provider integration can still be the better fit when you depend on a p
 
 ## A simple routing plan
 
-In SealedIn’s implementation, every catalog entry points to the same in-TD egress. The client selects a model ID; the egress resolves it to a confidential Chutes deployment and selects an eligible instance. That instance selection is not automatic selection of a different model. The [measured configuration](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/gateway/config.yaml) and [invocation code](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/invoke.go) define the distinction.
+In SealedIn’s implementation, every catalog entry points to the same in-TD egress. The client selects a model ID; the egress resolves it to a confidential deployment at Chutes or NEAR AI Cloud and selects an eligible instance. That instance selection is not automatic selection of a different model. A class id is the stated exception: it names close models at the two upstreams, and the second is tried when the first fails before a reply starts. The [measured configuration](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/gateway/config.yaml) and [invocation code](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/invoke.go) define the distinction.
 
 Start with a fixed mapping between an application task and a tested model ID. Keep the mapping outside the prompt so it can be reviewed and changed without rewriting the task instructions. Set output limits and a spend budget, then measure completion quality alongside latency and cost.
 
@@ -823,7 +823,7 @@ https://api.sealedin.ai/v1/chat/completions \
 -H "Authorization: Bearer $SEALEDIN_KEY" \
 -H "Content-Type: application/json" \
 -d '{
-"model": "chutes/orcarouter/Qwen3.8-27B-Uncensored-TEE",
+"model": "qwen3.8-27b-uncensored",
 "stream": true,
 "max_tokens": 256,
 "messages": [
@@ -920,7 +920,7 @@ Evaluate response behavior, task capability and data handling independently. Few
 
 ## Uncensored does not mean private
 
-There is a third distinction: a catalog name is not a cryptographic proof of model identity. SealedIn’s upstream verifier checks CPU and GPU evidence and encryption-key binding, but the evidence does not bind the requested chute ID or model weights. Model identity still depends on Chutes’ catalog and admission process. The [verification walkthrough](/blog-attested-inference-verification#limits) explains this limit and the beta operator-access exception.
+There is a third distinction: a catalog name is not a cryptographic proof of model identity. SealedIn’s upstream verifier checks CPU and GPU evidence and encryption-key binding, but the evidence does not bind the requested chute ID or model weights. Model identity still depends on the upstream’s catalog and admission process. The [verification walkthrough](/blog-attested-inference-verification#limits) explains this limit and the beta operator-access exception.
 
 Response behavior and data access are different questions. A model can answer freely while its hosting service logs every request. A private endpoint can host a model with restrictive behavior. Evaluate the two properties separately.
 
@@ -1098,7 +1098,7 @@ Draw the path from the user's input to the final response. Mark where TLS connec
 
 HTTPS protects data in transit between its endpoints. It does not, by itself, prevent the service at an endpoint from reading the request. A claim about confidential inference therefore needs to explain the server-side boundary as well as transport encryption.
 
-For SealedIn, the documented design places the gateway in Intel TDX and uses attested GPU instances upstream. The [trust page](/trust) explains the client-to-gateway check and the gateway-to-GPU check. It also names Chutes as the current upstream and lists what the verification cannot establish.
+For SealedIn, the documented design places the gateway in Intel TDX and uses attested GPU instances upstream. The [trust page](/trust) explains the client-to-gateway check and the gateway-to-GPU check. It also names the current upstreams, Chutes and NEAR AI Cloud, and lists what the verification cannot establish.
 
 ## Separate policy from technical evidence
 

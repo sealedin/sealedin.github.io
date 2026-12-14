@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import vm from 'node:vm';
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -90,4 +91,50 @@ test('markup is escaped and a provider the site does not know is shown under its
   const c = one({ id: 'newone/x/Y-TEE', provider: 'newone' });
   assert.ok(catalog.regions['models-table'].md(c).startsWith('### newone\n'));
   assert.equal(catalog.label(c.models[0]), 'Y');
+});
+
+// A stand-in for the browser: enough of the DOM to run the page script and read back what it built.
+function page(names, reply) {
+  const node = (tag) => ({
+    tag, attrs: {}, style: {}, children: [],
+    setAttribute(k, v) { this.attrs[k] = v; },
+    getAttribute(k) { return this.attrs[k]; },
+    appendChild(c) { this.children.push(c); },
+    replaceChildren(...c) { this.children = c; },
+  });
+  const html = (n) => (typeof n === 'string' ? catalog.toHTML(n)
+    : catalog.toHTML({ tag: n.tag, attrs: n.attrs, style: n.style.cssText, children: [] }).replace(`</${n.tag}>`, n.children.map(html).join('') + `</${n.tag}>`));
+  const hooks = names.map((name) => {
+    const hook = node('div');
+    hook.attrs['data-catalog'] = name;
+    hook.children = ['as built'];
+    return hook;
+  });
+  const context = {
+    document: { querySelectorAll: () => hooks, createElement: node, createTextNode: (s) => s },
+    fetch: async () => reply,
+  };
+  vm.runInNewContext(readFileSync(join(here, '../site/assets/catalog.js'), 'utf8'), context);
+  return { hooks, shown: (i) => hooks[i].children.map(html).join('\n') };
+}
+
+const settled = () => new Promise((done) => setTimeout(done, 10));
+
+test('in the browser every hook shows what the generator writes for the live catalog', async () => {
+  const names = Object.keys(catalog.regions);
+  const c = live();
+  c.list_as_of = '2027-01-02';
+  const p = page(names, { ok: true, json: async () => c });
+  await settled();
+  names.forEach((name, i) => {
+    assert.equal(p.shown(i), catalog.regions[name].html(c).map(catalog.toHTML).join('\n'), name);
+  });
+});
+
+test('in the browser a failed fetch or a refused catalog leaves the page as built', async () => {
+  for (const reply of [{ ok: false, status: 502 }, { ok: true, json: async () => one({ id: '<script>' }) }]) {
+    const p = page(['models-table', 'count'], reply);
+    await settled();
+    assert.deepEqual(p.hooks.map((h) => h.children), [['as built'], ['as built']]);
+  }
 });

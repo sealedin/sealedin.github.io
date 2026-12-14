@@ -44,7 +44,7 @@ Evaluate response behavior, task capability and data handling independently. Few
 
 ## Uncensored does not mean private
 
-There is a third distinction: a catalog name is not a cryptographic proof of model identity. SealedIn’s upstream verifier checks CPU and GPU evidence and encryption-key binding, but the evidence does not bind the requested chute ID or model weights. Model identity still depends on Chutes’ catalog and admission process. The [verification walkthrough](/blog-attested-inference-verification#limits) explains this limit and the beta operator-access exception.
+There is a third distinction: a catalog name is not a cryptographic proof of model identity. SealedIn’s upstream verifier checks CPU and GPU evidence and encryption-key binding, but the evidence does not bind the requested chute ID or model weights. Model identity still depends on the upstream’s catalog and admission process. The [verification walkthrough](/blog-attested-inference-verification#limits) explains this limit and the beta operator-access exception.
 
 Response behavior and data access are different questions. A model can answer freely while its hosting service logs every request. A private endpoint can host a model with restrictive behavior. Evaluate the two properties separately.
 

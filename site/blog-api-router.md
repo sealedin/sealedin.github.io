@@ -48,7 +48,7 @@ A direct provider integration can still be the better fit when you depend on a p
 
 ## A simple routing plan
 
-In SealedIn’s implementation, every catalog entry points to the same in-TD egress. The client selects a model ID; the egress resolves it to a confidential Chutes deployment and selects an eligible instance. That instance selection is not automatic selection of a different model. The [measured configuration](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/gateway/config.yaml) and [invocation code](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/invoke.go) define the distinction.
+In SealedIn’s implementation, every catalog entry points to the same in-TD egress. The client selects a model ID; the egress resolves it to a confidential deployment at Chutes or NEAR AI Cloud and selects an eligible instance. That instance selection is not automatic selection of a different model. A class id is the stated exception: it names close models at the two upstreams, and the second is tried when the first fails before a reply starts. The [measured configuration](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/gateway/config.yaml) and [invocation code](https://github.com/sealedin/gateway/blob/945ae5f6ec9f8425b9b2c22e9c4a691b40363974/internal/egress/chutes/invoke.go) define the distinction.
 
 Start with a fixed mapping between an application task and a tested model ID. Keep the mapping outside the prompt so it can be reviewed and changed without rewriting the task instructions. Set output limits and a spend budget, then measure completion quality alongside latency and cost.
 

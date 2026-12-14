@@ -36,7 +36,7 @@ Spend and balance per key. That is what billing needs from us. Model, token coun
 
 ## Security model
 
-We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstream today is Chutes.
+We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstreams today are Chutes and NEAR AI Cloud.
 
 ## Out of scope
 

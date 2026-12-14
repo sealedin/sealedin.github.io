@@ -27,7 +27,7 @@ Draw the path from the user's input to the final response. Mark where TLS connec
 
 HTTPS protects data in transit between its endpoints. It does not, by itself, prevent the service at an endpoint from reading the request. A claim about confidential inference therefore needs to explain the server-side boundary as well as transport encryption.
 
-For SealedIn, the documented design places the gateway in Intel TDX and uses attested GPU instances upstream. The [trust page](/trust) explains the client-to-gateway check and the gateway-to-GPU check. It also names Chutes as the current upstream and lists what the verification cannot establish.
+For SealedIn, the documented design places the gateway in Intel TDX and uses attested GPU instances upstream. The [trust page](/trust) explains the client-to-gateway check and the gateway-to-GPU check. It also names the current upstreams, Chutes and NEAR AI Cloud, and lists what the verification cannot establish.
 
 ## Separate policy from technical evidence
 

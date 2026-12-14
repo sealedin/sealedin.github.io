@@ -39,7 +39,7 @@ Returns `spki_sha256`, `not_after`, `pubkey` and `signature`. Compare `spki_sha2
 
 ### GET /v1/catalog
 
-Returns `models`, each with `id`, `input_usd_per_mtok` and `output_usd_per_mtok`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. The reply is signed by the same `pubkey`.
+Returns `models`, each with `id`, `provider`, `upstream_id`, `tier`, `input_usd_per_mtok` and `output_usd_per_mtok`, then `markup_percent`, `list_as_of`, `list_source`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. A model whose `provider` is `class` is one id served by two upstreams: its `members` name the `provider` and `upstream_id` of each in the order they are tried, and the `model` field of a reply names the one that answered. The reply is signed by the same `pubkey`. The model lists and prices on this site are written from this reply. A key works with the ids that were sold when it was issued.
 
 ```bash
 curl https://api.sealedin.ai/v1/catalog
@@ -49,7 +49,7 @@ curl https://api.sealedin.ai/v1/catalog
 
 ### POST /v1/keys/buy
 
-Body: `{"amount_usd": 20}`, from 5 to 500, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
+Body: `{"amount_usd": 20}`, 5 or more, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
 
 The 200 reply holds `key`, `alias`, `max_budget_usd`, `rpm_limit`, `models` and `transaction`. Credits are USD 1:1 with the USDC paid, not refundable, not withdrawable and not transferable. The transaction layout is in [skill.md](/skill.md).
 
@@ -152,7 +152,7 @@ curl https://api.sealedin.ai/key/info \
 - Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
 - A request body is at most 32 MiB.
 - At most 10 requests run on one key at a time.
-- A purchase is 5 to 500 USD.
+- A purchase is 5 USD or more.
 
 ## More
 

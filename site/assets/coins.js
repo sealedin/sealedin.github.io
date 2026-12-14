@@ -25,7 +25,7 @@
   // On the home page the same picker leads: USDC on Solana is handed to buy.js, which buys inside the enclave.
   const sealed = document.getElementById('buy-key');
   const SEALED = 'sealed';
-  const SEALED_RANGE = [5, 500];
+  const SEALED_RANGE = [5, Infinity];
   const HEADING = panel.dataset.heading || 'h2';
   const QUIET = { preventScroll: Boolean(sealed) };
   let timer = null;

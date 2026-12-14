@@ -132,9 +132,9 @@
 
   function canonicalAmount(text) {
     const value = text.trim();
-    if (!/^\d{1,3}(\.\d{1,2})?$/.test(value)) return null;
+    if (!/^\d{1,9}(\.\d{1,2})?$/.test(value)) return null;
     const amount = Number(value);
-    return amount >= 5 && amount <= 500 ? String(amount) : null;
+    return amount >= 5 ? String(amount) : null;
   }
 
   function payUrl(catalog, amount, reference, topup) {
@@ -381,7 +381,7 @@
     const amount = canonicalAmount(amountField.value);
     const key = keyField ? keyField.value.trim() : null;
     if (keyField && !isHeaderSafe(key)) return fail(error, 'Paste the key you want to top up.');
-    if (!amount) return fail(error, 'Enter an amount from 5 to 500 USD, with at most two decimals.');
+    if (!amount) return fail(error, 'Enter an amount of 5 USD or more, with at most two decimals.');
     if (!crypto.subtle) return fail(error, 'This browser cannot prepare the payment here. Open the page over https in a current browser.');
     bearer = key;
     if (keyField) keyField.value = '';

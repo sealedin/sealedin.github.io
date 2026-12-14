@@ -2,7 +2,7 @@
 
 # <!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> models.
 
-Open-weight models over one attested API, uncensored variants among them. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at `https://api.sealedin.ai/v1/catalog`.
+Open-weight models over one attested API, <!-- catalog:uncensored-among -->uncensored variants among them<!-- /catalog:uncensored-among -->. USD per million tokens, input / output. Every model runs on an attested GPU in sealed hardware. The signed price sheet is at `https://api.sealedin.ai/v1/catalog`.
 
 <!-- catalog:models-table -->
 

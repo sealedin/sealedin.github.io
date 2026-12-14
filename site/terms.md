@@ -6,7 +6,7 @@
 
 - You are responsible for your prompts and for the content you generate.
 
-- The terms of the upstream provider that serves your request, today Chutes or NEAR AI Cloud, apply to you as well, including any indemnity for prompts and content.
+- The terms of the upstream provider that serves your request, today <!-- catalog:upstreams-or -->Chutes or NEAR AI Cloud<!-- /catalog:upstreams-or -->, apply to you as well, including any indemnity for prompts and content.
 
 - Deposits are credits for inference on this endpoint and nothing else: they are not refundable, not withdrawable and not transferable. Credits never expire.
 

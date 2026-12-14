@@ -14,7 +14,7 @@ Version 1. Canonical copy: https://sealedin.ai/skill.md. Beta: some things may n
 
 ## Limits the owner sets
 
-The amount to spend and the allowed models come from the owner. If none were given, stop and ask. A purchase is 5 USD or more and is not refundable, not withdrawable and not transferable. A price above the owner's limit is a stop, not a reason to look for a workaround.
+The amount to spend and the allowed models come from the owner. If none were given, stop and ask. A purchase is <!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --> USD or more and is not refundable, not withdrawable and not transferable. A price above the owner's limit is a stop, not a reason to look for a workaround.
 
 ## Steps
 
@@ -55,7 +55,7 @@ Routes and status codes: https://sealedin.ai/openapi.json
 
 ## Calling
 
-Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
+Allow <!-- catalog:limit-call-minutes -->10<!-- /catalog:limit-call-minutes --> minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
 
 ## Report a problem
 

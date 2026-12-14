@@ -34,6 +34,7 @@ twq('config','rjb1j');
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYHPCD3WW9"></script>
 <script src="/assets/ga.js"></script>
+<script src="/assets/catalog.js" defer></script>
 </head>
 <body>
 <p style="margin: 0; padding: 6px 16px; background: #1A1714; color: #F4F0E7; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center">Beta. Some things may not work as described yet.</p>
@@ -83,7 +84,7 @@ twq('config','rjb1j');
     </div>
     <ol style="margin: 0; padding-left: 22px">
       <li style="margin-bottom: 8px"><strong>You check the gateway.</strong> GET /v1/quote returns an Intel-signed TDX quote that binds the enclave's key and measures its code. GET /v1/tls is that key's endorsement of the TLS certificate. Compare it with the certificate you are connected to: TLS ends inside the enclave, not at a proxy in front of it.</li>
-      <li><strong>The gateway checks the GPUs.</strong> Before it uses a model instance, it verifies the CPU attestation, the GPU attestation and the key binding, then rechecks every 15 minutes and encrypts each request to that instance. This runs inside the code you measured in the first check. Your prompt is encrypted on the way and opened only inside those two enclaves.</li>
+      <li><strong>The gateway checks the GPUs.</strong> Before it uses a model instance, it verifies the CPU attestation, the GPU attestation and the key binding, then rechecks every <span data-catalog="limit-reattest-minutes"><!-- catalog:limit-reattest-minutes -->15<!-- /catalog:limit-reattest-minutes --></span> minutes and encrypts each request to that instance. This runs inside the code you measured in the first check. Your prompt is encrypted on the way and opened only inside those two enclaves.</li>
     </ol>
 
     <h2 style="margin: 48px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">What we can see</h2>
@@ -94,7 +95,7 @@ twq('config','rjb1j');
       <li style="margin-bottom: 8px"><a href="https://github.com/sealedin">The source is open</a>: anyone can rebuild the image and compare its measurement with the one the enclave reports.</li>
       <li style="margin-bottom: 8px">TLS terminates inside our Intel TDX enclave, and the enclave endorses the certificate.</li>
       <li style="margin-bottom: 8px">The gateway has no administrative route reachable from outside, and its master key is derived inside the enclave.</li>
-      <li style="margin-bottom: 8px">The gateway checks the CPU attestation, the GPU attestation and the key binding of each upstream instance before using it, rechecks every 15 minutes, and encrypts each request to that instance.</li>
+      <li style="margin-bottom: 8px">The gateway checks the CPU attestation, the GPU attestation and the key binding of each upstream instance before using it, rechecks every <span data-catalog="limit-reattest-minutes"><!-- catalog:limit-reattest-minutes -->15<!-- /catalog:limit-reattest-minutes --></span> minutes, and encrypts each request to that instance.</li>
       <li>Prices come from a catalog signed by the enclave.</li>
     </ul>
 
@@ -106,7 +107,7 @@ twq('config','rjb1j');
     </ul>
 
     <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Security model</h2>
-    <p style="margin: 0">We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstreams today are Chutes and NEAR AI Cloud.</p>
+    <p style="margin: 0">We rely on TEEs: Intel TDX for the gateway, GPU enclaves for the models. As long as they are not broken, your prompts and responses stay private. They are opened only inside those TEEs. The upstreams today are <span data-catalog="upstreams-and"><!-- catalog:upstreams-and -->Chutes and NEAR AI Cloud<!-- /catalog:upstreams-and --></span>.</p>
 
     <h2 style="margin: 40px 0 10px; padding-top: 16px; border-top: 3px solid #1A1714; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Out of scope</h2>
     <p style="margin: 0">Physical attacks on the hardware, side channels and compromise of the hardware vendors.</p>

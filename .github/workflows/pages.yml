@@ -30,9 +30,12 @@ jobs:
         run: "! grep -rnE '\\[(CONTACT|REPOSITORY|TREASURY)\\]' site --include='*.html' --include='*.md' --include='*.txt'"
       - name: Test the catalog renderer against the committed pages
         run: node --test tools/sync_catalog.test.mjs
-      - name: Write the enclave's catalog into the pages
+      - name: Write the enclave's catalog and the bonus terms into the pages
         # Without an answer, or with a catalog the renderer refuses, the committed copy is published.
+        # The bonus terms are optional: without them their regions keep what they say.
         run: node tools/sync_catalog.mjs || echo "::warning::catalog not applied, publishing the committed copy"
+      - name: Copy the API description from the gateway repository
+        run: node tools/sync_openapi.mjs || echo "::warning::API description not copied, publishing the committed copy"
       - if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - if: github.ref == 'refs/heads/main'

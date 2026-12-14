@@ -25,7 +25,11 @@
   // On the home page the same picker leads: USDC on Solana is handed to buy.js, which buys inside the enclave.
   const sealed = document.getElementById('buy-key');
   const SEALED = 'sealed';
-  const SEALED_RANGE = [5, Infinity];
+  // The sealed route's smallest purchase, as the enclave's catalog states it once assets/catalog.js has read it.
+  const sealedRange = () => {
+    const stated = Number(window.sealedinLimits?.min_purchase_usd);
+    return [Number.isFinite(stated) && stated > 0 ? stated : 5, Infinity];
+  };
   const HEADING = panel.dataset.heading || 'h2';
   const QUIET = { preventScroll: Boolean(sealed) };
   let timer = null;
@@ -304,7 +308,7 @@
     const picker = coinPicker(entries, () => describe());
     const chosen = () => picker.entry.value;
     const coinRange = [Number(list.min_usd) || 5, Number(list.max_usd) || Infinity];
-    const range = () => (chosen() === SEALED ? SEALED_RANGE : coinRange);
+    const range = () => (chosen() === SEALED ? sealedRange() : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
     const about = el('p', { className: 'coins-about', hidden: !sealed });

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Writes the enclave's catalog into the site: every region between <!-- catalog:NAME --> and
-// <!-- /catalog:NAME --> in site/*.html and site/*.md, then llms-full.txt as the join of the twins.
-// Usage: node tools/sync_catalog.mjs [--from catalog.json] [--site dir]
-// Without --from it reads the live catalog. Nothing is written unless every file renders.
+// Writes the enclave's catalog and the bonus terms into the site: every region between <!-- catalog:NAME --> and
+// <!-- /catalog:NAME --> in site/*.html, site/*.md and site/llms.txt, then llms-full.txt as the join of the twins.
+// Usage: node tools/sync_catalog.mjs [--from catalog.json] [--bonus terms.json] [--site dir]
+// Without --from it reads the live catalog, without --bonus the live bonus terms. Nothing is written unless every
+// file renders. The catalog is required; without the bonus terms their regions stay as they are.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,12 +20,17 @@ export const TWINS = ['index', 'agents', 'models', 'trust', 'terms', 'privacy', 
 const REGION = /<!-- catalog:([a-z-]+) -->[\s\S]*?<!-- \/catalog:\1 -->/g;
 const MARKER = /<!-- \/?catalog:[a-z-]+ -->/g;
 
-// fill returns the text with every region rendered from the catalog c, as HTML or as Markdown.
-export function fill(text, c, markdown) {
-  const out = text.replace(REGION, (_, name) => {
+// fill returns the text with every region rendered from its source in data ({ catalog, bonus }), as HTML or as
+// Markdown. A region whose source is missing, or has no value for it, is left as it is.
+export function fill(text, data, markdown) {
+  const out = text.replace(REGION, (whole, name) => {
     const region = catalog.regions[name];
     if (!region) throw new Error(`unknown region ${name}`);
-    const body = markdown ? region.md(c) : region.html(c).map(catalog.toHTML).join('\n');
+    const from = data[region.source];
+    if (!from) return whole;
+    const made = markdown ? region.md(from) : region.html(from);
+    if (made === null) return whole;
+    const body = markdown ? made : made.map(catalog.toHTML).join('\n');
     const pad = region.inline ? '' : markdown ? '\n\n' : '\n';
     return `<!-- catalog:${name} -->${pad}${body}${pad}<!-- /catalog:${name} -->`;
   });
@@ -35,15 +41,18 @@ export function fill(text, c, markdown) {
 }
 
 // sync renders every page of the site folder and returns the names of the files it changed.
-export function sync(site, c) {
+// bonus is the terms of the bonus service, or nothing when they could not be read.
+export function sync(site, c, bonus) {
   const problem = catalog.check(c);
   if (problem !== '') throw new Error(`catalog refused: ${problem}`);
+  if (bonus && catalog.checkBonus(bonus) !== '') throw new Error(`bonus terms refused: ${catalog.checkBonus(bonus)}`);
+  const data = { catalog: c, bonus };
   const files = new Map();
   for (const name of readdirSync(site).sort()) {
-    if (!/\.(html|md)$/.test(name)) continue;
+    if (!/\.(html|md)$/.test(name) && name !== 'llms.txt') continue;
     const path = join(site, name);
     try {
-      files.set(path, fill(readFileSync(path, 'utf8'), c, name.endsWith('.md')));
+      files.set(path, fill(readFileSync(path, 'utf8'), data, !name.endsWith('.html')));
     } catch (err) {
       throw new Error(`${name}: ${err.message}`);
     }
@@ -58,16 +67,30 @@ export function sync(site, c) {
   return changed;
 }
 
-async function load(from) {
+async function load(from, url) {
   if (from) return JSON.parse(readFileSync(from, 'utf8'));
-  const reply = await fetch(catalog.URL, { signal: AbortSignal.timeout(20000) });
-  if (!reply.ok) throw new Error(`catalog answered ${reply.status}`);
+  const reply = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (!reply.ok) throw new Error(`${url} answered ${reply.status}`);
   return reply.json();
+}
+
+// The bonus service runs apart from the enclave and may be down: then its regions keep what they say.
+async function loadBonus(from) {
+  try {
+    const terms = await load(from, catalog.BONUS_URL);
+    const problem = catalog.checkBonus(terms);
+    if (problem !== '') throw new Error(`terms refused: ${problem}`);
+    return terms;
+  } catch (err) {
+    console.error(`catalog: bonus terms not applied: ${err.message}`);
+    return undefined;
+  }
 }
 
 async function main(args) {
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-  const changed = sync(option('--site') || join(root, 'site'), await load(option('--from')));
+  const c = await load(option('--from'), catalog.URL);
+  const changed = sync(option('--site') || join(root, 'site'), c, await loadBonus(option('--bonus')));
   console.log(changed.length === 0 ? 'catalog: site is current' : `catalog: wrote ${changed.join(', ')}`);
 }
 

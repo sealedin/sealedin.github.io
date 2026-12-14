@@ -49,7 +49,7 @@ curl https://api.sealedin.ai/v1/catalog
 
 ### POST /v1/keys/buy
 
-Body: `{"amount_usd": 20}`, 5 or more, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
+Body: `{"amount_usd": 20}`, <!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --> or more, at most six decimals. Without a payment the reply is 402 with an x402 `exact` challenge in the `PAYMENT-REQUIRED` header, base64 JSON. Repeat the request with the signed transaction in the `PAYMENT-SIGNATURE` header. The gateway pays the network fee. With an existing key as bearer the amount is added to that key and the reply carries no key.
 
 The 200 reply holds `key`, `alias`, `max_budget_usd`, `rpm_limit`, `models` and `transaction`. Credits are USD 1:1 with the USDC paid, not refundable, not withdrawable and not transferable. The transaction layout is in [skill.md](/skill.md).
 
@@ -73,7 +73,7 @@ curl -i https://api.sealedin.ai/v1/keys/buy \
 
 ### POST /v1/keys/recover
 
-Body: `{"transaction", "payer", "timestamp", "signature"}`. The wallet signs the bytes `sealedin-key-recover-v1`, one NUL, the 64 raw bytes of the transaction signature and the timestamp as 8 big-endian bytes. The timestamp must be within two minutes of now and a proof works once. The reply is the same key, or for a top-up the amount credited.
+Body: `{"transaction", "payer", "timestamp", "signature"}`. The wallet signs the bytes `sealedin-key-recover-v1`, one NUL, the 64 raw bytes of the transaction signature and the timestamp as 8 big-endian bytes. The timestamp must be within <!-- catalog:limit-recover-minutes -->2<!-- /catalog:limit-recover-minutes --> minutes of now and a proof works once. The reply is the same key, or for a top-up the amount credited.
 
 | Status | Meaning |
 |---|---|
@@ -104,7 +104,7 @@ For people paying from a wallet by QR or link. Body: `{"code": "..."}`, the 32-b
 
 ### POST /v1/chat/completions
 
-The OpenAI chat format. Use `stream: true` and allow 10 minutes per call. `n` above 1 is refused. Fields outside the OpenAI chat format are removed. Model ids and prices are on the [models page](/models.md).
+The OpenAI chat format. Use `stream: true` and allow <!-- catalog:limit-call-minutes -->10<!-- /catalog:limit-call-minutes --> minutes per call. `n` above 1 is refused. Fields outside the OpenAI chat format are removed. Model ids and prices are on the [models page](/models.md).
 
 ```bash
 curl -N https://api.sealedin.ai/v1/chat/completions \
@@ -118,13 +118,13 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 | 200 | The completion, or a server-sent event stream when `stream` is true |
 | 400 | A malformed request, or `budget_exceeded`: the key cannot cover the worst case of this request. Lower `max_tokens`, shorten the prompt or top up |
 | 401 | Missing, unknown or blocked key |
-| 413 | The body is over 32 MiB |
-| 429 | Rate limit, or more than 10 requests running on the key. See `Retry-After` |
+| 413 | The body is over <!-- catalog:limit-body-mib -->32<!-- /catalog:limit-body-mib --> MiB |
+| 429 | Rate limit, or more than <!-- catalog:limit-parallel -->10<!-- /catalog:limit-parallel --> requests running on the key. See `Retry-After` |
 | 503 | No capacity, or no verified upstream instance for the model |
 
 ### POST /v1/messages
 
-The Anthropic format. Send `anthropic-version: 2023-06-01`. Use `stream: true` and allow 10 minutes per call. The status codes are those of `/v1/chat/completions`.
+The Anthropic format. Send `anthropic-version: 2023-06-01`. Use `stream: true` and allow <!-- catalog:limit-call-minutes -->10<!-- /catalog:limit-call-minutes --> minutes per call. The status codes are those of `/v1/chat/completions`.
 
 ```bash
 curl -N https://api.sealedin.ai/v1/messages \
@@ -149,10 +149,11 @@ curl https://api.sealedin.ai/key/info \
 
 ## Limits
 
-- Allow 10 minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
-- A request body is at most 32 MiB.
-- At most 10 requests run on one key at a time.
-- A purchase is 5 USD or more.
+- Allow <!-- catalog:limit-call-minutes -->10<!-- /catalog:limit-call-minutes --> minutes per call. A model can reason for a minute or more before the first chunk. A client that gives up early may still be charged for the whole reply.
+- A request body is at most <!-- catalog:limit-body-mib -->32<!-- /catalog:limit-body-mib --> MiB.
+- At most <!-- catalog:limit-parallel -->10<!-- /catalog:limit-parallel --> requests run on one key at a time.
+- A bought key allows <!-- catalog:limit-rpm -->60<!-- /catalog:limit-rpm --> requests per minute.
+- A purchase is <!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --> USD or more.
 
 ## More
 

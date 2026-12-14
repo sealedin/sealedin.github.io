@@ -218,7 +218,7 @@
       ]));
       g.models.forEach(function (m) {
         var cell = [
-          el('span', "display: block; font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase", [label(m)])
+          el('span', "display: block; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(21px, 3vw, 32px); line-height: 1.1; text-transform: uppercase", [label(m)])
         ];
         // A class id is its own label, so it is not printed twice.
         if (label(m) !== m.id) {

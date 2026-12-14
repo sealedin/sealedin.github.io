@@ -91,6 +91,8 @@ test('markup is escaped and a provider the site does not know is shown under its
   const c = one({ id: 'newone/x/Y-TEE', provider: 'newone' });
   assert.ok(catalog.regions['models-table'].md(c).startsWith('### newone\n'));
   assert.equal(catalog.label(c.models[0]), 'Y');
+  assert.equal(catalog.label({ id: 'chutes/coder3101/gemma-4-31B-it-heretic-TEE' }), 'Gemma-4-31B Heretic');
+  assert.equal(catalog.label({ id: 'chutes/acme/New-Model-TEE' }), 'New-Model');
 });
 
 // A stand-in for the browser: enough of the DOM to run the page script and read back what it built.

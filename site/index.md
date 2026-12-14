@@ -28,20 +28,20 @@ USD per million tokens, input / output.
 
 | Model | Price |
 |---|---:|
-| deepseek-v4.1-flash-uncensored | 0.35 / 1.4 |
-| qwen3.8-27b | 0.06 / 1.35 |
-| qwen3.8-27b-uncensored | 0.06 / 1.5 |
+| DeepSeek-V4.1-Flash Uncensored | 0.35 / 1.4 |
+| Qwen3.8-27B | 0.06 / 1.35 |
+| Qwen3.8-27B Uncensored | 0.06 / 1.5 |
 
 ### Chutes
 
 | Model | Price |
 |---|---:|
 | Ergo | 0.85 / 2.65 |
-| Qwen4-35B-A3B | 0.029 / 0.175 |
-| gemma-4-31B-it-heretic | 0.4 / 1.2 |
-| GLM-5.3-Flash-UNCENSORED | 0.165 / 0.55 |
-| gemma-4-26B-A4B-it | 0.032 / 0.117 |
-| gemma-4-31B-turbo | 0.12 / 0.37 |
+| Qwen4-35B | 0.029 / 0.175 |
+| Gemma-4-31B Heretic | 0.4 / 1.2 |
+| GLM-5.3-Flash Uncensored | 0.165 / 0.55 |
+| Gemma-4-26B | 0.032 / 0.117 |
+| Gemma-4-31B Turbo | 0.12 / 0.37 |
 | Kimi-K3 | 1.85 / 9.5 |
 | Inkling-2-Mini | 0.0241 / 0.0965 |
 | GLM-5.2 | 1.25 / 3.95 |
@@ -50,8 +50,8 @@ USD per million tokens, input / output.
 
 | Model | Price |
 |---|---:|
-| DeepSeek-V4.1-Flash-1017 | 0.3 / 1.2 |
-| glm-5.3-flash | 0.08 / 0.5 |
+| DeepSeek-V4.1-Flash | 0.3 / 1.2 |
+| GLM-5.3-Flash | 0.08 / 0.5 |
 
 <!-- /catalog:home-models -->
 

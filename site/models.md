@@ -10,20 +10,20 @@ Open-weight models over one attested API, uncensored variants among them. USD pe
 
 | Model | Price |
 |---|---:|
-| `deepseek-v4.1-flash-uncensored`: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE | 0.35 / 1.4 |
-| `qwen3.8-27b`: Chutes Qwen/Qwen3.8-27B-TEE, then NEAR AI Qwen/Qwen3.8-27B | 0.06 / 1.35 |
-| `qwen3.8-27b-uncensored`: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE | 0.06 / 1.5 |
+| DeepSeek-V4.1-Flash Uncensored `deepseek-v4.1-flash-uncensored`: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE | 0.35 / 1.4 |
+| Qwen3.8-27B `qwen3.8-27b`: Chutes Qwen/Qwen3.8-27B-TEE, then NEAR AI Qwen/Qwen3.8-27B | 0.06 / 1.35 |
+| Qwen3.8-27B Uncensored `qwen3.8-27b-uncensored`: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE | 0.06 / 1.5 |
 
 ### Chutes
 
 | Model | Price |
 |---|---:|
 | Ergo `chutes/Amazon-FMR/Ergo-TEE` | 0.85 / 2.65 |
-| Qwen4-35B-A3B `chutes/Qwen/Qwen4-35B-A3B-TEE` | 0.029 / 0.175 |
-| gemma-4-31B-it-heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` | 0.4 / 1.2 |
-| GLM-5.3-Flash-UNCENSORED `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 0.165 / 0.55 |
-| gemma-4-26B-A4B-it `chutes/google/gemma-4-26B-A4B-it-TEE` | 0.032 / 0.117 |
-| gemma-4-31B-turbo `chutes/google/gemma-4-31B-turbo-TEE` | 0.12 / 0.37 |
+| Qwen4-35B `chutes/Qwen/Qwen4-35B-A3B-TEE` | 0.029 / 0.175 |
+| Gemma-4-31B Heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` | 0.4 / 1.2 |
+| GLM-5.3-Flash Uncensored `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 0.165 / 0.55 |
+| Gemma-4-26B `chutes/google/gemma-4-26B-A4B-it-TEE` | 0.032 / 0.117 |
+| Gemma-4-31B Turbo `chutes/google/gemma-4-31B-turbo-TEE` | 0.12 / 0.37 |
 | Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1.85 / 9.5 |
 | Inkling-2-Mini `chutes/thinkingmachines/Inkling-2-Mini-TEE` | 0.0241 / 0.0965 |
 | GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1.25 / 3.95 |
@@ -32,8 +32,8 @@ Open-weight models over one attested API, uncensored variants among them. USD pe
 
 | Model | Price |
 |---|---:|
-| DeepSeek-V4.1-Flash-1017 `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.3 / 1.2 |
-| glm-5.3-flash `nearai/z-ai/glm-5.3-flash` | 0.08 / 0.5 |
+| DeepSeek-V4.1-Flash `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.3 / 1.2 |
+| GLM-5.3-Flash `nearai/z-ai/glm-5.3-flash` | 0.08 / 0.5 |
 
 <!-- /catalog:models-table -->
 

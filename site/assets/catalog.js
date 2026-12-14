@@ -39,9 +39,28 @@
     return '';
   }
 
-  // label is the short name of a model: the last part of its id without the enclave suffix.
+  // NAMES are the display names of the ids we know. They are the site's wording, not a catalog fact:
+  // an id that is not here is shown under the name derived from it, so a new model needs no edit.
+  var NAMES = {
+    'qwen3.8-27b': 'Qwen3.8-27B',
+    'qwen3.8-27b-uncensored': 'Qwen3.8-27B Uncensored',
+    'deepseek-v4.1-flash-uncensored': 'DeepSeek-V4.1-Flash Uncensored',
+    'chutes/moonshotai/Kimi-K3-TEE': 'Kimi-K3',
+    'chutes/zai-org/GLM-5.2-TEE': 'GLM-5.2',
+    'chutes/Amazon-FMR/Ergo-TEE': 'Ergo',
+    'chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE': 'GLM-5.3-Flash Uncensored',
+    'chutes/coder3101/gemma-4-31B-it-heretic-TEE': 'Gemma-4-31B Heretic',
+    'chutes/Qwen/Qwen4-35B-A3B-TEE': 'Qwen4-35B',
+    'chutes/google/gemma-4-26B-A4B-it-TEE': 'Gemma-4-26B',
+    'chutes/google/gemma-4-31B-turbo-TEE': 'Gemma-4-31B Turbo',
+    'chutes/thinkingmachines/Inkling-2-Mini-TEE': 'Inkling-2-Mini',
+    'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017': 'DeepSeek-V4.1-Flash',
+    'nearai/z-ai/glm-5.3-flash': 'GLM-5.3-Flash'
+  };
+
+  // label is the display name of a model: the known name, else the last part of its id without the enclave suffix.
   function label(m) {
-    return m.id.split('/').pop().replace(/-TEE$/, '');
+    return Object.prototype.hasOwnProperty.call(NAMES, m.id) ? NAMES[m.id] : m.id.split('/').pop().replace(/-TEE$/, '');
   }
 
   // named is the label in front of an id, left out where the id is its own label.

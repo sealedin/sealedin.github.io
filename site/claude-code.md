@@ -43,19 +43,19 @@ Use the exact id. Prices are on the [models page](/models.md). What is verified,
 
 <!-- catalog:model-ids -->
 
-- `deepseek-v4.1-flash-uncensored`
-- `qwen3.8-27b`
-- `qwen3.8-27b-uncensored`
+- DeepSeek-V4.1-Flash Uncensored: `deepseek-v4.1-flash-uncensored`
+- Qwen3.8-27B: `qwen3.8-27b`
+- Qwen3.8-27B Uncensored: `qwen3.8-27b-uncensored`
 - Ergo: `chutes/Amazon-FMR/Ergo-TEE`
-- Qwen4-35B-A3B: `chutes/Qwen/Qwen4-35B-A3B-TEE`
-- gemma-4-31B-it-heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`
-- GLM-5.3-Flash-UNCENSORED: `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`
-- gemma-4-26B-A4B-it: `chutes/google/gemma-4-26B-A4B-it-TEE`
-- gemma-4-31B-turbo: `chutes/google/gemma-4-31B-turbo-TEE`
+- Qwen4-35B: `chutes/Qwen/Qwen4-35B-A3B-TEE`
+- Gemma-4-31B Heretic: `chutes/coder3101/gemma-4-31B-it-heretic-TEE`
+- GLM-5.3-Flash Uncensored: `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`
+- Gemma-4-26B: `chutes/google/gemma-4-26B-A4B-it-TEE`
+- Gemma-4-31B Turbo: `chutes/google/gemma-4-31B-turbo-TEE`
 - Kimi-K3: `chutes/moonshotai/Kimi-K3-TEE`
 - Inkling-2-Mini: `chutes/thinkingmachines/Inkling-2-Mini-TEE`
 - GLM-5.2: `chutes/zai-org/GLM-5.2-TEE`
-- DeepSeek-V4.1-Flash-1017: `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017`
-- glm-5.3-flash: `nearai/z-ai/glm-5.3-flash`
+- DeepSeek-V4.1-Flash: `nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017`
+- GLM-5.3-Flash: `nearai/z-ai/glm-5.3-flash`
 
 <!-- /catalog:model-ids -->

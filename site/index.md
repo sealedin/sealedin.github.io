@@ -4,7 +4,7 @@ Sealed at origin. Opened at destination. Not in between.
 
 # Private AI router. Uncensored LLM API.
 
-<!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> open models in sealed hardware, <!-- catalog:uncensored-among -->uncensored ones among them<!-- /catalog:uncensored-among -->. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
+<!-- catalog:count-cap -->Fourteen<!-- /catalog:count-cap --> open models in sealed hardware, <!-- catalog:uncensored-among -->four of them uncensored<!-- /catalog:uncensored-among -->. Your prompts are opened only inside it: we cannot read them and nothing is kept. OpenAI and Anthropic compatible, for Claude Code, Cursor or any client. Pay in Monero, Bitcoin, USDC or another coin. No card, no account.
 
 [Get your API key](#three-steps-then-it-runs)
 
@@ -38,7 +38,7 @@ USD per million tokens, input / output.
 |---|---:|
 | Ergo | 0.85 / 2.65 |
 | Qwen4-35B | 0.029 / 0.175 |
-| Gemma-4-31B Heretic | 0.4 / 1.2 |
+| Gemma-4-31B Heretic (uncensored) | 0.4 / 1.2 |
 | GLM-5.3-Flash Uncensored | 0.165 / 0.55 |
 | Gemma-4-26B | 0.032 / 0.117 |
 | Gemma-4-31B Turbo | 0.12 / 0.37 |
@@ -67,7 +67,7 @@ Your prompt is encrypted on the way and opened only inside sealed hardware. We c
 
 ### Uncensored
 
-<!-- catalog:uncensored-cap -->Uncensored models<!-- /catalog:uncensored-cap -->, and no filter of ours on any model. What you ask is your business.
+<!-- catalog:uncensored-cap -->Four uncensored models<!-- /catalog:uncensored-cap -->, and no filter of ours on any model. What you ask is your business.
 
 ### Anonymous payment
 
@@ -91,7 +91,7 @@ Do not take our word for it. [What is verified, and what is not](/trust.md)
 | Payment | Any coin, Monero included. No name | Card; some take crypto | Card |
 | Who can read your prompt | Only the sealed hardware that runs it | The router and every provider behind it | The vendor |
 | What is kept | Spend per key | Whatever their policy says | Whatever their policy says, 30 days or more |
-| Filter | None of ours. <!-- catalog:uncensored-cap -->Uncensored models<!-- /catalog:uncensored-cap --> | The provider's moderation | The vendor's rules |
+| Filter | None of ours. <!-- catalog:uncensored-cap -->Four uncensored models<!-- /catalog:uncensored-cap --> | The provider's moderation | The vendor's rules |
 | Proof | Attestation you check yourself, open source | A privacy policy | A privacy policy |
 
 ## Three steps. Then it runs.

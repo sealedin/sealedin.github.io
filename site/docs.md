@@ -39,7 +39,7 @@ Returns `spki_sha256`, `not_after`, `pubkey` and `signature`. Compare `spki_sha2
 
 ### GET /v1/catalog
 
-Returns `models`, each with `id`, `provider`, `upstream_id`, `tier`, `input_usd_per_mtok` and `output_usd_per_mtok`, then `markup_percent`, `list_as_of`, `list_source`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. A model whose `provider` is `class` is one id served by two upstreams: its `members` name the `provider` and `upstream_id` of each in the order they are tried, and the `model` field of a reply names the one that answered. The reply is signed by the same `pubkey`. The model lists and prices on this site are written from this reply. A key works with the ids that were sold when it was issued.
+Returns `models`, each with `id`, `name`, `uncensored`, `max_input_tokens`, `max_output_tokens`, `provider`, `upstream_id`, `tier`, `input_usd_per_mtok` and `output_usd_per_mtok`, then `limits`, `list_sources` (the `provider`, `url` and `as_of` date of each upstream price list), `markup_percent`, and the payment terms `pay_to`, `asset`, `networks` and `fee_payer`. A model whose `provider` is `class` is one id served by two upstreams: its `members` name the `provider` and `upstream_id` of each in the order they are tried, and the `model` field of a reply names the one that answered. The reply is signed by the same `pubkey`. The model lists, prices and limits on this site are written from this reply. Fields are added over time: ignore the ones you do not know. A key issued earlier works with the ids sold now.
 
 ```bash
 curl https://api.sealedin.ai/v1/catalog

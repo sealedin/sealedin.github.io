@@ -12,11 +12,10 @@ import { described } from './sync_openapi.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const catalog = createRequire(import.meta.url)('../site/assets/catalog.js');
 const data = (name) => JSON.parse(readFileSync(join(here, 'testdata', name), 'utf8'));
-// The catalog as the enclave serves it today, and as it will: the second is made up from the agreed shape.
+// Replies of the enclave and of the bonus service, saved as served.
 const live = () => data('catalog.json');
-const next = () => data('catalog-v3-synthetic.json');
-const terms = () => data('bonus-terms-synthetic.json');
-const REGIONS = /<!-- catalog:([a-z-]+) -->[\s\S]*?<!-- \/catalog:\1 -->/g;
+const terms = () => data('bonus-terms.json');
+const dated = (c, day) => { c.list_sources.forEach((s) => { s.as_of = day; }); return c; };
 const model = (over) => ({ id: 'chutes/a/B-TEE', provider: 'chutes', input_usd_per_mtok: '1', output_usd_per_mtok: '2', ...over });
 const one = (over) => ({ list_as_of: '2026-12-14', models: [model(over)] });
 
@@ -35,7 +34,7 @@ test('a changed catalog reaches pages, twins and llms-full.txt, and a second run
   const c = live();
   c.models = c.models.filter((m) => m.id !== 'chutes/moonshotai/Kimi-K3-TEE');
   c.models[0].output_usd_per_mtok = '7.77';
-  c.list_as_of = '2027-01-02';
+  dated(c, '2027-01-02');
   const changed = sync(dir, c).map((p) => p.slice(dir.length + 1)).sort();
   assert.deepEqual(changed, ['agents.html', 'agents.md', 'claude-code.html', 'claude-code.md', 'index.html', 'index.md', 'llms-full.txt', 'models.html', 'models.md']);
   for (const name of ['models.html', 'models.md', 'agents.html', 'agents.md', 'index.html', 'index.md', 'llms-full.txt']) {
@@ -86,8 +85,7 @@ test('an unknown region or a marker without its pair stops the run before any wr
   const dir = copyOfSite();
   const before = readFileSync(join(dir, 'agents.md'), 'utf8');
   writeFileSync(join(dir, 'trust.md'), readFileSync(join(dir, 'trust.md'), 'utf8') + '\n<!-- catalog:count -->x\n');
-  const c = live();
-  c.list_as_of = '2027-01-02';
+  const c = dated(live(), '2027-01-02');
   assert.throws(() => sync(dir, c), /trust\.md/);
   assert.equal(readFileSync(join(dir, 'agents.md'), 'utf8'), before);
 });
@@ -97,7 +95,7 @@ test('markup is escaped and a provider the site does not know is shown under its
   const c = one({ id: 'newone/x/Y-TEE', provider: 'newone' });
   assert.ok(catalog.regions['models-table'].md(c).startsWith('### newone\n'));
   assert.equal(catalog.label(c.models[0]), 'Y');
-  assert.equal(catalog.label({ id: 'chutes/coder3101/gemma-4-31B-it-heretic-TEE' }), 'Gemma-4-31B Heretic');
+  assert.equal(catalog.label({ id: 'chutes/a/B-TEE', name: 'Named' }), 'Named');
   assert.equal(catalog.label({ id: 'chutes/acme/New-Model-TEE' }), 'New-Model');
 });
 
@@ -131,7 +129,7 @@ const settled = () => new Promise((done) => setTimeout(done, 10));
 
 test('in the browser every hook shows what the generator writes for the live catalog', async () => {
   const names = Object.keys(catalog.regions);
-  for (const c of [live(), next()]) {
+  for (const c of [live(), one()]) {
     const from = { catalog: c, bonus: terms() };
     const p = page(names, async (url) => ({ ok: true, json: async () => (url === catalog.BONUS_URL ? from.bonus : from.catalog) }));
     await settled();
@@ -158,26 +156,17 @@ test('in the browser a failed fetch or a refused catalog leaves the page as buil
   }
 });
 
-test('the regions that existed before the new fields render from today\'s catalog exactly as they did', () => {
-  const golden = data('v2-regions.json');
-  for (const [name, want] of Object.entries(golden)) {
-    const text = fill(readFileSync(join(here, '../site', name), 'utf8'), { catalog: live() }, name.endsWith('.md'));
-    const made = text.match(REGIONS).filter((r) => want.some((w) => w.slice(0, w.indexOf('-->')) === r.slice(0, r.indexOf('-->'))));
-    assert.deepEqual(made, want, name);
-  }
-});
-
-test('today\'s catalog, which has no limits, counts of uncensored models or bonus terms, leaves those regions as typed', () => {
+test('a catalog without limits or marks of uncensored models, and missing bonus terms, leave those regions as typed', () => {
   const typed = 'A <!-- catalog:limit-parallel -->7<!-- /catalog:limit-parallel --> B <!-- catalog:uncensored-among -->some<!-- /catalog:uncensored-among --> C <!-- catalog:bonus-usd -->3<!-- /catalog:bonus-usd -->';
-  assert.equal(fill(typed, { catalog: live() }, true), typed);
-  assert.equal(fill(typed, { catalog: live() }, false), typed);
-  assert.equal(fill(typed, { catalog: next() }, true), typed.replace('>7<', '>10<').replace('>some<', '>four of them uncensored<'));
-  assert.equal(fill(typed, { catalog: live(), bonus: terms() }, true), typed.replace('>3<', '>10<'));
+  assert.equal(fill(typed, { catalog: one() }, true), typed);
+  assert.equal(fill(typed, { catalog: one() }, false), typed);
+  assert.equal(fill(typed, { catalog: live() }, true), typed.replace('>7<', '>10<').replace('>some<', '>four of them uncensored<'));
+  assert.equal(fill(typed, { catalog: one(), bonus: terms() }, true), typed.replace('>3<', '>10<'));
 });
 
-test('the coming catalog shows names, limits, sizes, marks and counts, and a second run writes nothing', () => {
+test('the catalog shows names, limits, sizes, marks and counts, and a second run writes nothing', () => {
   const dir = copyOfSite();
-  const c = next();
+  const c = live();
   c.models.find((m) => m.id === 'chutes/zai-org/GLM-5.2-TEE').name = 'Renamed Model';
   c.limits.parallel_requests = 12;
   c.limits.request_body_bytes = 16 * 1048576;
@@ -222,7 +211,7 @@ test('new fields of the wrong kind, and bonus terms that cannot be shown, are re
     { models: one().models, list_sources: [{ provider: 'chutes', url: 'https://a.example/x', as_of: 'today' }] },
   ];
   for (const c of bad) assert.notEqual(catalog.check(c), '', JSON.stringify(c));
-  assert.equal(catalog.check(next()), '');
+  assert.equal(catalog.check(live()), '');
   assert.equal(catalog.checkBonus(terms()), '');
   for (const t of [null, {}, { ...terms(), budget_usd: '10' }, { ...terms(), max_keys: 1.5 }, { ...terms(), min_followers: -1 }]) assert.notEqual(catalog.checkBonus(t), '');
   const dir = copyOfSite();

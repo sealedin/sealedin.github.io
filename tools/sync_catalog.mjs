@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = createRequire(import.meta.url)(join(root, 'site/assets/catalog.js'));
 
 // The order of the twins in llms-full.txt.
-export const TWINS = ['index', 'agents', 'models', 'trust', 'terms', 'privacy', 'support', 'bonus', 'coins', 'claude-code', 'docs', 'blog',
+export const TWINS = ['index', 'agents', 'models', 'trust', 'terms', 'privacy', 'support', 'bonus', 'coins', 'claude-code', 'docs', 'blog', 'blog-gateway-v0-1-6',
   'blog-api-router', 'blog-openai-compatible-api-router', 'blog-uncensored-llm-api', 'blog-uncensored-llm-evaluation',
   'blog-private-ai-api-router', 'blog-attested-inference-verification'];
 

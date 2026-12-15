@@ -4,6 +4,12 @@
 
 Practical guides to model routing, uncensored LLM APIs and private inference. Build the integration. Test the model. Know where your data goes.
 
+## Release notes
+
+### [Gateway v0.1.6: two attested upstreams, one model ID](/blog-gateway-v0-1-6)
+
+14 December 2026. NEAR AI Cloud joins Chutes, three model classes add fallback between upstreams, and the catalog moves to 14 models. Zero markup stays.
+
 ## API router
 
 One endpoint. A deliberate model choice.

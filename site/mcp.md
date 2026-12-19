@@ -1,13 +1,19 @@
 <!-- generated:discovery -->
 # SealedIn MCP server.
 
-Connect your AI agent to live models, current prices and official documentation with one remote URL. Use the local client for private inference with your own key.
+Private AI without an account, email or registration. Discover uncensored models, abliterated routes and live prices through remote MCP. Use the local client and a prepaid key for inference.
 
 Remote HTTP · Local stdio · Live model discovery
 
 Beta. Check model availability and compatibility before production use.
 
 [Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)
+
+## How the router protects requests
+
+The inference gateway runs inside Intel TDX, terminates TLS inside the enclave and encrypts requests to CPU/GPU environments whose attestation it checks. The public catalog needs no key. Hardware, upstream deployment and documented beta access assumptions remain part of the trust model.
+
+The gateway repository currently documents beta root access and diagnostic metadata logs. This is not a guarantee of zero operator access or zero metadata. The MCP adapter does not independently verify attestation, and the host assistant can retain tool inputs and results. See the [gateway documentation](https://github.com/sealedin/gateway#sealedin-gateway).
 
 ## Useful before your first API call
 

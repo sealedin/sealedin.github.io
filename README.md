@@ -32,7 +32,13 @@ To regenerate from a local gateway source: `node tools/sync_openapi.mjs --from /
 
 ## MCP server
 
-SealedIn MCP connects AI agents to a privacy-focused AI router with uncensored models and routes to abliterated models. Discover exact model IDs, current prices, upstream routes and documentation without a key. The remote endpoint provides public discovery only; use the local client for explicitly enabled private inference with your own SealedIn key.
+SealedIn is a private AI router with no account, email or registration required. Access uncensored models and routes to abliterated models through OpenAI-compatible and Anthropic-compatible APIs, using a prepaid key for inference.
+
+The inference gateway runs inside Intel TDX, terminates TLS inside the enclave and encrypts requests to CPU/GPU environments whose attestation it checks. The public catalog needs no key. Hardware, upstream deployment and documented beta access assumptions remain part of the trust model.
+
+Remote MCP provides public model, pricing and documentation discovery without a key. The local npm client additionally supports balance lookup and explicitly enabled, bounded inference with a prepaid SealedIn key. The remote discovery endpoint never accepts keys or performs inference.
+
+The gateway repository currently documents beta root access and diagnostic metadata logs. This is not a guarantee of zero operator access or zero metadata. The MCP adapter does not independently verify attestation, and the host assistant can retain tool inputs and results.
 
 - Remote Streamable HTTP endpoint: `https://sealedin-mcp.vercel.app/mcp` (no authentication).
 - Official npm client: `npx -y sealedin-mcp@0.2.0` (Node.js 22+).

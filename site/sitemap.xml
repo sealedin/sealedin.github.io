@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sealedin.ai/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://sealedin.ai/models</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://sealedin.ai/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sealedin.ai/models</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sealedin.ai/trust</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://sealedin.ai/claude-code</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://sealedin.ai/agents</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://sealedin.ai/agents</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sealedin.ai/support</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://sealedin.ai/bonus</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://sealedin.ai/coins</loc><lastmod>2026-11-24</lastmod></url>
@@ -14,9 +14,27 @@
   <url><loc>https://sealedin.ai/blog</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://sealedin.ai/blog-api-router</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://sealedin.ai/blog-openai-compatible-api-router</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sealedin.ai/blog-uncensored-llm-api</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://sealedin.ai/blog-uncensored-llm-api</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sealedin.ai/blog-uncensored-llm-evaluation</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sealedin.ai/blog-private-ai-api-router</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://sealedin.ai/blog-attested-inference-verification</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sealedin.ai/blog-gateway-v0-1-6</loc><lastmod>2026-12-15</lastmod></url>
+<!-- discovery:start -->
+  <url><loc>https://sealedin.ai/uncensored-ai-api</loc></url>
+  <url><loc>https://sealedin.ai/abliterated-ai-api</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-amazon-fmr-ergo-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-qwen-qwen4-35b-a3b-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-coder3101-gemma-4-31b-it-heretic-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-dealignai-glm-5-3-flash-uncensored-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-google-gemma-4-26b-a4b-it-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-google-gemma-4-31b-turbo-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-moonshotai-kimi-k3-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-thinkingmachines-inkling-2-mini-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-chutes-zai-org-glm-5-2-tee</loc></url>
+  <url><loc>https://sealedin.ai/model-deepseek-v4-1-flash-uncensored</loc></url>
+  <url><loc>https://sealedin.ai/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017</loc></url>
+  <url><loc>https://sealedin.ai/model-nearai-z-ai-glm-5-3-flash</loc></url>
+  <url><loc>https://sealedin.ai/model-qwen3-8-27b</loc></url>
+  <url><loc>https://sealedin.ai/model-qwen3-8-27b-uncensored</loc></url>
+<!-- discovery:end -->
 </urlset>

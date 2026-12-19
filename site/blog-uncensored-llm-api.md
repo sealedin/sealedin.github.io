@@ -83,3 +83,7 @@ Use tests for code, source matching for extraction, a brief for writing, and moc
 - A small evaluation set that can distinguish refusal, factual error and task failure.
 
 Start with a small paid test budget and a fixed model, then expand only after you have evidence from your workload. For SealedIn, [get an API key](/#buy), check the [API reference](/docs) and follow the [OpenAI-compatible integration guide](/blog-openai-compatible-api-router). The next article explains [how to evaluate uncensored models for chat, code and agents](/blog-uncensored-llm-evaluation).
+
+## Connect an API
+
+[Uncensored AI API: models and setup](/uncensored-ai-api.md) · [Abliterated AI API: routes and pricing](/abliterated-ai-api.md)

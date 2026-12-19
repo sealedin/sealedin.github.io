@@ -29,3 +29,23 @@
 - [Evaluate uncensored models for chat, code and agents](https://sealedin.ai/blog-uncensored-llm-evaluation.md)
 - [Private AI API router: evaluate the full data path](https://sealedin.ai/blog-private-ai-api-router.md)
 - [Attested inference: what to verify before sending a prompt](https://sealedin.ai/blog-attested-inference-verification.md)
+
+<!-- discovery:start -->
+## API products and model pages
+- [Uncensored AI API. Fully private.](https://sealedin.ai/uncensored-ai-api.md)
+- [Abliterated AI API. Private by design.](https://sealedin.ai/abliterated-ai-api.md)
+- [Ergo API](https://sealedin.ai/model-chutes-amazon-fmr-ergo-tee.md)
+- [Qwen4-35B API](https://sealedin.ai/model-chutes-qwen-qwen4-35b-a3b-tee.md)
+- [Gemma-4-31B Heretic API](https://sealedin.ai/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md)
+- [GLM-5.3-Flash Uncensored API](https://sealedin.ai/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md)
+- [Gemma-4-26B API](https://sealedin.ai/model-chutes-google-gemma-4-26b-a4b-it-tee.md)
+- [Gemma-4-31B Turbo API](https://sealedin.ai/model-chutes-google-gemma-4-31b-turbo-tee.md)
+- [Kimi-K3 API](https://sealedin.ai/model-chutes-moonshotai-kimi-k3-tee.md)
+- [Inkling-2-Mini API](https://sealedin.ai/model-chutes-thinkingmachines-inkling-2-mini-tee.md)
+- [GLM-5.2 API](https://sealedin.ai/model-chutes-zai-org-glm-5-2-tee.md)
+- [DeepSeek-V4.1-Flash Uncensored API](https://sealedin.ai/model-deepseek-v4-1-flash-uncensored.md)
+- [DeepSeek-V4.1-Flash API](https://sealedin.ai/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md)
+- [GLM-5.3-Flash API](https://sealedin.ai/model-nearai-z-ai-glm-5-3-flash.md)
+- [Qwen3.8-27B API](https://sealedin.ai/model-qwen3-8-27b.md)
+- [Qwen3.8-27B Uncensored API](https://sealedin.ai/model-qwen3-8-27b-uncensored.md)
+<!-- discovery:end -->

@@ -29,7 +29,7 @@ jobs:
       - name: Refuse unfilled placeholders
         run: "! grep -rnE '\\[(CONTACT|REPOSITORY|TREASURY)\\]' site --include='*.html' --include='*.md' --include='*.txt'"
       - name: Test the catalog renderer against the committed pages
-        run: node --test tools/sync_catalog.test.mjs
+        run: node --test tools/*.test.mjs
       - name: Write the enclave's catalog and the bonus terms into the pages
         # Without an answer, or with a catalog the renderer refuses, the committed copy is published.
         # The bonus terms are optional: without them their regions keep what they say.

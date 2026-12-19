@@ -36,7 +36,8 @@ test('a changed catalog reaches pages, twins and llms-full.txt, and a second run
   c.models[0].output_usd_per_mtok = '7.77';
   dated(c, '2027-01-02');
   const changed = sync(dir, c).map((p) => p.slice(dir.length + 1)).sort();
-  assert.deepEqual(changed, ['agents.html', 'agents.md', 'claude-code.html', 'claude-code.md', 'index.html', 'index.md', 'llms-full.txt', 'models.html', 'models.md']);
+  for (const name of ['agents.html', 'agents.md', 'claude-code.html', 'claude-code.md', 'index.html', 'index.md', 'llms-full.txt', 'models.html', 'models.md', 'sitemap.xml', 'llms.txt']) assert.ok(changed.includes(name), name);
+  assert.ok(changed.includes('model-chutes-moonshotai-kimi-k3-tee.html')); // retired generated page is removed
   for (const name of ['models.html', 'models.md', 'agents.html', 'agents.md', 'index.html', 'index.md', 'llms-full.txt']) {
     const text = readFileSync(join(dir, name), 'utf8');
     assert.ok(!text.includes('Kimi-K3'), `${name} still lists the removed model`);

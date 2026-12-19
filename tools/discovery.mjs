@@ -1,0 +1,110 @@
+// Product pages and model pages share one content tree for HTML and Markdown.
+// Called by sync_catalog before anything is written. No network or secrets here.
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+const catalog = createRequire(import.meta.url)('../site/assets/catalog.js');
+export const GENERATED = '<!-- generated:discovery -->';
+const origin = 'https://sealedin.ai';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const strip = s => s.replace(/<[^>]*>/g, '');
+const link = (label, href) => `<a href="${href}">${esc(label)}</a>`;
+const mdInline = s => s.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, (_, href, label) => `[${label}](${href.startsWith('/') && !href.includes('.') && !href.includes('#') ? href + '.md' : href})`).replace(/<code>(.*?)<\/code>/g, '`$1`').replace(/<strong>(.*?)<\/strong>/g, '**$1**');
+const p = text => ({html:`<p>${text}</p>`, md:mdInline(text)});
+const code = (language, text) => ({html:`<pre><code>${esc(text)}</code></pre>`, md:'```' + language + '\n' + text + '\n```'});
+const list = items => ({html:'<ul>' + items.map(t=>`<li>${t}</li>`).join('') + '</ul>', md:items.map(t=>'- ' + mdInline(t)).join('\n')});
+function region(name, c, attrs = '') {
+  const r = catalog.regions[name];
+  return {html:`<div class="${name.includes('directory') ? 'cards' : ''}" data-catalog="${name}"${attrs}><!-- catalog:${name} -->\n${r.html(c).map(catalog.toHTML).join('\n')}\n<!-- /catalog:${name} --></div>`, md:`<!-- catalog:${name} -->\n\n${r.md(c)}\n\n<!-- /catalog:${name} -->`};
+}
+const section = (title, blocks, id) => ({html:`<section class="section"${id ? ` id="${id}"` : ''}><h2>${esc(title)}</h2>${blocks.map(b=>b.html).join('\n')}</section>`, md:`## ${title}\n\n${blocks.map(b=>b.md).join('\n\n')}`});
+const faq = entries => section('Questions before your first call', entries.map(([q,a])=>({html:`<details><summary>${esc(q)}</summary><p>${a}</p></details>`,md:`### ${q}\n\n${mdInline(a)}`})), 'faq');
+export const curlExample = (id, timeout = 600) => `curl --max-time ${timeout} https://api.sealedin.ai/v1/chat/completions \\\n  -H "Authorization: Bearer $SEALEDIN_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify({model:id,messages:[{role:'user',content:'Write a short opening scene set in a city at night.'}],max_tokens:256,stream:false},null,2)}'`;
+function privacy() {
+  return section('Full privacy for your prompts and responses', [
+    p('Your prompts and responses stay inside confidential compute. SealedIn combines an Intel TDX gateway with attested inference infrastructure, with no prompt or response storage and no training on your conversations. Privacy is built into the route, not a paid account upgrade.'),
+    p('The privacy promise covers model traffic. Your own application, external tools and payment route have separate boundaries. The website uses analytics; billing retains spend and balance per key. Read the ' + link('trust model', '/trust') + ' and ' + link('privacy policy', '/privacy') + ' for the architecture and assumptions.'),
+  ], 'privacy');
+}
+function start(id, c) {
+  const timeout = c.limits?.call_timeout_seconds || 600;
+  return section('Make your first API call', [
+    p('Already have a key? Set <code>SEALEDIN_KEY</code> in your local environment. The example uses a small output limit and disables streaming so the JSON response is easy to inspect. A successful call consumes credit.'),
+    code('bash', curlExample(id, timeout)),
+    p('For OpenAI SDKs, use <code>https://api.sealedin.ai/v1</code> as the base URL. For Anthropic-compatible clients, use <code>https://api.sealedin.ai</code>. Set the exact model ID shown above. General-purpose SDKs use HTTPS but do not perform SealedIn attestation verification automatically.'),
+    p('For longer replies, use <code>stream: true</code>, read the stream to completion and allow the catalog call timeout. An early disconnect is not a guarantee of zero cost. See ' + link('agent setup with Python and JavaScript', '/agents') + ' and the ' + link('API reference', '/docs') + '.'),
+  ], 'quickstart');
+}
+function buy(c) {
+  const minimum = c.limits?.min_purchase_usd;
+  return section('One key. No account.', [
+    p('Buy prepaid API credit' + (minimum ? ` from $${esc(minimum)}` : '') + '. No email, password or card. Pay with USDC on Solana, Monero, Bitcoin or another supported coin. Credits do not expire and are not refundable.'),
+    p('USDC on Solana uses the enclave purchase route. Other-coin purchases use an operator-run service outside the enclave, so the operator sees keys issued that way. ' + link('Compare payment routes', '/coins') + '.'),
+    p(link('Get your API key', '/#buy') + ' · ' + link('Read setup instructions', '/agents') + ' · ' + link('See all models and prices', '/models')),
+  ]);
+}
+function layout(page, shell) {
+  const {slug,title,description,h1,lead,eyebrow,sections,modelId} = page;
+  let head = shell.match(/<head>([\s\S]*?)<\/head>/)[1];
+  head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/<meta[^>]+(?:name|property)="(?:description|og:title|og:description|og:url)"[^>]*>/g, '')
+    .replace(/<link[^>]+rel="(?:canonical|alternate)"[^>]*>/g, '')
+    .replace(/<style>[\s\S]*?<\/style>/g, '');
+  const breadcrumb = [{ '@type':'ListItem', position:1, name:'SealedIn', item:origin+'/' }];
+  if(modelId) breadcrumb.push({'@type':'ListItem',position:2,name:'Models',item:origin+'/models'});
+  breadcrumb.push({'@type':'ListItem',position:breadcrumb.length+1,name:h1,item:origin+'/'+slug});
+  const schema = JSON.stringify({'@context':'https://schema.org','@graph':[
+    {'@type':'WebPage','@id':origin+'/'+slug,url:origin+'/'+slug,name:title,description,isPartOf:{'@id':origin+'/#website'}},
+    {'@type':'BreadcrumbList',itemListElement:breadcrumb}
+  ]}).replace(/</g, '\\u003c');
+  const hash = createHash('sha256').update(schema).digest('base64');
+  head = head.replace("script-src 'self'", `script-src 'self' 'sha256-${hash}'`);
+  head += `\n<meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}/${slug}">\n<link rel="canonical" href="${origin}/${slug}"><link rel="alternate" type="text/markdown" href="/${slug}.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><script type="application/ld+json">${schema}</script>\n`;
+  const nav = `<header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/trust">Privacy</a></nav></header>`;
+  const intro = `<section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / ${modelId ? '<a href="/models">Models</a> / ' : ''}${esc(eyebrow)}</p><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p class="lead">${lead}</p><div class="buttons"><a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a></div><p class="seal">Full prompt privacy · Zero prompt retention · No account</p></section>`;
+  const footer = `<footer><span>SealedIn · Private inference.</span><nav aria-label="Footer"><a href="/docs">API reference</a><a href="/${slug}.md">Markdown</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer>`;
+  const marker = modelId ? `\n<!-- model-id: ${modelId} -->` : '';
+  return {html:`<!doctype html>\n${GENERATED}${marker}\n<html lang="en"><head>${head}</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p>${nav}<main id="main" class="wrap">${intro}${sections.map(b=>b.html).join('\n')}</main>${footer}</body></html>\n`,md:`${GENERATED}${marker}\n# ${h1}\n\n${strip(lead)}\n\nFull prompt privacy. Zero prompt retention. No account.\n\nBeta. Check model availability and compatibility before production use.\n\n[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)\n\n${sections.map(b=>b.md).join('\n\n')}\n`};
+}
+function modelAngle(m) {
+  const n=catalog.label(m);
+  if(m.provider==='class') return `${n} combines a stable API model ID with ordered upstream failover. Use it when you want the route to recover from an upstream failure before a response begins. The variants behind the class are listed below.`;
+  if(m.uncensored) return `${n} is an uncensored option in the private SealedIn API. Select this exact provider-prefixed ID when you want the catalogued variant rather than a class that can switch upstreams. Evaluate it on your writing, analysis or developer workflow before production use.`;
+  if(/Qwen/i.test(n)) return `${n} is a standard Qwen option for your private API integration. Compare it with the uncensored Qwen class on your own tasks; they are separate routes with different variants and prices.`;
+  if(/Gemma/i.test(n)) return `${n} is a standard Gemma route. Compare its published limits and token prices with the other Gemma variants before selecting an ID. The Heretic variant is listed separately as uncensored.`;
+  if(/DeepSeek/i.test(n)) return `${n} is the standard DeepSeek route on NEAR AI. It is distinct from the uncensored class with automatic fallback. Choose the standard route when you want this catalogued upstream variant.`;
+  if(/GLM/i.test(n)) return `${n} is a standard GLM route. It is distinct from GLM's uncensored variant in the catalog. Use the exact ID below in either supported API format, and compare the results on your own workload.`;
+  return `${n} is available through the private SealedIn API on ${m.provider === 'nearai' ? 'NEAR AI Cloud' : 'Chutes'}. Compare its input and output limits, price per token and actual responses with the other models before choosing it for your application.`;
+}
+export function discoveryPages(c, shell) {
+  const pages = new Map();
+  const add=page=>{const out=layout(page,shell);pages.set(page.slug+'.html',out.html);pages.set(page.slug+'.md',out.md);};
+  const uncensored=c.models.filter(m=>m.uncensored===true), abliterated=c.models.filter(catalog.abliterated);
+  const chosen=(uncensored[0]||c.models[0]).id;
+  add({slug:'uncensored-ai-api',title:'Uncensored AI API: Private Models, Pricing & Setup | SealedIn',description:'Use uncensored AI models through a private, OpenAI- and Anthropic-compatible API. Compare model IDs, prices and routes. No account required.',h1:'Uncensored AI API. Fully private.',eyebrow:'Uncensored AI API',lead:'Build with uncensored models without giving up prompt privacy. One API key, familiar OpenAI and Anthropic formats, and confidential inference from gateway to model.',sections:[
+    section('Choose your uncensored model',[p('These routes are marked uncensored in the current SealedIn catalog. Prices are in USD per million tokens. Open a model page for its exact ID, input and output limits, and upstream route.'),region('uncensored-directory',c)],'models'),
+    privacy(),
+    section('An API for your application',[list(['Creative applications: evaluate tone, character consistency and long-form writing on your own briefs.','Research and analysis: work with supplied material and test factual accuracy separately from refusal behavior.','Developer tools: use a familiar client, explicit model selection and an output budget. Tool support depends on the selected model.']),p('Uncensored describes model behavior, not a guarantee that every request is answered or that every answer is correct. Your application remains responsible for its own rules and downstream tool use. Read ' + link('how to evaluate uncensored models', '/blog-uncensored-llm-evaluation') + '.')]),
+    start(chosen,c),buy(c),
+    faq([['Is this OpenAI-compatible?','Yes, use the Chat Completions endpoint with a SealedIn key and exact catalog ID. Compatibility does not imply support for every OpenAI endpoint or every optional feature on every model.'],['Is uncensored the same as abliterated?','No. Uncensored is a behavior label. Abliterated describes a model modification. See the ' + link('abliterated API routes', '/abliterated-ai-api') + ' for upstream variants identified that way.'],['Are prompts stored?','SealedIn does not store prompts or responses. Billing retains spend and balance; the website and payment routes have separate data handling described in the privacy policy.'],['Can I switch models?','Yes. Change the model ID while keeping the same endpoint and key. Check your key’s available models with GET /v1/models.']])
+  ]});
+  add({slug:'abliterated-ai-api',title:'Abliterated AI API: Private Routes, Models & Pricing | SealedIn',description:'Access API routes with abliterated upstream variants through SealedIn. Compare exact model IDs, prices, privacy and fallback behavior before integration.',h1:'Abliterated AI API. Private by design.',eyebrow:'Abliterated AI API',lead:'Access routes with abliterated model variants through one private API. See which upstream is selected, understand the fallback, and connect your existing client.',sections:[
+    section('Routes with abliterated variants',[p('The catalog identifies these routes by an upstream ID containing “abliterated”. This identifies the advertised variant, not an independent verification of its weights or modification method. The model pages show the ordered upstreams and current prices.'),region('abliterated-directory',c)],'models'),
+    section('Know which variant answers',[p('A class ID represents an ordered route. If its first upstream fails before the response starts, the gateway can use the next member. Members can have different weights. The response’s model field identifies the upstream that answered.'),p('An abliterated primary does not mean every fallback is the same abliterated model. Do not rely on the class to pin exact weights. If your application needs a particular revision, confirm an available direct route and its provenance before use.'),p('Abliteration and privacy describe different properties. Model behavior depends on the variant; confidentiality depends on the route. SealedIn provides the private route. For the distinction, read the ' + link('uncensored and abliterated API guide','/blog-uncensored-llm-api') + '.')]),
+    privacy(),start((abliterated[0]||c.models[0]).id,c),buy(c),
+    faq([['Which API format do I use?','Use OpenAI Chat Completions or Anthropic Messages with the exact public class ID. Upstream names in the route table are not interchangeable with public model IDs.'],['Can the answer still be a refusal?','Yes. A behavioral label is not a promise of zero refusals, correctness or suitability for every task. Test the exact route against your application’s acceptance criteria.'],['Does attestation prove the model weights?','No. The trust model explains what the gateway and upstream checks establish. Catalog identity and model-weight provenance are separate from prompt privacy.'],['Where are all uncensored models?','The ' + link('uncensored AI API catalog','/uncensored-ai-api') + ' includes uncensored routes whether or not an upstream is labelled abliterated.']])
+  ]});
+  const seen=new Set();
+  for(const m of c.models){
+    const slug=catalog.modelSlug(m), name=catalog.label(m);
+    if(seen.has(slug)) throw new Error('model URL collision: '+slug);seen.add(slug);
+    const related=c.models.filter(x=>x.id!==m.id && (x.uncensored===m.uncensored || x.provider===m.provider)).slice(0,3);
+    const context={...c,page_model_id:m.id};
+    add({slug,modelId:m.id,title:`${name} API: Pricing, Limits & Private Access | SealedIn`,description:`Use ${name} through SealedIn's private API. Get the exact model ID, token pricing, input and output limits, upstream route and a working request.`,h1:`${name} API`,eyebrow:m.uncensored?'Uncensored model · Private API':'Standard model · Private API',lead:modelAngle(m),sections:[
+      section('Model details and pricing',[region('model-details',context,` data-model-id="${esc(m.id)}"`),p('Prices are taken from the ' + link('public catalog','https://api.sealedin.ai/v1/catalog') + '. Input and output have separate rates. Reasoning and output accounting depend on the upstream. Available credit and concurrent requests also affect whether a call is admitted.')],'specifications'),
+      section('Choose the route deliberately',[p(m.provider==='class'?'This ID has ordered upstream failover before a response starts. A fallback can change the model variant. The returned model field identifies the upstream that answered. The class uses the higher input and output rates of its members.':'This provider-prefixed ID selects the catalogued route. To change to another provider or variant, select another public ID from the model catalog.'),p('OpenAI Chat Completions and Anthropic Messages are gateway interfaces. Optional tool calls, JSON output, vision and reasoning settings depend on the upstream model; the public catalog does not declare a tested capability matrix. Validate the features your application requires.'),p('The advertised limits are ceilings, not a promise that every combination of input and output fits. Start with a small output budget and handle upstream validation errors.')]),
+      start(m.id,c),privacy(),buy(c),
+      section('Compare other models',[list(related.map(x=>link(catalog.label(x),catalog.modelPath(x)))),p(link('All models and prices','/models')+' · '+link('Uncensored API','/uncensored-ai-api')+' · '+link('Abliterated API','/abliterated-ai-api'))])
+    ]});
+  }
+  return pages;
+}

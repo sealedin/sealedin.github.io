@@ -1,13 +1,21 @@
 ---
 name: sealedin-attested-llm
-description: Sends LLM prompts through SealedIn, a gateway in an Intel TDX enclave in front of attested GPUs, with OpenAI and Anthropic compatible APIs. A key is bought with USDC on Solana over x402, no account. Fits tasks where a prompt should be opened only inside attested hardware. Covers checking the gateway, buying a key within the owner's limit, and calling a model.
+description: Connects an agent to SealedIn's private OpenAI- and Anthropic-compatible API using an existing key and a bounded request. Covers model selection, streaming, errors and optional x402 purchase with an authorized Solana wallet. Prompts are processed in confidential compute; verification boundaries are documented in the trust model.
 ---
 
 # SealedIn: attested LLM calls, paid over x402
 
-Version 1. Canonical copy: https://sealedin.ai/skill.md. Beta: some things may not work as described yet.
+Version 2. Canonical copy: https://sealedin.ai/skill.md. Beta: some things may not work as described yet.
 
-## Requires
+## Start with an existing key
+
+If the owner already has a key, do not buy another. Read https://sealedin.ai/agents.md, select an exact current ID from GET /v1/catalog, check access with authenticated GET /v1/models, and make one bounded request within the owner's authorized spending limit. OpenAI SDK base URL is https://api.sealedin.ai/v1; Anthropic base URL is https://api.sealedin.ai. Read the key from a secret store or SEALEDIN_KEY, never from a URL or public page.
+
+Streaming, tools, structured output, retries and code examples: https://sealedin.ai/agents.md. Optional features depend on the selected upstream. A class can fail over to a different variant before the response starts; use the response model field to identify the answering upstream. A normal SDK request does not verify attestation automatically.
+
+The wallet and purchase steps below apply only when buying or topping up credit. They do not apply to a caller who already has a funded key.
+
+## Requires for purchase
 
 - A Solana wallet that can sign an x402 V2 `exact` payment, holding USDC. The gateway pays the network fee, so the wallet needs no SOL.
 - A spend limit set by the wallet's owner.

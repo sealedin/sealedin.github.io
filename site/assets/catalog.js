@@ -305,7 +305,64 @@
     return text(function (t) { return String(t[name]); }, 'bonus');
   }
 
+  // Stable URLs are derived from the exact public ID, never from a mutable display name.
+  function modelSlug(m) { return 'model-' + m.id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); }
+  function modelPath(m) { return '/' + modelSlug(m); }
+  function selected(c) { return c.models.find(function (m) { return m.id === c.page_model_id; }); }
+  function abliterated(m) {
+    return /abliterated/i.test(m.upstream_id || '') || (m.members || []).some(function (x) { return /abliterated/i.test(x.upstream_id); });
+  }
+  function modelCards(c, filter) {
+    var models = c.models.filter(filter || function () { return true; });
+    if (!models.length) return [el('p', '', ['No matching models are currently listed. Check the full model catalog.'])];
+    return models.map(function (m) {
+      return el('article', '', [
+        el('p', '', [m.uncensored === true ? 'Uncensored' : 'Standard'], { class: 'eyebrow' }),
+        el('h3', '', [el('a', '', [label(m)], { href: modelPath(m) })]),
+        el('code', '', [m.id]),
+        el('p', '', [facts(m, label(m), 'max output')]),
+        el('p', '', ['$' + m.input_usd_per_mtok + ' input / $' + m.output_usd_per_mtok + ' output per 1M tokens'], { class: 'price' }),
+        el('p', '', [m.provider === CLASS ? 'Ordered upstream failover. See the route details.' : title(m.provider) + ' · Attested inference'])
+      ], { class: 'model-card' });
+    });
+  }
+  function modelCardsMd(c, filter) {
+    var models = c.models.filter(filter || function () { return true; });
+    if (!models.length) return 'No matching models are currently listed. Check the full model catalog.';
+    return models.map(function (m) {
+      return '### [' + label(m) + '](' + modelPath(m) + '.md)\n\n`' + m.id + '`\n\n' +
+        (m.uncensored === true ? 'Uncensored. ' : 'Standard. ') + capital(facts(m, label(m), 'max output')) +
+        '\n\n$' + m.input_usd_per_mtok + ' input / $' + m.output_usd_per_mtok + ' output per 1M tokens.\n\n' +
+        (m.provider === CLASS ? 'Ordered upstream failover. See the route details.' : title(m.provider) + ' · Attested inference');
+    }).join('\n\n');
+  }
+  function detailRows(c) {
+    var m = selected(c);
+    if (!m) return [['Availability', 'Not in the current catalog. Choose an available model before calling the API.']];
+    return [
+      ['Model ID', m.id], ['Model type', m.uncensored === true ? 'Uncensored' : m.uncensored === false ? 'Standard' : 'Not specified'],
+      ['Input price / 1M tokens', '$' + m.input_usd_per_mtok], ['Output price / 1M tokens', '$' + m.output_usd_per_mtok],
+      ['Maximum input tokens', m.max_input_tokens === undefined ? 'Not specified' : String(m.max_input_tokens)],
+      ['Maximum output tokens', m.max_output_tokens === undefined ? 'Not specified' : String(m.max_output_tokens)],
+      ['Route', m.provider === CLASS ? route(m) : title(m.provider) + ' / ' + (m.upstream_id || m.id)],
+      ['Price list date', listDate(c)]
+    ];
+  }
+  function modelDetails(c) {
+    return [el('dl', '', detailRows(c).map(function (row) {
+      return el('div', '', [el('dt', '', [row[0]]), el('dd', '', [row[1]])]);
+    }), { class: 'model-facts' })];
+  }
+  function modelDetailsMd(c) {
+    return '| Detail | Value |\n|---|---|\n' + detailRows(c).map(function (row) { return '| ' + row.join(' | ') + ' |'; }).join('\n');
+  }
+  function cards(filter) { return { source: 'catalog', html: function (c) { return modelCards(c, filter); }, md: function (c) { return modelCardsMd(c, filter); } }; }
+
   var regions = {
+    'model-directory': cards(),
+    'uncensored-directory': cards(function (m) { return m.uncensored === true; }),
+    'abliterated-directory': cards(abliterated),
+    'model-details': { source: 'catalog', html: modelDetails, md: modelDetailsMd },
     'count': text(function (c) { return word(c.models.length); }),
     'count-cap': text(function (c) { return capital(word(c.models.length)); }),
     'list-date': text(listDate),
@@ -376,7 +433,9 @@
         // The buy forms read the purchase minimum from here.
         if (name === 'catalog' && data.limits && typeof window !== 'undefined') window.sealedinLimits = data.limits;
         mine.forEach(function (hook) {
-          var nodes = regions[hook.getAttribute('data-catalog')].html(data);
+          var modelId = hook.getAttribute('data-model-id');
+          var context = modelId ? Object.assign({}, data, { page_model_id: modelId }) : data;
+          var nodes = regions[hook.getAttribute('data-catalog')].html(context);
           if (nodes === null) return;
           hook.replaceChildren.apply(hook, nodes.map(toDOM));
         });
@@ -385,7 +444,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { URL: URL, BONUS_URL: BONUS_URL, check: check, checkBonus: checkBonus, regions: regions, toHTML: toHTML, label: label, tokens: tokens };
+    module.exports = { URL: URL, BONUS_URL: BONUS_URL, check: check, checkBonus: checkBonus, regions: regions, toHTML: toHTML, label: label, tokens: tokens, modelSlug: modelSlug, modelPath: modelPath, abliterated: abliterated };
   } else if (typeof document !== 'undefined') {
     refresh();
   }

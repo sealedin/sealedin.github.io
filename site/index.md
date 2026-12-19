@@ -125,7 +125,7 @@ claude
 
 ## One AI API router for your LLM applications
 
-SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit: a shared endpoint does not imply automatic fallback or task-based routing.
+SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit. Class IDs use ordered upstream failover before a response starts; provider-prefixed IDs select a catalogued route.
 
 - [How an AI API router works](/blog-api-router.md): model selection, integration and cost.
 - [Private AI LLM routing](/blog-private-ai-api-router.md): data flow, attestation and trust boundaries.
@@ -133,3 +133,10 @@ SealedIn connects your application to multiple language models through one API e
 - [OpenAI-compatible API setup](/blog-openai-compatible-api-router.md): base URL, key and model ID.
 
 Start with the [model catalog and token prices](/models.md), then follow the [API reference](/docs.md). Review the [current beta trust limits](/trust.md) before sending sensitive data.
+
+## Choose your private API.
+
+- [Uncensored AI API: models, pricing and setup](/uncensored-ai-api.md)
+- [Abliterated AI API: variants and upstream routes](/abliterated-ai-api.md)
+- [Explore every model](/models.md)
+- [Connect your agent](/agents.md)

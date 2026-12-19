@@ -38,7 +38,7 @@ The inference gateway runs inside Intel TDX, terminates TLS inside the enclave a
 
 Remote MCP provides public model, pricing and documentation discovery without a key. The local npm client additionally supports balance lookup and explicitly enabled, bounded inference with a prepaid SealedIn key. The remote discovery endpoint never accepts keys or performs inference.
 
-The gateway repository currently documents beta root access and diagnostic metadata logs. This is not a guarantee of zero operator access or zero metadata. The MCP adapter does not independently verify attestation, and the host assistant can retain tool inputs and results.
+The MCP adapter uses HTTPS and does not independently verify attestation. Privacy also depends on the documented hardware and upstream trust assumptions and the data handling of your connected AI assistant.
 
 - Remote Streamable HTTP endpoint: `https://sealedin-mcp.vercel.app/mcp` (no authentication).
 - Official npm client: `npx -y sealedin-mcp@0.2.0` (Node.js 22+).

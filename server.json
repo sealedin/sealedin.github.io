@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sealedin/mcp",
+  "title": "SealedIn: Private AI, Uncensored & Abliterated Models",
+  "description": "Private AI router: discover uncensored models, abliterated routes, live prices and setup docs.",
+  "version": "0.2.0",
+  "websiteUrl": "https://sealedin.ai/mcp",
+  "repository": {
+    "url": "https://github.com/sealedin/sealedin.github.io",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "remotes": [
+    {"type": "streamable-http", "url": "https://sealedin-mcp.vercel.app/mcp"}
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "keywords": ["privacy", "private-ai-router", "uncensored-ai-api", "abliterated-ai-api", "llm", "model-discovery"],
+      "npmPackageUrl": "https://www.npmjs.com/package/sealedin-mcp",
+      "localInstall": "npx -y sealedin-mcp@0.2.0",
+      "overview": "SealedIn is a privacy-focused AI API router with uncensored models and routes to abliterated models. The remote MCP offers public model discovery, current prices, exact model IDs and official documentation without an account. For private model calls and balance lookup, use the local npm client with your own SealedIn key and explicitly enable bounded inference. The hosted endpoint never accepts keys or performs inference. Abliterated-route filtering reflects upstream names in the catalog; class failover may use another variant. The MCP host's retention policy applies to tool arguments and results."
+    }
+  }
+}

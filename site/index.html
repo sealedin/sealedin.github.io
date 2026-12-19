@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/buy.css">
 <link rel="stylesheet" href="/assets/coins.css">
+<link rel="stylesheet" href="/assets/home-discovery.css">
 <style>body{margin:0;background:#F4F0E7}a{color:#1A1714}a:hover{color:#7A5A1E}@media (max-width:700px){.cmp thead{display:none}.cmp tr{display:block;padding:14px 0}.cmp th,.cmp td{display:block;padding:3px 0!important}.cmp td::before{content:attr(data-l) ': ';font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}}</style>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/catalog.js" defer></script>
@@ -205,8 +206,28 @@ claude</pre>
     <div id="buy-flow" hidden></div>
   </section>
 
-  <section aria-labelledby="ai-api-router" style="padding: 40px clamp(16px, 4.4vw, 64px); border-top: 2px solid #1A1714"><h2 id="ai-api-router">One AI API router for your LLM applications</h2><p>SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit. Class IDs use ordered upstream failover before a response starts; provider-prefixed IDs select a catalogued route.</p><ul><li><a href="/blog-api-router">How an AI API router works</a>: model selection, integration and cost.</li><li><a href="/blog-private-ai-api-router">Private AI LLM routing</a>: data flow, attestation and trust boundaries.</li><li><a href="/blog-uncensored-llm-api">Uncensored AI APIs and abliterated models</a>: model behavior and what to verify.</li><li><a href="/blog-openai-compatible-api-router">OpenAI-compatible API setup</a>: base URL, key and model ID.</li></ul><p>Start with the <a href="/models">model catalog and token prices</a>, then follow the <a href="/docs">API reference</a>. Review the <a href="/trust">current beta trust limits</a> before sending sensitive data.</p></section>
-<section style="padding: 32px clamp(16px,4.4vw,64px); border-top: 2px solid #1A1714"><h2 style="font-family: 'Big Shoulders',sans-serif; font-size: 36px">Choose your private API.</h2><p><a href="/uncensored-ai-api">Uncensored AI API: models, pricing and setup</a></p><p><a href="/abliterated-ai-api">Abliterated AI API: variants and upstream routes</a></p><p><a href="/models">Explore every model</a> · <a href="/agents">Connect your agent</a></p></section>
+  <section class="home-guides" aria-labelledby="ai-api-router">
+    <div class="home-guides-intro">
+      <p class="home-eyebrow">The field guide</p>
+      <h2 id="ai-api-router">One private AI router.<br>Build your way.</h2>
+      <p>Connect your application to multiple language models through one API. Choose your model and bring an OpenAI- or Anthropic-compatible client.</p>
+      <div class="home-resource-links"><a href="/docs">API reference</a><a href="/trust">Privacy &amp; attestation</a></div>
+    </div>
+    <div class="home-guide-grid">
+      <a class="home-guide" href="/blog-api-router"><span class="home-eyebrow">01 / Routing</span><h3>How an AI API router works</h3><p>Model selection, integration and cost.</p><span class="home-guide-action">Read the guide <span aria-hidden="true">↗</span></span></a>
+      <a class="home-guide" href="/blog-private-ai-api-router"><span class="home-eyebrow">02 / Privacy</span><h3>Private AI LLM routing</h3><p>Data flow, attestation and trust boundaries.</p><span class="home-guide-action">Read the guide <span aria-hidden="true">↗</span></span></a>
+      <a class="home-guide" href="/blog-uncensored-llm-api"><span class="home-eyebrow">03 / Models</span><h3>Uncensored &amp; abliterated AI</h3><p>Model behavior and what to verify.</p><span class="home-guide-action">Read the guide <span aria-hidden="true">↗</span></span></a>
+      <a class="home-guide" href="/blog-openai-compatible-api-router"><span class="home-eyebrow">04 / Integration</span><h3>OpenAI-compatible API setup</h3><p>Base URL, API key and your first request.</p><span class="home-guide-action">Read the guide <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+  <section class="home-api" aria-labelledby="choose-private-api">
+    <div class="home-api-heading"><p class="home-eyebrow">Your model. Your call.</p><h2 id="choose-private-api">Choose your <br>private API.</h2><p>Private inference.<br>One endpoint. No account.</p></div>
+    <div class="home-api-options">
+      <a class="home-api-option" href="/uncensored-ai-api"><span class="home-eyebrow">Explore the API</span><h3>Uncensored AI API <span aria-hidden="true">↗</span></h3><p>Compare uncensored models, pricing and setup.</p></a>
+      <a class="home-api-option" href="/abliterated-ai-api"><span class="home-eyebrow">Explore the API</span><h3>Abliterated AI API <span aria-hidden="true">↗</span></h3><p>Find model variants and their upstream routes.</p></a>
+      <div class="home-api-footer"><a href="/models">Explore every model <span aria-hidden="true">↗</span></a><a href="/agents">Connect your agent <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
 </main>
 
   <footer style="padding: 24px clamp(16px, 4.4vw, 64px); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">

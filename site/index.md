@@ -123,20 +123,26 @@ claude
 
 [Blog: API routing, uncensored models and private inference](/blog.md)
 
-## One AI API router for your LLM applications
+## One private AI router. Build your way.
 
-SealedIn connects your application to multiple language models through one API endpoint. Choose an exact model ID and use an OpenAI- or Anthropic-compatible client. Model selection stays explicit. Class IDs use ordered upstream failover before a response starts; provider-prefixed IDs select a catalogued route.
+The field guide
 
-- [How an AI API router works](/blog-api-router.md): model selection, integration and cost.
-- [Private AI LLM routing](/blog-private-ai-api-router.md): data flow, attestation and trust boundaries.
-- [Uncensored AI APIs and abliterated models](/blog-uncensored-llm-api.md): model behavior and what to verify.
-- [OpenAI-compatible API setup](/blog-openai-compatible-api-router.md): base URL, key and model ID.
+Connect your application to multiple language models through one API. Choose your model and bring an OpenAI- or Anthropic-compatible client.
 
-Start with the [model catalog and token prices](/models.md), then follow the [API reference](/docs.md). Review the [current beta trust limits](/trust.md) before sending sensitive data.
+[API reference](/docs.md) · [Privacy & attestation](/trust.md)
+
+- 01 / Routing: [How an AI API router works](/blog-api-router.md). Model selection, integration and cost. Read the guide.
+- 02 / Privacy: [Private AI LLM routing](/blog-private-ai-api-router.md). Data flow, attestation and trust boundaries. Read the guide.
+- 03 / Models: [Uncensored & abliterated AI](/blog-uncensored-llm-api.md). Model behavior and what to verify. Read the guide.
+- 04 / Integration: [OpenAI-compatible API setup](/blog-openai-compatible-api-router.md). Base URL, API key and your first request. Read the guide.
 
 ## Choose your private API.
 
-- [Uncensored AI API: models, pricing and setup](/uncensored-ai-api.md)
-- [Abliterated AI API: variants and upstream routes](/abliterated-ai-api.md)
+Your model. Your call.
+
+Private inference. One endpoint. No account.
+
+- Explore the API: [Uncensored AI API](/uncensored-ai-api.md). Compare uncensored models, pricing and setup.
+- Explore the API: [Abliterated AI API](/abliterated-ai-api.md). Find model variants and their upstream routes.
 - [Explore every model](/models.md)
 - [Connect your agent](/agents.md)

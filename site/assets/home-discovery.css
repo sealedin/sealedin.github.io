@@ -1,0 +1,32 @@
+/* Homepage discovery sections. All rules are scoped to these two blocks. */
+.home-guides,.home-api{padding:clamp(36px,5vw,72px) clamp(16px,4.4vw,64px);border-top:2px solid #1A1714;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px)}
+.home-guides *, .home-api *{box-sizing:border-box}
+.home-guides .home-eyebrow,.home-api .home-eyebrow{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+.home-guides h2,.home-api h2{font:900 clamp(40px,4.2vw,64px)/.98 'Big Shoulders',sans-serif;text-transform:uppercase;margin:0 0 24px;letter-spacing:-.02em}
+.home-guides-intro>p:not(.home-eyebrow){max-width:39ch;font-size:16px;line-height:1.65;margin:0 0 24px;color:#514B42}
+.home-resource-links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13px;font-weight:600;line-height:1.5}
+.home-resource-links a{text-underline-offset:4px}
+.home-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #BDB5A5;border-left:1px solid #BDB5A5}
+.home-guide{display:flex;flex-direction:column;padding:24px;text-decoration:none;border-right:1px solid #BDB5A5;border-bottom:1px solid #BDB5A5;transition:background .15s;color:#1A1714}
+.home-guide:hover{background:#EAE3D4;color:#1A1714}
+.home-guide .home-eyebrow{color:#7A5A1E;margin-bottom:16px}
+.home-guide h3{font:900 clamp(23px,2.1vw,30px)/1.08 'Big Shoulders',sans-serif;margin:0 0 10px;text-transform:uppercase;max-width:20ch}
+.home-guide p{font-size:14px;line-height:1.5;color:#514B42;margin:0 0 22px;max-width:29ch}
+.home-guide-action{margin-top:auto;display:flex;justify-content:space-between;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.home-guide-action span{font:20px/1 'Archivo',sans-serif}
+.home-api{background:#1A1714;color:#F4F0E7;border-top:6px solid #F3D02B}
+.home-api-heading .home-eyebrow{color:#F3D02B}
+.home-api-heading>p:last-child{font-size:16px;line-height:1.6;color:#C8C0B2;margin:0}
+.home-api-options{border-top:1px solid #686156}
+.home-api a{color:#F4F0E7;text-decoration:none}
+.home-api-option{display:block;padding:24px 0;border-bottom:1px solid #686156}
+.home-api-option .home-eyebrow{display:block;font-size:11px;color:#C8C0B2;margin-bottom:12px}
+.home-api-option h3{display:flex;justify-content:space-between;align-items:center;gap:16px;font:900 clamp(28px,2.9vw,42px)/1.05 'Big Shoulders',sans-serif;text-transform:uppercase;margin:0 0 10px}
+.home-api-option h3 span{font:26px 'Archivo',sans-serif;color:#F3D02B}
+.home-api-option p{font-size:14px;line-height:1.5;color:#C8C0B2;margin:0}
+.home-api-option:hover h3,.home-api-footer a:hover{color:#F3D02B}
+.home-api-footer{display:flex;flex-wrap:wrap;gap:16px 32px;padding-top:24px;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.home-api-footer a{min-height:44px;display:inline-flex;align-items:center;gap:16px}
+.home-guides a:focus-visible,.home-api a:focus-visible{outline:3px solid #D9B518;outline-offset:5px}
+@media(max-width:800px){.home-guides,.home-api{grid-template-columns:1fr;gap:32px}.home-guides-intro>p:not(.home-eyebrow){max-width:55ch}.home-api h2 br{display:none}}
+@media(max-width:420px){.home-guide{padding:18px 14px}.home-guide h3{font-size:24px}.home-guide p{font-size:13px}.home-guide .home-eyebrow{font-size:11px}.home-api-footer{gap:4px 24px}}

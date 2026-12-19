@@ -1,0 +1,7 @@
+{
+  "name": "SealedIn MCP",
+  "description": "Private AI without signup: uncensored models, abliterated routes, live prices and docs.",
+  "url": "https://sealedin-mcp.vercel.app/mcp",
+  "transport": "streamable-http",
+  "documentation": "https://sealedin.ai/mcp"
+}

@@ -75,9 +75,10 @@ export class SealedInAPI {
   }
   async keyInfo(signal) {
     const value = await this.request(`${API}/key/info`, {authenticated:true, signal});
-    const result = z.object({spend_usd:price, max_budget_usd:price}).safeParse(value);
+    const result = z.object({info:z.object({spend:price, max_budget:price.nullable()})}).safeParse(value);
     if (!result.success) throw new SafeError('The key balance response has an unsupported format.');
-    return {...result.data, remaining_usd:Math.max(0, result.data.max_budget_usd-result.data.spend_usd)};
+    const {spend, max_budget} = result.data.info;
+    return {spend_usd:spend, max_budget_usd:max_budget, remaining_usd:max_budget === null ? null : Math.max(0, max_budget-spend)};
   }
   async accessibleModels(signal) {
     const result = z.object({data:z.array(z.object({id:z.string()}))}).safeParse(

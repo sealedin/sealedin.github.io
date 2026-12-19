@@ -18,7 +18,7 @@ function fixture(overrides={}){
     if(overrides.fetch) return overrides.fetch(url,options);
     if(url.endsWith('/v1/catalog')) return Response.json(catalog);
     if(url.endsWith('/v1/models')) return Response.json({data:[{id:model}]});
-    if(url.endsWith('/key/info')) return Response.json({spend_usd:2,max_budget_usd:10,key:'must-not-return',alias:'private-alias'});
+    if(url.endsWith('/key/info')) return Response.json({key:'must-not-return',info:{spend:2,max_budget:10,key_alias:'private-alias',metadata:{private:true}}});
     if(url.endsWith('/chat/completions')) return overrides.chat ? overrides.chat() : Response.json(reply);
     return new Response('# Setup\n\nUse the API for private inference.\n\nPrivacy and attestation details.');
   }});
@@ -109,7 +109,7 @@ test('configuration rejects invalid limits and requires a key for inference',()=
 });
 test('real stdio client discovers the CLI tools and closes cleanly without a key',async()=>{
   const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../src/cli.mjs',import.meta.url))],env:{PATH:process.env.PATH,SEALEDIN_KEY:'',SEALEDIN_ENABLE_INFERENCE:'0'},stderr:'pipe'});
-  const client=new Client({name:'sealedin-stdio-test',version:'1.0.0'});
+  const client=new Client({name:'sealedin-stdio-test',version:'1.0.0'},{supportedProtocolVersions:['2025-11-25']});
   try {await client.connect(transport);assert.equal((await client.listTools()).tools.length,4);} finally {await client.close();}
 });
 
@@ -143,4 +143,9 @@ test('client cancellation reaches the upstream request without replay',async t=>
   await ready;controller.abort();await rejected;
   await Promise.race([aborted,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error('Cancellation not propagated')),1000);timer.unref();})]);
   assert.equal((await call(client,'sealedin_chat',chatArgs)).isError,true);
+});
+
+test('uncapped key response is reported as unknown remaining budget, never zero or infinite credit',async()=>{
+  const {api}=fixture({fetch:()=>Response.json({key:'must-not-return',info:{spend:0,max_budget:null}})});
+  assert.deepEqual(await api.keyInfo(),{spend_usd:0,max_budget_usd:null,remaining_usd:null});
 });

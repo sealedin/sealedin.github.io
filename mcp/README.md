@@ -124,4 +124,4 @@ Deploy from `mcp/` with `vercel deploy --prod`. The hosted service must never be
 
 ## Directory listing
 
-[SealedIn MCP on Glama](https://glama.ai/mcp/connectors/io.github.sealedin/mcp): public discovery for the privacy-focused AI router, including uncensored models and routes to abliterated models.
+[SealedIn MCP on Glama](https://glama.ai/mcp/servers/sealedin/sealedin.github.io): public discovery for the privacy-focused AI router, including uncensored models and routes to abliterated models.

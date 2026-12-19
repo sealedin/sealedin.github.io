@@ -121,3 +121,7 @@ License: MIT, as in the repository root.
 `api/mcp.mjs` serves the public-only factory, independently of any inference environment variables. `vercel.json` routes `/mcp` and `/health` to that function. Only fixed public origins are called upstream. The adapter bounds request size, validates Host and Origin, refuses Authorization headers and query strings, and applies a per-instance request limit. This limit is not a distributed abuse-control system; hosting limits and billing monitoring remain necessary. Public catalog and documentation responses are cached in memory for up to 60 seconds. Failed loads are evicted.
 
 Deploy from `mcp/` with `vercel deploy --prod`. The hosted service must never be given a SealedIn API key. A local key belongs only in the user's stdio process environment. No private inference traffic should pass through the public Vercel service.
+
+## Directory listing
+
+[SealedIn MCP on Glama](https://glama.ai/mcp/connectors/io.github.sealedin/mcp): public discovery for the privacy-focused AI router, including uncensored models and routes to abliterated models.

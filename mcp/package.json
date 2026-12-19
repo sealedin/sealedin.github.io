@@ -1,13 +1,54 @@
 {
-  "name": "@sealedin/mcp",
-  "version": "0.1.0",
+  "name": "sealedin-mcp",
+  "version": "0.2.0",
   "description": "SealedIn MCP server: live models, documentation and opt-in private inference",
   "type": "module",
-  "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22" },
-  "bin": { "sealedin-mcp": "src/cli.mjs" },
-  "scripts": { "start": "node src/cli.mjs", "test": "node --test test/*.test.mjs" },
-  "dependencies": { "@modelcontextprotocol/server": "2.6.0", "zod": "^4.0.0" },
-  "devDependencies": { "@modelcontextprotocol/client": "2.6.0" }
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "sealedin-mcp": "src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  },
+  "homepage": "https://sealedin.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sealedin/sealedin.github.io.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/sealedin/sealedin.github.io/issues"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sealedin",
+    "private-ai",
+    "llm",
+    "ai-router"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "exports": {
+    ".": "./src/server.mjs",
+    "./http": "./src/http.mjs"
+  }
 }

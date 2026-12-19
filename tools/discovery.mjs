@@ -3,6 +3,7 @@
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 const catalog = createRequire(import.meta.url)('../site/assets/catalog.js');
+const distribution = createRequire(import.meta.url)('../docs/mcp-distribution.json');
 export const GENERATED = '<!-- generated:discovery -->';
 const origin = 'https://sealedin.ai';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -54,12 +55,13 @@ function layout(page, shell) {
   breadcrumb.push({'@type':'ListItem',position:breadcrumb.length+1,name:h1,item:origin+'/'+slug});
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':[
     {'@type':'WebPage','@id':origin+'/'+slug,url:origin+'/'+slug,name:title,description,isPartOf:{'@id':origin+'/#website'}},
-    {'@type':'BreadcrumbList',itemListElement:breadcrumb}
+    {'@type':'BreadcrumbList',itemListElement:breadcrumb},
+    ...(slug==='mcp' ? [{'@type':'SoftwareApplication',name:'SealedIn MCP server',url:origin+'/mcp',applicationCategory:'DeveloperApplication',operatingSystem:'Node.js 22+',softwareVersion:distribution.npmVersion,...(distribution.npmPublished ? {downloadUrl:'https://www.npmjs.com/package/'+distribution.npmName} : {})}] : [])
   ]}).replace(/</g, '\\u003c');
   const hash = createHash('sha256').update(schema).digest('base64');
   head = head.replace("script-src 'self'", `script-src 'self' 'sha256-${hash}'`);
   head += `\n<meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}/${slug}">\n<link rel="canonical" href="${origin}/${slug}"><link rel="alternate" type="text/markdown" href="/${slug}.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><script type="application/ld+json">${schema}</script>\n`;
-  const nav = `<header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/trust">Privacy</a></nav></header>`;
+  const nav = `<header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/mcp">MCP</a><a href="/trust">Privacy</a></nav></header>`;
   const actionsHtml = page.actionsHtml || '<a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a>';
   const actionsMd = page.actionsMd || '[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)';
   const sealHtml = page.seal || 'Full prompt privacy · Zero prompt retention · No account';
@@ -115,20 +117,29 @@ export function discoveryPages(c, shell) {
 }
 
 function mcpPage() {
-  return {slug:'mcp',title:'SealedIn MCP Server: Models, Docs & Private AI Tools',description:'Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference.',h1:'SealedIn. In your agent.',eyebrow:'Official MCP server',lead:'Give your assistant the live model catalog, current prices and official documentation. Add a local key when you want it to call a model through SealedIn.',seal:'Local stdio · Public discovery · Opt-in inference',actionsHtml:'<a class="button" href="#quickstart">Connect your agent</a><a class="button secondary" href="https://github.com/sealedin/sealedin.github.io/tree/main/mcp">View source</a>',actionsMd:'[Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)',sections:[
+  return {slug:'mcp',title:'SealedIn MCP Server: Models, Docs & Private AI Tools',description:'Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference.',h1:'SealedIn MCP server.',eyebrow:'Official MCP server',lead:'Connect your AI agent to live models, current prices and official documentation with one remote URL. Use the local client for private inference with your own key.',seal:'Remote HTTP · Local stdio · Live model discovery',actionsHtml:'<a class="button" href="#quickstart">Connect your agent</a><a class="button secondary" href="https://github.com/sealedin/sealedin.github.io/tree/main/mcp">View source</a>',actionsMd:'[Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)',sections:[
     section('Useful before your first API call',[
       list(['Browse live model IDs, prices and context limits. Filter uncensored models and routes with an abliterated upstream.', 'Inspect an exact model and its ordered fallback routes.', 'Search the official documentation and read source excerpts.', 'Check your prepaid balance with a locally configured key.', 'Enable bounded, billable text inference explicitly when you need it.']),
-      p('Discovery needs no account or key. The server runs locally and communicates over stdio. This release has no hosted MCP URL and no published npm package; install the official source below.')
+      p('Discovery needs no account or key. Choose the remote Streamable HTTP endpoint or the local stdio client. The hosted endpoint exposes public discovery only; balance and inference tools run locally.')
     ]),
     section('Connect your MCP client',[
-      p('Requires Node.js 22 or later. Clone the source and install its locked dependencies:'),
-      code('bash','git clone https://github.com/sealedin/sealedin.github.io.git\ncd sealedin.github.io\nnpm ci --prefix mcp --ignore-scripts'),
-      p('For Cursor, Claude Desktop or another client with an MCP JSON configuration, replace the path with the absolute path to your checkout. If Node is not on the GUI app’s PATH, use its absolute executable path as the command.'),
-      code('json',JSON.stringify({mcpServers:{sealedin:{command:'node',args:['/absolute/path/sealedin.github.io/mcp/src/cli.mjs']}}},null,2)),
-      p('For Claude Code, run this from the cloned repository:'),
-      code('bash','claude mcp add --transport stdio sealedin -- node "$PWD/mcp/src/cli.mjs"'),
-      p('Restart or reconnect the client, then ask: “List SealedIn’s uncensored models with their current prices.” The MCP tools supplement your assistant; they do not replace its underlying model.')
+      p('For hosted public discovery, add this URL to a client that supports Streamable HTTP. No authentication is required:'),
+      code('text',distribution.remoteUrl),
+      p('Claude Code:'),code('bash','claude mcp add --transport http sealedin ' + distribution.remoteUrl),
+      p('Cursor and other URL-based MCP clients:'),code('json',JSON.stringify({mcpServers:{sealedin:{url:distribution.remoteUrl}}},null,2)),
+      p('For Claude or ChatGPT custom connectors, use the same URL with no authentication where your account and workspace allow custom connectors. Do not send API keys or private prompts to the hosted discovery service.'),
+      p('Ask your assistant: “List SealedIn’s uncensored models with their current prices.” These tools supplement the host assistant; they do not replace its underlying model.')
     ],'quickstart'),
+    section('Local client for private model calls', distribution.npmPublished ? [
+      p('Requires Node.js 22 or later. The official npm package is ' + link(distribution.npmName,'https://www.npmjs.com/package/'+distribution.npmName) + '. Pin a version for reproducible setup:'),
+      code('bash','claude mcp add --transport stdio sealedin -- npx -y '+distribution.npmName+'@'+distribution.npmVersion),
+      code('json',JSON.stringify({mcpServers:{sealedin:{command:'npx',args:['-y',distribution.npmName+'@'+distribution.npmVersion]}}},null,2)),
+      p('Configure the key and inference limits locally as described below. Running npx directly starts a protocol server that waits on stdin, not an interactive chat.')
+    ] : [
+      p('The local client supports private model calls. While npm publication is pending, install the official source with Node.js 22 or later:'),
+      code('bash','git clone https://github.com/sealedin/sealedin.github.io.git\ncd sealedin.github.io\nnpm ci --prefix mcp --ignore-scripts'),
+      code('json',JSON.stringify({mcpServers:{sealedin:{command:'node',args:['/absolute/path/sealedin.github.io/mcp/src/cli.mjs']}}},null,2))
+    ]),
     section('The tools your agent gets',[
       list(['<code>sealedin_list_models</code>: live catalog, prices and route filters.', '<code>sealedin_get_model</code>: details for one exact public model ID.', '<code>sealedin_search_docs</code>: documentation excerpts with source URLs.', '<code>sealedin_read_docs</code>: paginated reference pages.', '<code>sealedin_get_balance</code>: spend and remaining credit; available with a local key.', '<code>sealedin_chat</code>: billable text inference; available only after explicit opt-in.']),
       p('The official API, agent, privacy, trust and model guides are also exposed as MCP resources. An abliterated-route filter matches the catalog’s upstream names. It does not independently verify model weights; class failover can select another variant.')
@@ -139,7 +150,7 @@ function mcpPage() {
       p('Input tokens also cost money. These limits are not a dollar cap, and restarting resets the call counter. The gateway enforces the key’s prepaid budget; use a separately funded key for a persistent spending boundary. Failed or cancelled submitted requests retain their call slot because they may have consumed credit. Allow your MCP host enough time for the catalog’s call timeout.')
     ]),
     section('Keep the privacy boundary clear',[
-      p('The adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. Credentials are never sent to documentation pages, and HTTP redirects are refused.'),
+      p('The local adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. The public remote endpoint is hosted on Vercel and handles discovery only; hosting request metadata follows the hosting provider’s policy. Credentials are never sent to documentation pages, and HTTP redirects are refused.'),
       p('Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the ' + link('trust model','/trust') + ' and ' + link('privacy policy','/privacy') + '.'),
       p('Source, configuration details and tests: ' + link('MCP README','https://github.com/sealedin/sealedin.github.io/tree/main/mcp') + '. Direct SDK integration: ' + link('agent reference','/agents') + '.')
     ])

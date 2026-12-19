@@ -6,7 +6,7 @@ Beta. Validate the features your workload needs. The trust model explains the bo
 
 ## Connect through MCP
 
-The official local MCP server exposes live model discovery, prices and documentation without a key. Configure a local key for balance lookup, and explicitly enable inference for bounded billable model calls. Installation and client configuration: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp. There is no hosted MCP endpoint or published npm package in this release.
+The official remote MCP endpoint is https://sealedin-mcp.vercel.app/mcp (Streamable HTTP, no authentication). It exposes public model and documentation discovery only. Do not send keys or private prompts to that endpoint. The local stdio client additionally supports balance lookup and explicitly enabled, bounded inference. Installation and distribution status: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp.
 
 The host assistant receives tool arguments and results under its own retention policy. The MCP adapter does not independently verify attestation.
 

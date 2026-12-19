@@ -157,7 +157,7 @@ Beta. Validate the features your workload needs. The trust model explains the bo
 
 ## Connect through MCP
 
-The official local MCP server exposes live model discovery, prices and documentation without a key. Configure a local key for balance lookup, and explicitly enable inference for bounded billable model calls. Installation and client configuration: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp. There is no hosted MCP endpoint or published npm package in this release.
+The official remote MCP endpoint is https://sealedin-mcp.vercel.app/mcp (Streamable HTTP, no authentication). It exposes public model and documentation discovery only. Do not send keys or private prompts to that endpoint. The local stdio client additionally supports balance lookup and explicitly enabled, bounded inference. Installation and distribution status: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp.
 
 The host assistant receives tool arguments and results under its own retention policy. The MCP adapter does not independently verify attestation.
 
@@ -1781,11 +1781,11 @@ The checks show which code runs on the gateway and that TLS ends inside it. They
 ---
 
 <!-- generated:discovery -->
-# SealedIn. In your agent.
+# SealedIn MCP server.
 
-Give your assistant the live model catalog, current prices and official documentation. Add a local key when you want it to call a model through SealedIn.
+Connect your AI agent to live models, current prices and official documentation with one remote URL. Use the local client for private inference with your own key.
 
-Local stdio · Public discovery · Opt-in inference
+Remote HTTP · Local stdio · Live model discovery
 
 Beta. Check model availability and compatibility before production use.
 
@@ -1799,19 +1799,47 @@ Beta. Check model availability and compatibility before production use.
 - Check your prepaid balance with a locally configured key.
 - Enable bounded, billable text inference explicitly when you need it.
 
-Discovery needs no account or key. The server runs locally and communicates over stdio. This release has no hosted MCP URL and no published npm package; install the official source below.
+Discovery needs no account or key. Choose the remote Streamable HTTP endpoint or the local stdio client. The hosted endpoint exposes public discovery only; balance and inference tools run locally.
 
 ## Connect your MCP client
 
-Requires Node.js 22 or later. Clone the source and install its locked dependencies:
+For hosted public discovery, add this URL to a client that supports Streamable HTTP. No authentication is required:
+
+```text
+https://sealedin-mcp.vercel.app/mcp
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http sealedin https://sealedin-mcp.vercel.app/mcp
+```
+
+Cursor and other URL-based MCP clients:
+
+```json
+{
+  "mcpServers": {
+    "sealedin": {
+      "url": "https://sealedin-mcp.vercel.app/mcp"
+    }
+  }
+}
+```
+
+For Claude or ChatGPT custom connectors, use the same URL with no authentication where your account and workspace allow custom connectors. Do not send API keys or private prompts to the hosted discovery service.
+
+Ask your assistant: “List SealedIn’s uncensored models with their current prices.” These tools supplement the host assistant; they do not replace its underlying model.
+
+## Local client for private model calls
+
+The local client supports private model calls. While npm publication is pending, install the official source with Node.js 22 or later:
 
 ```bash
 git clone https://github.com/sealedin/sealedin.github.io.git
 cd sealedin.github.io
 npm ci --prefix mcp --ignore-scripts
 ```
-
-For Cursor, Claude Desktop or another client with an MCP JSON configuration, replace the path with the absolute path to your checkout. If Node is not on the GUI app’s PATH, use its absolute executable path as the command.
 
 ```json
 {
@@ -1825,14 +1853,6 @@ For Cursor, Claude Desktop or another client with an MCP JSON configuration, rep
   }
 }
 ```
-
-For Claude Code, run this from the cloned repository:
-
-```bash
-claude mcp add --transport stdio sealedin -- node "$PWD/mcp/src/cli.mjs"
-```
-
-Restart or reconnect the client, then ask: “List SealedIn’s uncensored models with their current prices.” The MCP tools supplement your assistant; they do not replace its underlying model.
 
 ## The tools your agent gets
 
@@ -1858,7 +1878,7 @@ Input tokens also cost money. These limits are not a dollar cap, and restarting 
 
 ## Keep the privacy boundary clear
 
-The adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. Credentials are never sent to documentation pages, and HTTP redirects are refused.
+The local adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. The public remote endpoint is hosted on Vercel and handles discovery only; hosting request metadata follows the hosting provider’s policy. Credentials are never sent to documentation pages, and HTTP redirects are refused.
 
 Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the [trust model](/trust.md) and [privacy policy](/privacy.md).
 

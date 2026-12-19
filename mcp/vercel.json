@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "",
+  "functions": {"api/mcp.mjs": {"maxDuration": 30}},
+  "rewrites": [
+    {"source": "/mcp", "destination": "/api/mcp"},
+    {"source": "/health", "destination": "/api/mcp"},
+    {"source": "/", "destination": "/api/mcp"}
+  ]
+}

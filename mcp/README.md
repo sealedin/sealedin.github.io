@@ -1,6 +1,63 @@
 # SealedIn MCP server
 
-Local MCP server for Claude Code, Cursor, Claude Desktop and other stdio MCP clients. Node.js 22 or later. Uses the official MCP TypeScript SDK v2, including compatibility with older MCP clients.
+Official SealedIn tools for Claude Code, Cursor, Claude Desktop and other MCP clients. Choose a hosted public discovery endpoint or a local client with optional inference.
+
+## Remote: connect one URL
+
+```
+https://sealedin-mcp.vercel.app/mcp
+```
+
+Transport: Streamable HTTP. No key or login required. The remote service exposes the four public model and documentation tools, plus seven documentation resources. It does not accept API keys, access balances or run inference. Hosted on Vercel; normal hosting request metadata applies. Never send prompts, keys or other private content to this discovery endpoint.
+
+Claude Code:
+
+```sh
+claude mcp add --transport http sealedin https://sealedin-mcp.vercel.app/mcp
+```
+
+Cursor or another client supporting URL-based MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "sealedin": { "url": "https://sealedin-mcp.vercel.app/mcp" }
+  }
+}
+```
+
+For Claude or ChatGPT custom connectors, add the same URL with no authentication, where your account and workspace allow custom MCP connectors. Client and plan availability varies. This is a tool connection, not a replacement of the host assistant's underlying model.
+
+## Local: npm client
+
+Requires Node.js 22 or later. Run the pinned release:
+
+```sh
+npx -y sealedin-mcp@0.2.0
+```
+
+The command waits for an MCP client on stdin; it is not an interactive chat interface. Configure it in your MCP client instead:
+
+```json
+{
+  "mcpServers": {
+    "sealedin": {
+      "command": "npx",
+      "args": ["-y", "sealedin-mcp@0.2.0"]
+    }
+  }
+}
+```
+
+On Windows, clients that cannot launch npx directly can use `command: "cmd"` with `args: ["/c", "npx", "-y", "sealedin-mcp@0.2.0"]`. If your GUI client cannot find Node or npx, configure its executable path locally.
+
+Claude Code:
+
+```sh
+claude mcp add --transport stdio sealedin -- npx -y sealedin-mcp@0.2.0
+```
+
+Start by asking: “List SealedIn's uncensored models with their current prices.” No key or payment is needed for discovery.
 
 ## Install from source
 
@@ -10,30 +67,7 @@ cd sealedin.github.io
 npm ci --prefix mcp --ignore-scripts
 ```
 
-The npm package name in package.json is reserved for this source tree; no npm release is published. Do not run `npx @sealedin/mcp`.
-
-## Connect
-
-In your MCP client's configuration, replace the absolute path below with the cloned repository path. If your GUI client cannot find Node, use the absolute path returned by `which node` as `command`.
-
-```json
-{
-  "mcpServers": {
-    "sealedin": {
-      "command": "node",
-      "args": ["/absolute/path/sealedin.github.io/mcp/src/cli.mjs"]
-    }
-  }
-}
-```
-
-Claude Code, from the cloned repository:
-
-```sh
-claude mcp add --transport stdio sealedin -- node "$PWD/mcp/src/cli.mjs"
-```
-
-Start by asking: “List SealedIn's uncensored models with their current prices.” No key or payment is needed for discovery. These commands connect a local tool server; they do not replace the assistant's own model. There is no hosted MCP URL in this release.
+Configure your client's `command` as `node` and `args` as `["/absolute/path/sealedin.github.io/mcp/src/cli.mjs"]`.
 
 ## Tools
 
@@ -63,7 +97,7 @@ These are call and output limits, not a dollar budget. Input tokens also cost mo
 
 ## Privacy and trust
 
-The adapter sends requests directly to `https://api.sealedin.ai` and fetches reference pages from `https://sealedin.ai`. It opens no listening port, uses no telemetry, writes no prompts, responses or keys to disk, and does not print private HTTP errors. HTTP redirects are refused. Credentials are only sent to authenticated API endpoints; never to documentation requests. Standard proxy settings and the surrounding local runtime remain the owner's responsibility.
+The local adapter sends requests directly to `https://api.sealedin.ai` and fetches reference pages from `https://sealedin.ai`. It opens no listening port, uses no telemetry, writes no prompts, responses or keys to disk, and does not print private HTTP errors. HTTP redirects are refused. Credentials are only sent to authenticated API endpoints; never to documentation requests. Standard proxy settings and the surrounding local runtime remain the owner's responsibility.
 
 Prompts and replies pass through the local MCP client and the connected assistant. The host can retain tool arguments and results under its own policy. SealedIn's private inference does not make that external conversation private. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog; see https://sealedin.ai/trust. It must not be advertised as an attestation-verifying client.
 
@@ -73,6 +107,7 @@ Prompts and replies pass through the local MCP client and the connected assistan
 npm ci --prefix mcp --ignore-scripts
 npm test --prefix mcp
 node mcp/test/live-smoke.mjs
+node mcp/test/remote-smoke.mjs
 ```
 
 Unit and protocol tests use mock HTTP responses and an actual stdio client process. The optional live smoke test uses only public catalog and documentation endpoints. It never reads a key or runs a paid inference request.
@@ -80,3 +115,9 @@ Unit and protocol tests use mock HTTP responses and an actual stdio client proce
 Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp
 Setup: https://sealedin.ai/mcp
 License: MIT, as in the repository root.
+
+## Hosted deployment
+
+`api/mcp.mjs` serves the public-only factory, independently of any inference environment variables. `vercel.json` routes `/mcp` and `/health` to that function. Only fixed public origins are called upstream. The adapter bounds request size, validates Host and Origin, refuses Authorization headers and query strings, and applies a per-instance request limit. This limit is not a distributed abuse-control system; hosting limits and billing monitoring remain necessary. Public catalog and documentation responses are cached in memory for up to 60 seconds. Failed loads are evicted.
+
+Deploy from `mcp/` with `vercel deploy --prod`. The hosted service must never be given a SealedIn API key. A local key belongs only in the user's stdio process environment. No private inference traffic should pass through the public Vercel service.

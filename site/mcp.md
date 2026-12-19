@@ -51,26 +51,27 @@ Ask your assistant: “List SealedIn’s uncensored models with their current pr
 
 ## Local client for private model calls
 
-The local client supports private model calls. While npm publication is pending, install the official source with Node.js 22 or later:
+Requires Node.js 22 or later. The official npm package is [sealedin-mcp](https://www.npmjs.com/package/sealedin-mcp). Pin a version for reproducible setup:
 
 ```bash
-git clone https://github.com/sealedin/sealedin.github.io.git
-cd sealedin.github.io
-npm ci --prefix mcp --ignore-scripts
+claude mcp add --transport stdio sealedin -- npx -y sealedin-mcp@0.2.0
 ```
 
 ```json
 {
   "mcpServers": {
     "sealedin": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/absolute/path/sealedin.github.io/mcp/src/cli.mjs"
+        "-y",
+        "sealedin-mcp@0.2.0"
       ]
     }
   }
 }
 ```
+
+Configure the key and inference limits locally as described below. Running npx directly starts a protocol server that waits on stdin, not an interactive chat.
 
 ## The tools your agent gets
 

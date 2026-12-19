@@ -157,7 +157,7 @@ Beta. Validate the features your workload needs. The trust model explains the bo
 
 ## Connect through MCP
 
-The official remote MCP endpoint is https://sealedin-mcp.vercel.app/mcp (Streamable HTTP, no authentication). It exposes public model and documentation discovery only. Do not send keys or private prompts to that endpoint. The local stdio client additionally supports balance lookup and explicitly enabled, bounded inference. Installation and distribution status: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp.
+The official remote MCP endpoint is https://sealedin-mcp.vercel.app/mcp (Streamable HTTP, no authentication). It exposes public model and documentation discovery only. Do not send keys or private prompts to that endpoint. The official npm package is https://www.npmjs.com/package/sealedin-mcp. With Node.js 22 or later, configure a local stdio server with command `npx` and arguments `["-y", "sealedin-mcp@0.2.0"]`. The local client additionally supports balance lookup and explicitly enabled, bounded inference. Full connection instructions: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp.
 
 The host assistant receives tool arguments and results under its own retention policy. The MCP adapter does not independently verify attestation.
 
@@ -1833,26 +1833,27 @@ Ask your assistant: “List SealedIn’s uncensored models with their current pr
 
 ## Local client for private model calls
 
-The local client supports private model calls. While npm publication is pending, install the official source with Node.js 22 or later:
+Requires Node.js 22 or later. The official npm package is [sealedin-mcp](https://www.npmjs.com/package/sealedin-mcp). Pin a version for reproducible setup:
 
 ```bash
-git clone https://github.com/sealedin/sealedin.github.io.git
-cd sealedin.github.io
-npm ci --prefix mcp --ignore-scripts
+claude mcp add --transport stdio sealedin -- npx -y sealedin-mcp@0.2.0
 ```
 
 ```json
 {
   "mcpServers": {
     "sealedin": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/absolute/path/sealedin.github.io/mcp/src/cli.mjs"
+        "-y",
+        "sealedin-mcp@0.2.0"
       ]
     }
   }
 }
 ```
+
+Configure the key and inference limits locally as described below. Running npx directly starts a protocol server that waits on stdin, not an interactive chat.
 
 ## The tools your agent gets
 

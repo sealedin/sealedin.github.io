@@ -2,5 +2,5 @@
   "remoteUrl": "https://sealedin-mcp.vercel.app/mcp",
   "npmName": "sealedin-mcp",
   "npmVersion": "0.2.0",
-  "npmPublished": false
+  "npmPublished": true
 }

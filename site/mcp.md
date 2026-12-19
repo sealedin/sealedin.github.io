@@ -1,0 +1,83 @@
+<!-- generated:discovery -->
+# SealedIn. In your agent.
+
+Give your assistant the live model catalog, current prices and official documentation. Add a local key when you want it to call a model through SealedIn.
+
+Local stdio · Public discovery · Opt-in inference
+
+Beta. Check model availability and compatibility before production use.
+
+[Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)
+
+## Useful before your first API call
+
+- Browse live model IDs, prices and context limits. Filter uncensored models and routes with an abliterated upstream.
+- Inspect an exact model and its ordered fallback routes.
+- Search the official documentation and read source excerpts.
+- Check your prepaid balance with a locally configured key.
+- Enable bounded, billable text inference explicitly when you need it.
+
+Discovery needs no account or key. The server runs locally and communicates over stdio. This release has no hosted MCP URL and no published npm package; install the official source below.
+
+## Connect your MCP client
+
+Requires Node.js 22 or later. Clone the source and install its locked dependencies:
+
+```bash
+git clone https://github.com/sealedin/sealedin.github.io.git
+cd sealedin.github.io
+npm ci --prefix mcp --ignore-scripts
+```
+
+For Cursor, Claude Desktop or another client with an MCP JSON configuration, replace the path with the absolute path to your checkout. If Node is not on the GUI app’s PATH, use its absolute executable path as the command.
+
+```json
+{
+  "mcpServers": {
+    "sealedin": {
+      "command": "node",
+      "args": [
+        "/absolute/path/sealedin.github.io/mcp/src/cli.mjs"
+      ]
+    }
+  }
+}
+```
+
+For Claude Code, run this from the cloned repository:
+
+```bash
+claude mcp add --transport stdio sealedin -- node "$PWD/mcp/src/cli.mjs"
+```
+
+Restart or reconnect the client, then ask: “List SealedIn’s uncensored models with their current prices.” The MCP tools supplement your assistant; they do not replace its underlying model.
+
+## The tools your agent gets
+
+- `sealedin_list_models`: live catalog, prices and route filters.
+- `sealedin_get_model`: details for one exact public model ID.
+- `sealedin_search_docs`: documentation excerpts with source URLs.
+- `sealedin_read_docs`: paginated reference pages.
+- `sealedin_get_balance`: spend and remaining credit; available with a local key.
+- `sealedin_chat`: billable text inference; available only after explicit opt-in.
+
+The official API, agent, privacy, trust and model guides are also exposed as MCP resources. An abliterated-route filter matches the catalog’s upstream names. It does not independently verify model weights; class failover can select another variant.
+
+## Turn on inference when you need it
+
+Use your MCP client’s local environment or secret configuration. Set `SEALEDIN_KEY` to your existing key and `SEALEDIN_ENABLE_INFERENCE=1` to expose the chat tool. Never paste the key into a conversation or tool argument. Restart the server after changing these settings.
+
+- `SEALEDIN_MAX_CALLS`: attempted paid calls per process, default 1.
+- `SEALEDIN_MAX_OUTPUT_TOKENS`: maximum requested output per call, default 1024.
+- Every call requires an exact model ID, text messages and an explicit max_tokens value.
+- One inference call at a time. No automatic retries, purchases or top-ups.
+
+Input tokens also cost money. These limits are not a dollar cap, and restarting resets the call counter. The gateway enforces the key’s prepaid budget; use a separately funded key for a persistent spending boundary. Failed or cancelled submitted requests retain their call slot because they may have consumed credit. Allow your MCP host enough time for the catalog’s call timeout.
+
+## Keep the privacy boundary clear
+
+The adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. Credentials are never sent to documentation pages, and HTTP redirects are refused.
+
+Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the [trust model](/trust.md) and [privacy policy](/privacy.md).
+
+Source, configuration details and tests: [MCP README](https://github.com/sealedin/sealedin.github.io/tree/main/mcp). Direct SDK integration: [agent reference](/agents.md).

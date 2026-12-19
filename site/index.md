@@ -145,4 +145,4 @@ Private inference. One endpoint. No account.
 - Explore the API: [Uncensored AI API](/uncensored-ai-api.md). Compare uncensored models, pricing and setup.
 - Explore the API: [Abliterated AI API](/abliterated-ai-api.md). Find model variants and their upstream routes.
 - [Explore every model](/models.md)
-- [Connect your agent](/agents.md)
+- [Connect your agent](/mcp.md)

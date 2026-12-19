@@ -13,7 +13,7 @@ const shell=readFileSync(new URL('site/agents.html',root),'utf8');
 const catalog=createRequire(import.meta.url)('../site/assets/catalog.js');
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
 test('all models have canonical pages, allowed JSON-LD and valid bounded request examples',()=>{
- const pages=discoveryPages(c,shell);assert.equal(pages.size,(c.models.length+2)*2);
+ const pages=discoveryPages(c,shell);assert.equal(pages.size,(c.models.length+3)*2);
  for(const [name,text] of pages){
   if(!name.endsWith('.html'))continue;const slug=name.slice(0,-5);
   assert.equal((text.match(/<h1\b/g)||[]).length,1,name);
@@ -22,6 +22,7 @@ test('all models have canonical pages, allowed JSON-LD and valid bounded request
   for(const [,raw] of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
    JSON.parse(raw);assert.ok(text.includes(`'sha256-${createHash('sha256').update(raw).digest('base64')}'`));
   }
+  if(slug==='mcp')continue;
   const example=decode(text.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]);
   const request=JSON.parse(example.match(/-d '([\s\S]*)'/)[1]);
   assert.ok(c.models.some(m=>m.id===request.model),name);assert.equal(request.max_tokens,256);assert.equal(request.stream,false);

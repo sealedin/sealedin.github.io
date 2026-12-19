@@ -1,0 +1,13 @@
+{
+  "name": "@sealedin/mcp",
+  "version": "0.1.0",
+  "description": "SealedIn MCP server: live models, documentation and opt-in private inference",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "sealedin-mcp": "src/cli.mjs" },
+  "scripts": { "start": "node src/cli.mjs", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@modelcontextprotocol/server": "2.6.0", "zod": "^4.0.0" },
+  "devDependencies": { "@modelcontextprotocol/client": "2.6.0" }
+}

@@ -41,6 +41,12 @@ Full privacy for your prompts and responses. SealedIn connects your application 
 
 Beta. Validate the features your workload needs. The trust model explains the boundaries and assumptions: https://sealedin.ai/trust.md. Website analytics, payment metadata and your own tools have separate data handling: https://sealedin.ai/privacy.md.
 
+<h2 style="display:inline;font:inherit;margin:0">## Connect through MCP</h2>
+
+The official local MCP server exposes live model discovery, prices and documentation without a key. Configure a local key for balance lookup, and explicitly enable inference for bounded billable model calls. Installation and client configuration: https://sealedin.ai/mcp.md. Source: https://github.com/sealedin/sealedin.github.io/tree/main/mcp. There is no hosted MCP endpoint or published npm package in this release.
+
+The host assistant receives tool arguments and results under its own retention policy. The MCP adapter does not independently verify attestation.
+
 <h2 style="display:inline;font:inherit;margin:0">## Start with an existing key</h2>
 
 Use the owner's existing key before considering a purchase. Read it from SEALEDIN_KEY in the local environment or secret store. Never print it, include it in a URL, embed it in browser code or send it to analytics. Do not read unrelated secrets. Confirm the model and spending limit with the owner when they have not been specified.

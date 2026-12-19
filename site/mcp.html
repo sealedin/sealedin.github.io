@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- generated:discovery -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/aD8yy9lYjdBATqETsQz9i48pejmab8Bd02/uAZizAM=' 'sha256-Zh+IEXbyJfJ3vLj0fmfLH0Xs+ULX3Z/4B8aMweYSy5w=' https://static.ads-twitter.com https://t.co https://analytics.twitter.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; img-src 'self' https://t.co https://analytics.twitter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://t.co https://analytics.twitter.com https://td.doubleclick.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.sealedin.ai https://t.co https://analytics.twitter.com https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://pagead2.googlesyndication.com">
+<title>SealedIn MCP Server: Models, Docs &amp; Private AI Tools</title>
+
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SealedIn">
+<meta property="og:image" content="https://sealedin.ai/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@sealedinai">
+<meta name="twitter:image" content="https://sealedin.ai/apple-touch-icon.png">
+
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script src="/assets/catalog.js" defer></script>
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rjb1j');
+</script>
+<!-- End X conversion tracking base code -->
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYHPCD3WW9"></script>
+<script src="/assets/ga.js"></script>
+
+<meta name="description" content="Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference."><meta property="og:title" content="SealedIn MCP Server: Models, Docs &amp; Private AI Tools"><meta property="og:description" content="Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference."><meta property="og:url" content="https://sealedin.ai/mcp">
+<link rel="canonical" href="https://sealedin.ai/mcp"><link rel="alternate" type="text/markdown" href="/mcp.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sealedin.ai/mcp","url":"https://sealedin.ai/mcp","name":"SealedIn MCP Server: Models, Docs & Private AI Tools","description":"Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference.","isPartOf":{"@id":"https://sealedin.ai/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SealedIn","item":"https://sealedin.ai/"},{"@type":"ListItem","position":2,"name":"SealedIn. In your agent.","item":"https://sealedin.ai/mcp"}]}]}</script>
+</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p><header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/trust">Privacy</a></nav></header><main id="main" class="wrap"><section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / Official MCP server</p><p class="eyebrow">Official MCP server</p><h1>SealedIn. In your agent.</h1><p class="lead">Give your assistant the live model catalog, current prices and official documentation. Add a local key when you want it to call a model through SealedIn.</p><div class="buttons"><a class="button" href="#quickstart">Connect your agent</a><a class="button secondary" href="https://github.com/sealedin/sealedin.github.io/tree/main/mcp">View source</a></div><p class="seal">Local stdio · Public discovery · Opt-in inference</p></section><section class="section"><h2>Useful before your first API call</h2><ul><li>Browse live model IDs, prices and context limits. Filter uncensored models and routes with an abliterated upstream.</li><li>Inspect an exact model and its ordered fallback routes.</li><li>Search the official documentation and read source excerpts.</li><li>Check your prepaid balance with a locally configured key.</li><li>Enable bounded, billable text inference explicitly when you need it.</li></ul>
+<p>Discovery needs no account or key. The server runs locally and communicates over stdio. This release has no hosted MCP URL and no published npm package; install the official source below.</p></section>
+<section class="section" id="quickstart"><h2>Connect your MCP client</h2><p>Requires Node.js 22 or later. Clone the source and install its locked dependencies:</p>
+<pre><code>git clone https://github.com/sealedin/sealedin.github.io.git
+cd sealedin.github.io
+npm ci --prefix mcp --ignore-scripts</code></pre>
+<p>For Cursor, Claude Desktop or another client with an MCP JSON configuration, replace the path with the absolute path to your checkout. If Node is not on the GUI app’s PATH, use its absolute executable path as the command.</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;sealedin&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [
+        &quot;/absolute/path/sealedin.github.io/mcp/src/cli.mjs&quot;
+      ]
+    }
+  }
+}</code></pre>
+<p>For Claude Code, run this from the cloned repository:</p>
+<pre><code>claude mcp add --transport stdio sealedin -- node &quot;$PWD/mcp/src/cli.mjs&quot;</code></pre>
+<p>Restart or reconnect the client, then ask: “List SealedIn’s uncensored models with their current prices.” The MCP tools supplement your assistant; they do not replace its underlying model.</p></section>
+<section class="section"><h2>The tools your agent gets</h2><ul><li><code>sealedin_list_models</code>: live catalog, prices and route filters.</li><li><code>sealedin_get_model</code>: details for one exact public model ID.</li><li><code>sealedin_search_docs</code>: documentation excerpts with source URLs.</li><li><code>sealedin_read_docs</code>: paginated reference pages.</li><li><code>sealedin_get_balance</code>: spend and remaining credit; available with a local key.</li><li><code>sealedin_chat</code>: billable text inference; available only after explicit opt-in.</li></ul>
+<p>The official API, agent, privacy, trust and model guides are also exposed as MCP resources. An abliterated-route filter matches the catalog’s upstream names. It does not independently verify model weights; class failover can select another variant.</p></section>
+<section class="section"><h2>Turn on inference when you need it</h2><p>Use your MCP client’s local environment or secret configuration. Set <code>SEALEDIN_KEY</code> to your existing key and <code>SEALEDIN_ENABLE_INFERENCE=1</code> to expose the chat tool. Never paste the key into a conversation or tool argument. Restart the server after changing these settings.</p>
+<ul><li><code>SEALEDIN_MAX_CALLS</code>: attempted paid calls per process, default 1.</li><li><code>SEALEDIN_MAX_OUTPUT_TOKENS</code>: maximum requested output per call, default 1024.</li><li>Every call requires an exact model ID, text messages and an explicit max_tokens value.</li><li>One inference call at a time. No automatic retries, purchases or top-ups.</li></ul>
+<p>Input tokens also cost money. These limits are not a dollar cap, and restarting resets the call counter. The gateway enforces the key’s prepaid budget; use a separately funded key for a persistent spending boundary. Failed or cancelled submitted requests retain their call slot because they may have consumed credit. Allow your MCP host enough time for the catalog’s call timeout.</p></section>
+<section class="section"><h2>Keep the privacy boundary clear</h2><p>The adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. Credentials are never sent to documentation pages, and HTTP redirects are refused.</p>
+<p>Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the <a href="/trust">trust model</a> and <a href="/privacy">privacy policy</a>.</p>
+<p>Source, configuration details and tests: <a href="https://github.com/sealedin/sealedin.github.io/tree/main/mcp">MCP README</a>. Direct SDK integration: <a href="/agents">agent reference</a>.</p></section></main><footer><span>SealedIn · Private inference.</span><nav aria-label="Footer"><a href="/docs">API reference</a><a href="/mcp.md">Markdown</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer></body></html>

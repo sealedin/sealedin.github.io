@@ -32,6 +32,7 @@
 
 <!-- discovery:start -->
 ## API products and model pages
+- [SealedIn. In your agent.](https://sealedin.ai/mcp.md)
 - [Uncensored AI API. Fully private.](https://sealedin.ai/uncensored-ai-api.md)
 - [Abliterated AI API. Private by design.](https://sealedin.ai/abliterated-ai-api.md)
 - [Ergo API](https://sealedin.ai/model-chutes-amazon-fmr-ergo-tee.md)

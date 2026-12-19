@@ -60,10 +60,14 @@ function layout(page, shell) {
   head = head.replace("script-src 'self'", `script-src 'self' 'sha256-${hash}'`);
   head += `\n<meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}/${slug}">\n<link rel="canonical" href="${origin}/${slug}"><link rel="alternate" type="text/markdown" href="/${slug}.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><script type="application/ld+json">${schema}</script>\n`;
   const nav = `<header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/trust">Privacy</a></nav></header>`;
-  const intro = `<section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / ${modelId ? '<a href="/models">Models</a> / ' : ''}${esc(eyebrow)}</p><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p class="lead">${lead}</p><div class="buttons"><a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a></div><p class="seal">Full prompt privacy · Zero prompt retention · No account</p></section>`;
+  const actionsHtml = page.actionsHtml || '<a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a>';
+  const actionsMd = page.actionsMd || '[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)';
+  const sealHtml = page.seal || 'Full prompt privacy · Zero prompt retention · No account';
+  const sealMd = page.seal || 'Full prompt privacy. Zero prompt retention. No account.';
+  const intro = `<section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / ${modelId ? '<a href="/models">Models</a> / ' : ''}${esc(eyebrow)}</p><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p class="lead">${lead}</p><div class="buttons">${actionsHtml}</div><p class="seal">${esc(sealHtml)}</p></section>`;
   const footer = `<footer><span>SealedIn · Private inference.</span><nav aria-label="Footer"><a href="/docs">API reference</a><a href="/${slug}.md">Markdown</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer>`;
   const marker = modelId ? `\n<!-- model-id: ${modelId} -->` : '';
-  return {html:`<!doctype html>\n${GENERATED}${marker}\n<html lang="en"><head>${head}</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p>${nav}<main id="main" class="wrap">${intro}${sections.map(b=>b.html).join('\n')}</main>${footer}</body></html>\n`,md:`${GENERATED}${marker}\n# ${h1}\n\n${strip(lead)}\n\nFull prompt privacy. Zero prompt retention. No account.\n\nBeta. Check model availability and compatibility before production use.\n\n[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)\n\n${sections.map(b=>b.md).join('\n\n')}\n`};
+  return {html:`<!doctype html>\n${GENERATED}${marker}\n<html lang="en"><head>${head}</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p>${nav}<main id="main" class="wrap">${intro}${sections.map(b=>b.html).join('\n')}</main>${footer}</body></html>\n`,md:`${GENERATED}${marker}\n# ${h1}\n\n${strip(lead)}\n\n${sealMd}\n\nBeta. Check model availability and compatibility before production use.\n\n${actionsMd}\n\n${sections.map(b=>b.md).join('\n\n')}\n`};
 }
 function modelAngle(m) {
   const n=catalog.label(m);
@@ -78,6 +82,7 @@ function modelAngle(m) {
 export function discoveryPages(c, shell) {
   const pages = new Map();
   const add=page=>{const out=layout(page,shell);pages.set(page.slug+'.html',out.html);pages.set(page.slug+'.md',out.md);};
+  add(mcpPage());
   const uncensored=c.models.filter(m=>m.uncensored===true), abliterated=c.models.filter(catalog.abliterated);
   const chosen=(uncensored[0]||c.models[0]).id;
   add({slug:'uncensored-ai-api',title:'Uncensored AI API: Private Models, Pricing & Setup | SealedIn',description:'Use uncensored AI models through a private, OpenAI- and Anthropic-compatible API. Compare model IDs, prices and routes. No account required.',h1:'Uncensored AI API. Fully private.',eyebrow:'Uncensored AI API',lead:'Build with uncensored models without giving up prompt privacy. One API key, familiar OpenAI and Anthropic formats, and confidential inference from gateway to model.',sections:[
@@ -107,4 +112,36 @@ export function discoveryPages(c, shell) {
     ]});
   }
   return pages;
+}
+
+function mcpPage() {
+  return {slug:'mcp',title:'SealedIn MCP Server: Models, Docs & Private AI Tools',description:'Connect Claude Code, Cursor and other MCP clients to SealedIn. Browse live models and prices without a key, read docs and optionally run private inference.',h1:'SealedIn. In your agent.',eyebrow:'Official MCP server',lead:'Give your assistant the live model catalog, current prices and official documentation. Add a local key when you want it to call a model through SealedIn.',seal:'Local stdio · Public discovery · Opt-in inference',actionsHtml:'<a class="button" href="#quickstart">Connect your agent</a><a class="button secondary" href="https://github.com/sealedin/sealedin.github.io/tree/main/mcp">View source</a>',actionsMd:'[Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)',sections:[
+    section('Useful before your first API call',[
+      list(['Browse live model IDs, prices and context limits. Filter uncensored models and routes with an abliterated upstream.', 'Inspect an exact model and its ordered fallback routes.', 'Search the official documentation and read source excerpts.', 'Check your prepaid balance with a locally configured key.', 'Enable bounded, billable text inference explicitly when you need it.']),
+      p('Discovery needs no account or key. The server runs locally and communicates over stdio. This release has no hosted MCP URL and no published npm package; install the official source below.')
+    ]),
+    section('Connect your MCP client',[
+      p('Requires Node.js 22 or later. Clone the source and install its locked dependencies:'),
+      code('bash','git clone https://github.com/sealedin/sealedin.github.io.git\ncd sealedin.github.io\nnpm ci --prefix mcp --ignore-scripts'),
+      p('For Cursor, Claude Desktop or another client with an MCP JSON configuration, replace the path with the absolute path to your checkout. If Node is not on the GUI app’s PATH, use its absolute executable path as the command.'),
+      code('json',JSON.stringify({mcpServers:{sealedin:{command:'node',args:['/absolute/path/sealedin.github.io/mcp/src/cli.mjs']}}},null,2)),
+      p('For Claude Code, run this from the cloned repository:'),
+      code('bash','claude mcp add --transport stdio sealedin -- node "$PWD/mcp/src/cli.mjs"'),
+      p('Restart or reconnect the client, then ask: “List SealedIn’s uncensored models with their current prices.” The MCP tools supplement your assistant; they do not replace its underlying model.')
+    ],'quickstart'),
+    section('The tools your agent gets',[
+      list(['<code>sealedin_list_models</code>: live catalog, prices and route filters.', '<code>sealedin_get_model</code>: details for one exact public model ID.', '<code>sealedin_search_docs</code>: documentation excerpts with source URLs.', '<code>sealedin_read_docs</code>: paginated reference pages.', '<code>sealedin_get_balance</code>: spend and remaining credit; available with a local key.', '<code>sealedin_chat</code>: billable text inference; available only after explicit opt-in.']),
+      p('The official API, agent, privacy, trust and model guides are also exposed as MCP resources. An abliterated-route filter matches the catalog’s upstream names. It does not independently verify model weights; class failover can select another variant.')
+    ]),
+    section('Turn on inference when you need it',[
+      p('Use your MCP client’s local environment or secret configuration. Set <code>SEALEDIN_KEY</code> to your existing key and <code>SEALEDIN_ENABLE_INFERENCE=1</code> to expose the chat tool. Never paste the key into a conversation or tool argument. Restart the server after changing these settings.'),
+      list(['<code>SEALEDIN_MAX_CALLS</code>: attempted paid calls per process, default 1.', '<code>SEALEDIN_MAX_OUTPUT_TOKENS</code>: maximum requested output per call, default 1024.', 'Every call requires an exact model ID, text messages and an explicit max_tokens value.', 'One inference call at a time. No automatic retries, purchases or top-ups.']),
+      p('Input tokens also cost money. These limits are not a dollar cap, and restarting resets the call counter. The gateway enforces the key’s prepaid budget; use a separately funded key for a persistent spending boundary. Failed or cancelled submitted requests retain their call slot because they may have consumed credit. Allow your MCP host enough time for the catalog’s call timeout.')
+    ]),
+    section('Keep the privacy boundary clear',[
+      p('The adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. Credentials are never sent to documentation pages, and HTTP redirects are refused.'),
+      p('Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the ' + link('trust model','/trust') + ' and ' + link('privacy policy','/privacy') + '.'),
+      p('Source, configuration details and tests: ' + link('MCP README','https://github.com/sealedin/sealedin.github.io/tree/main/mcp') + '. Direct SDK integration: ' + link('agent reference','/agents') + '.')
+    ])
+  ]};
 }

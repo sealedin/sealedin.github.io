@@ -1,3 +1,4 @@
+import {experience, notes, heroFacts} from './model-experience.mjs';
 // Product pages and model pages share one content tree for HTML and Markdown.
 // Called by sync_catalog before anything is written. No network or secrets here.
 import { createRequire } from 'node:module';
@@ -50,6 +51,7 @@ function layout(page, shell) {
     .replace(/<meta[^>]+(?:name|property)="(?:description|og:title|og:description|og:url)"[^>]*>/g, '')
     .replace(/<link[^>]+rel="(?:canonical|alternate)"[^>]*>/g, '')
     .replace(/<style>[\s\S]*?<\/style>/g, '');
+  if(modelId) head = '<link rel="preload" href="/assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/font-1.woff2" as="font" type="font/woff2" crossorigin>' + head;
   const breadcrumb = [{ '@type':'ListItem', position:1, name:'SealedIn', item:origin+'/' }];
   if(modelId) breadcrumb.push({'@type':'ListItem',position:2,name:'Models',item:origin+'/models'});
   breadcrumb.push({'@type':'ListItem',position:breadcrumb.length+1,name:h1,item:origin+'/'+slug});
@@ -60,16 +62,16 @@ function layout(page, shell) {
   ]}).replace(/</g, '\\u003c');
   const hash = createHash('sha256').update(schema).digest('base64');
   head = head.replace("script-src 'self'", `script-src 'self' 'sha256-${hash}'`);
-  head += `\n<meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}/${slug}">\n<link rel="canonical" href="${origin}/${slug}"><link rel="alternate" type="text/markdown" href="/${slug}.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><script type="application/ld+json">${schema}</script>\n`;
+  head += `\n<meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}/${slug}">\n<link rel="canonical" href="${origin}/${slug}"><link rel="alternate" type="text/markdown" href="/${slug}.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css">${modelId ? '<link rel="stylesheet" href="/assets/model-page.css">' : ''}<meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><script type="application/ld+json">${schema}</script>\n`;
   const nav = `<header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/mcp">MCP</a><a href="/trust">Privacy</a></nav></header>`;
   const actionsHtml = page.actionsHtml || '<a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a>';
   const actionsMd = page.actionsMd || '[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)';
   const sealHtml = page.seal || 'Full prompt privacy · Zero prompt retention · No account';
   const sealMd = page.seal || 'Full prompt privacy. Zero prompt retention. No account.';
-  const intro = `<section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / ${modelId ? '<a href="/models">Models</a> / ' : ''}${esc(eyebrow)}</p><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p class="lead">${lead}</p><div class="buttons">${actionsHtml}</div><p class="seal">${esc(sealHtml)}</p></section>`;
+  const intro = `<section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / ${modelId ? '<a href="/models">Models</a> / ' : ''}${esc(eyebrow)}</p><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p class="lead">${lead}</p><div class="buttons">${actionsHtml}</div><p class="seal">${esc(sealHtml)}</p>${page.heroFacts?.html || ''}</section>`;
   const footer = `<footer><span>SealedIn · Private inference.</span><nav aria-label="Footer"><a href="/docs">API reference</a><a href="/${slug}.md">Markdown</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer>`;
   const marker = modelId ? `\n<!-- model-id: ${modelId} -->` : '';
-  return {html:`<!doctype html>\n${GENERATED}${marker}\n<html lang="en"><head>${head}</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p>${nav}<main id="main" class="wrap">${intro}${sections.map(b=>b.html).join('\n')}</main>${footer}</body></html>\n`,md:`${GENERATED}${marker}\n# ${h1}\n\n${strip(lead)}\n\n${sealMd}\n\nBeta. Check model availability and compatibility before production use.\n\n${actionsMd}\n\n${sections.map(b=>b.md).join('\n\n')}\n`};
+  return {html:`<!doctype html>\n${GENERATED}${marker}\n<html lang="en"><head>${head}</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p>${nav}<main id="main" class="wrap">${intro}${modelId ? `<nav class="section-nav" aria-label="On this page"><a href="#specifications">Specifications</a><a href="#calculator">Cost calculator</a><a href="#quickstart">Quickstart</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a></nav>` : ''}${sections.map(b=>b.html).join('\n')}</main>${footer}${modelId ? `<div id="model-app" hidden data-model-id="${esc(modelId)}" data-snapshot="${esc(JSON.stringify(page.snapshot))}"></div><script type="module" src="/assets/model-page.mjs"></script>` : ''}</body></html>\n`,md:`${GENERATED}${marker}\n# ${h1}\n\n${strip(lead)}\n\n${sealMd}\n\n${page.heroFacts?.md || ''}\n\nBeta. Check model availability and compatibility before production use.\n\n${actionsMd}\n\n${sections.map(b=>b.md).join('\n\n')}\n`};
 }
 function modelAngle(m) {
   const n=catalog.label(m);
@@ -104,13 +106,12 @@ export function discoveryPages(c, shell) {
   for(const m of c.models){
     const slug=catalog.modelSlug(m), name=catalog.label(m);
     if(seen.has(slug)) throw new Error('model URL collision: '+slug);seen.add(slug);
-    const related=c.models.filter(x=>x.id!==m.id && (x.uncensored===m.uncensored || x.provider===m.provider)).slice(0,3);
     const context={...c,page_model_id:m.id};
-    add({slug,modelId:m.id,title:`${name} API: Pricing, Limits & Private Access | SealedIn`,description:`Use ${name} through SealedIn's private API. Get the exact model ID, token pricing, input and output limits, upstream route and a working request.`,h1:`${name} API`,eyebrow:m.uncensored?'Uncensored model · Private API':'Standard model · Private API',lead:modelAngle(m),sections:[
-      section('Model details and pricing',[region('model-details',context,` data-model-id="${esc(m.id)}"`),p('Prices are taken from the ' + link('public catalog','https://api.sealedin.ai/v1/catalog') + '. Input and output have separate rates. Reasoning and output accounting depend on the upstream. Available credit and concurrent requests also affect whether a call is admitted.')],'specifications'),
-      section('Choose the route deliberately',[p(m.provider==='class'?'This ID has ordered upstream failover before a response starts. A fallback can change the model variant. The returned model field identifies the upstream that answered. The class uses the higher input and output rates of its members.':'This provider-prefixed ID selects the catalogued route. To change to another provider or variant, select another public ID from the model catalog.'),p('OpenAI Chat Completions and Anthropic Messages are gateway interfaces. Optional tool calls, JSON output, vision and reasoning settings depend on the upstream model; the public catalog does not declare a tested capability matrix. Validate the features your application requires.'),p('The advertised limits are ceilings, not a promise that every combination of input and output fits. Start with a small output budget and handle upstream validation errors.')]),
-      start(m.id,c),privacy(),buy(c),
-      section('Compare other models',[list(related.map(x=>link(catalog.label(x),catalog.modelPath(x)))),p(link('All models and prices','/models')+' · '+link('Uncensored API','/uncensored-ai-api')+' · '+link('Abliterated API','/abliterated-ai-api'))])
+    const e=experience(m,c);
+    add({slug,modelId:m.id,snapshot:{models:c.models.map(x=>({...x,slug:catalog.modelSlug(x)}))},heroFacts:heroFacts(m),title:`${name} API: Pricing, Limits & Private Access | SealedIn`,description:`${name} API on SealedIn: compare token pricing and limits, estimate costs, inspect the route and connect with Python, JavaScript or cURL.`,h1:`${name} API`,eyebrow:m.uncensored?'Uncensored model · Private API':'Standard model · Private API',lead:notes(m).lead || notes(m).overview,seal:'OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries',actionsMd:'[Get your API key](https://sealedin.ai/#buy) · [View API examples](#your-first-request)',actionsHtml:'<a class="button" data-event="get_api_key_click" href="/#buy">Get your API key</a><a class="button secondary" data-event="try_model_click" href="#quickstart">View API examples</a>',sections:[
+      e.overview,
+      section('Model details and pricing',[region('model-details',context,` data-model-id="${esc(m.id)}"`),p('Catalog input and output limits are separate ceilings. Model identity is a catalog claim, not attestation of model weights.')],'specifications'),
+      ...(e.reference?[e.reference]:[]),e.behavior,e.pricing,e.quickstart,e.compare,e.privacy,e.evaluate,e.faq,buy(c),e.sources
     ]});
   }
   return pages;

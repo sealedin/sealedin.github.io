@@ -5,6 +5,8 @@ Private AI without an account, email or registration. Discover uncensored models
 
 Remote HTTP · Local stdio · Live model discovery
 
+
+
 Beta. Check model availability and compatibility before production use.
 
 [Connect your agent](#connect-your-mcp-client) · [View source](https://github.com/sealedin/sealedin.github.io/tree/main/mcp)

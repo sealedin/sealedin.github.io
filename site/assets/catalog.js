@@ -431,7 +431,11 @@
       }).then(function (data) {
         if (SOURCES[name].check(data) !== '') return;
         // The buy forms read the purchase minimum from here.
-        if (name === 'catalog' && data.limits && typeof window !== 'undefined') window.sealedinLimits = data.limits;
+        if (name === 'catalog' && typeof window !== 'undefined') {
+          if (data.limits) window.sealedinLimits = data.limits;
+          window.sealedinCatalog = data;
+          if (typeof window.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') window.dispatchEvent(new CustomEvent('sealedin:catalog', { detail: data }));
+        }
         mine.forEach(function (hook) {
           var modelId = hook.getAttribute('data-model-id');
           var context = modelId ? Object.assign({}, data, { page_model_id: modelId }) : data;

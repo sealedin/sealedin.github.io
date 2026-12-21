@@ -23,7 +23,7 @@ test('all models have canonical pages, allowed JSON-LD and valid bounded request
    JSON.parse(raw);assert.ok(text.includes(`'sha256-${createHash('sha256').update(raw).digest('base64')}'`));
   }
   if(slug==='mcp')continue;
-  const example=decode(text.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]);
+  const example=decode(text.match(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/)[1]);
   const request=JSON.parse(example.match(/-d '([\s\S]*)'/)[1]);
   assert.ok(c.models.some(m=>m.id===request.model),name);assert.equal(request.max_tokens,256);assert.equal(request.stream,false);
  }

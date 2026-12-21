@@ -2,13 +2,29 @@
 <!-- model-id: deepseek-v4.1-flash-uncensored -->
 # DeepSeek-V4.1-Flash Uncensored API
 
-DeepSeek-V4.1-Flash Uncensored combines a stable API model ID with ordered upstream failover. Use it when you want the route to recover from an upstream failure before a response begins. The variants behind the class are listed below.
+Uncensored DeepSeek with ordered upstream failover. One public model ID, prepaid token billing and a documented confidential inference route.
 
-Full prompt privacy. Zero prompt retention. No account.
+OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
+
+Input / 1M: $0.35 · Output / 1M: $1.4 · Input ceiling: 1M · Output ceiling: 384K
 
 Beta. Check model availability and compatibility before production use.
 
-[Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)
+[Get your API key](https://sealedin.ai/#buy) · [View API examples](#your-first-request)
+
+## Know the exact route.
+
+This uncensored DeepSeek class tries its ordered upstreams before a response begins. The primary is labelled abliterated and the fallback is labelled uncensored. A stable public ID therefore does not pin one set of model weights.
+
+### Evaluate resilient text workflows
+
+Use a task whose output you can validate across upstream variants. Save the response model field when running reproducible tests.
+
+### When to compare another model
+
+Use a direct available route when upstream identity matters more than failover. The standard DeepSeek route is a separate variant.
+
+Suggested evaluation workloads, not measured capability rankings. Editorial reviewed 2026-12-21.
 
 ## Model details and pricing
 
@@ -27,22 +43,40 @@ Beta. Check model availability and compatibility before production use.
 
 <!-- /catalog:model-details -->
 
-Prices are taken from the [public catalog](https://api.sealedin.ai/v1/catalog). Input and output have separate rates. Reasoning and output accounting depend on the upstream. Available credit and concurrent requests also affect whether a call is admitted.
+Catalog input and output limits are separate ceilings. Model identity is a catalog claim, not attestation of model weights.
 
-## Choose the route deliberately
+## The model behind the route.
 
-This ID has ordered upstream failover before a response starts. A fallback can change the model variant. The returned model field identifies the upstream that answered. The class uses the higher input and output rates of its members.
+Reference: [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), published by DeepSeek AI. Reviewed 2026-12-21. Publisher model-card facts, not hosted-route measurements.
 
-OpenAI Chat Completions and Anthropic Messages are gateway interfaces. Optional tool calls, JSON output, vision and reasoning settings depend on the upstream model; the public catalog does not declare a tested capability matrix. Validate the features your application requires.
+- Base license: MIT
 
-The advertised limits are ceilings, not a promise that every combination of input and output fits. Start with a small output budget and handle upstream validation errors.
+Hosted and modified variants may differ in precision, template, enabled features and license obligations. The route catalog governs API limits. Confirm a derivative’s own card and revision before reusing weights.
 
-## Make your first API call
+## Behavior, without assumptions.
 
-Already have a key? Set `SEALEDIN_KEY` in your local environment. The example uses a small output limit and disables streaming so the JSON response is easy to inspect. A successful call consumes credit.
+This exact route is marked uncensored in the catalog. That describes intended response behavior; it does not promise zero refusals, correctness or unrestricted downstream use.
+
+An upstream is labelled abliterated; fallback can select a different variant. The modification method is not independently established.
+
+The catalog alone does not establish architecture, parameter count, license, quantization, release date, supported languages or a tested tool/vision/structured-output matrix for the deployed variant. Publisher model-card background is listed separately. We do not infer them from the model name. Upstream documentation and an exact deployed revision are needed before making those claims.
+
+## Price your workload.
+
+Input: $0.35 / 1M tokens. Output: $1.4 / 1M tokens.
+
+Example: 1,000 input + 256 output tokens = $0.000708 per request; 100 requests/day = $0.07084 daily and $2.1252 per 30-day month.
+
+Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
+
+## Your first request.
+
+Set SEALEDIN_KEY in your local environment. Run on your server or local machine. Requests consume prepaid credit.
+
+### cURL
 
 ```bash
-curl --max-time 600 https://api.sealedin.ai/v1/chat/completions \
+curl --fail-with-body --max-time 600 https://api.sealedin.ai/v1/chat/completions \
   -H "Authorization: Bearer $SEALEDIN_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -50,7 +84,7 @@ curl --max-time 600 https://api.sealedin.ai/v1/chat/completions \
   "messages": [
     {
       "role": "user",
-      "content": "Write a short opening scene set in a city at night."
+      "content": "Write a Python function that returns unique items in their original order. Include two small test cases."
     }
   ],
   "max_tokens": 256,
@@ -58,15 +92,159 @@ curl --max-time 600 https://api.sealedin.ai/v1/chat/completions \
 }'
 ```
 
-For OpenAI SDKs, use `https://api.sealedin.ai/v1` as the base URL. For Anthropic-compatible clients, use `https://api.sealedin.ai`. Set the exact model ID shown above. General-purpose SDKs use HTTPS but do not perform SealedIn attestation verification automatically.
+### Python
 
-For longer replies, use `stream: true`, read the stream to completion and allow the catalog call timeout. An early disconnect is not a guarantee of zero cost. See [agent setup with Python and JavaScript](/agents.md) and the [API reference](/docs.md).
+```python
+# pip install openai
+import os
+from openai import OpenAI, APIError
 
-## Full privacy for your prompts and responses
+client = OpenAI(api_key=os.environ["SEALEDIN_KEY"],
+    base_url="https://api.sealedin.ai/v1", timeout=600, max_retries=0)
+try:
+    reply = client.chat.completions.create(
+        model="deepseek-v4.1-flash-uncensored",
+        messages=[{"role": "user", "content": "Write a Python function that returns unique items in their original order. Include two small test cases."}],
+        max_tokens=256, stream=False)
+    print(reply.choices[0].message.content)
+except APIError as error:
+    print("Request failed; HTTP status:", getattr(error, "status_code", None))
+```
 
-Your prompts and responses stay inside confidential compute. SealedIn combines an Intel TDX gateway with attested inference infrastructure, with no prompt or response storage and no training on your conversations. Privacy is built into the route, not a paid account upgrade.
+### JavaScript
 
-The privacy promise covers model traffic. Your own application, external tools and payment route have separate boundaries. The website uses analytics; billing retains spend and balance per key. Read the [trust model](/trust.md) and [privacy policy](/privacy.md) for the architecture and assumptions.
+```javascript
+// npm install openai; run as a server-side .mjs file
+import OpenAI from "openai";
+const client = new OpenAI({apiKey: process.env.SEALEDIN_KEY,
+  baseURL: "https://api.sealedin.ai/v1", timeout: 600000, maxRetries: 0});
+try {
+  const reply = await client.chat.completions.create({
+  "model": "deepseek-v4.1-flash-uncensored",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write a Python function that returns unique items in their original order. Include two small test cases."
+    }
+  ],
+  "max_tokens": 256,
+  "stream": false
+});
+  console.log(reply.choices[0].message.content);
+} catch (error) {
+  console.error("Request failed; HTTP status:", error.status ?? "network error");
+}
+```
+
+### Streaming
+
+```python
+# pip install openai
+import os
+from openai import OpenAI, APIError
+client = OpenAI(api_key=os.environ["SEALEDIN_KEY"],
+    base_url="https://api.sealedin.ai/v1", timeout=600, max_retries=0)
+try:
+    with client.chat.completions.create(
+        model="deepseek-v4.1-flash-uncensored",
+        messages=[{"role": "user", "content": "Write a Python function that returns unique items in their original order. Include two small test cases."}],
+        max_tokens=256, stream=True) as stream:
+        for chunk in stream:
+            if chunk.choices:
+                print(chunk.choices[0].delta.content or "", end="", flush=True)
+except APIError as error:
+    print("Stream failed; HTTP status:", getattr(error, "status_code", None))
+```
+
+### Anthropic
+
+```python
+# pip install anthropic
+import os
+from anthropic import Anthropic, APIError
+client = Anthropic(api_key=os.environ["SEALEDIN_KEY"],
+    base_url="https://api.sealedin.ai", timeout=600, max_retries=0)
+try:
+    reply = client.messages.create(
+        model="deepseek-v4.1-flash-uncensored", max_tokens=256,
+        messages=[{"role": "user", "content": "Write a Python function that returns unique items in their original order. Include two small test cases."}])
+    for item in reply.content:
+        if item.type == "text":
+            print(item.text)
+except APIError as error:
+    print("Request failed; HTTP status:", getattr(error, "status_code", None))
+```
+
+Examples disable automatic retries. Timeouts and interrupted streams may cost credit. SDKs do not independently verify attestation. Optional parameters depend on the upstream. [API reference](/docs.md).
+
+## Compare the trade-offs.
+
+USD per million tokens. Catalog limits, not measured performance.
+
+| Model | Input | Output | Input ceiling | Output ceiling |
+|---|---:|---:|---:|---:|
+| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.35 | $1.4 | 1048576 | 393216 |
+| [DeepSeek-V4.1-Flash](/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md) | $0.3 | $1.2 | 1048576 | 65536 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.029 | $0.175 | 1048576 | 65536 |
+
+All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
+
+## Follow the request.
+
+### 01 / Your application
+
+Your client holds the key and plaintext. Its logs and connected tools have their own data policies. Ordinary SDKs do not verify attestation.
+
+### 02 / Gateway
+
+HTTPS terminates inside the Intel TDX gateway. Client-side checks are described in the trust guide. The gateway handles authorization and prepaid accounting.
+
+### 03 / Inference route
+
+The gateway checks upstream CPU/GPU evidence and key binding, then encrypts requests to the selected instance. Ordered failover may select different weights.
+
+### 04 / Response
+
+The response returns through the gateway to your client. SealedIn states no prompt/response retention. Billing retains spend and balance; hosting can observe traffic metadata.
+
+Upstream attestation does not prove model weights or upstream prompt handling. NEAR AI deployment control, hardware-vendor and documented beta assumptions apply. [Trust model](/trust.md) · [Privacy](/privacy.md).
+
+## Test before you commit.
+
+Use a task whose output you can validate across upstream variants. Save the response model field when running reproducible tests.
+
+Suggested prompt: Write a Python function that returns unique items in their original order. Include two small test cases.
+
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+
+Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
+
+## DeepSeek-V4.1-Flash Uncensored: practical answers.
+
+### How do I use DeepSeek-V4.1-Flash Uncensored without a GPU?
+
+Obtain a prepaid SealedIn key and use the exact model ID in the quickstart. The hosted route runs inference; your application sends HTTPS requests.
+
+### Is DeepSeek-V4.1-Flash Uncensored uncensored?
+
+This exact route is marked uncensored in the catalog. That describes intended response behavior; it does not promise zero refusals, correctness or unrestricted downstream use.
+
+### Does the context limit guarantee a full-length answer?
+
+No. Input and output limits are separate catalog ceilings. The upstream may reject combinations or stop early. Validate your actual workload.
+
+### Can I use tools or strict JSON schemas?
+
+The gateway accepts compatible fields, but per-model support is not established by this catalog. Validate outputs and tool arguments before production use.
+
+### Will my key be sent to analytics?
+
+These page interactions never collect a key, prompt or model response. Billing and authentication remain in the existing purchase flow.
+
+### Does a class always run the same weights?
+
+No. Ordered upstream failover can change variants. The response model field identifies the upstream that answered.
 
 ## One key. No account.
 
@@ -76,10 +254,8 @@ USDC on Solana uses the enclave purchase route. Other-coin purchases use an oper
 
 [Get your API key](/#buy) · [Read setup instructions](/agents.md) · [See all models and prices](/models.md)
 
-## Compare other models
+## Check the source.
 
-- [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md)
-- [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md)
-- [Qwen3.8-27B](/model-qwen3-8-27b.md)
+Sources: [public catalog](https://api.sealedin.ai/v1/catalog), [integration guide](/agents.md), [API reference](/docs.md), [trust model](/trust.md), [privacy policy](/privacy.md).
 
-[All models and prices](/models.md) · [Uncensored API](/uncensored-ai-api.md) · [Abliterated API](/abliterated-ai-api.md)
+Editorial reviewed 2026-12-21. No architecture, license or benchmark is inferred from a similarly named base model.

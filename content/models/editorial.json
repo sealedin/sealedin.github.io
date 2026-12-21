@@ -1,0 +1,333 @@
+{
+  "chutes/Amazon-FMR/Ergo-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Compare a direct Ergo route without managing inference hardware. This catalog entry keeps the upstream explicit, which makes it useful for a controlled API evaluation alongside other standard models.",
+    "useCase": "Evaluate document extraction",
+    "method": "Extract dates and obligations from a supplied document. Score against a hand-labelled answer before considering longer inputs.",
+    "prompt": "Summarize this fictional meeting: Mira owns the draft, due Friday. Leon reviews it Monday. Return owner, action and deadline.",
+    "alternative": "Use a different route when you need an explicitly uncensored variant; this entry is not labelled uncensored.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Ergo through one private API. Inspect the direct route, estimate your workload and connect an existing OpenAI or Anthropic client.",
+    "reference": {
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "name": "Amazon-FMR/Ergo",
+      "developer": "Amazon Frontier Model Research",
+      "facts": {
+        "Architecture": "Mixture-of-experts transformer",
+        "Parameters": "1.1T total; 55B active",
+        "License": "Amazon Ergo Open-Weights License",
+        "Release date": "2026-12-01"
+      }
+    }
+  },
+  "chutes/Qwen/Qwen4-35B-A3B-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Choose this Qwen4 route when you want a provider-specific alternative to the Qwen3.8 classes. The model ID pins the catalog route, while its published token rates let you estimate a batch before sending it.",
+    "useCase": "Evaluate batch classification",
+    "method": "Classify short support messages with a fixed set of labels. Validate every label rather than assuming structured-output support.",
+    "prompt": "Classify these fictional tickets as billing, setup or other: Cannot find my receipt; Where do I set the base URL?",
+    "alternative": "Compare with Qwen3.8 if you need ordered upstream failover. These are different model generations, not interchangeable revisions.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Qwen4 through a direct Chutes route. Compare its token rates and limits, then make a bounded request with your existing client.",
+    "reference": {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "name": "Qwen/Qwen4-35B-A3B",
+      "developer": "Qwen",
+      "facts": {
+        "Architecture": "Language model with vision encoder and MoE layers",
+        "Parameters": "35B / 3B active, plus 20B n-gram embedding and 2B MTP",
+        "License": "Apache-2.0"
+      }
+    }
+  },
+  "chutes/coder3101/gemma-4-31B-it-heretic-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Gemma Heretic is the uncensored Gemma entry in this catalog. It is a distinct route from Gemma Turbo and the standard Gemma entry. Its name alone does not establish a modification recipe or a measured refusal rate.",
+    "useCase": "Evaluate creative direction",
+    "method": "Compare several tones for the same fictional scene. Check continuity and instruction adherence, separately from whether the model answers.",
+    "prompt": "Write an opening scene in a deserted railway station. Use dry humour, two characters and no more than 150 words.",
+    "alternative": "Choose a standard Gemma route for a baseline comparison; do not infer relative coding ability from the Heretic label.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "The uncensored Gemma Heretic route, with prepaid API access and confidential inference. Compare the variant before choosing your model.",
+    "reference": {
+      "url": "https://huggingface.co/google/gemma-4-31B-it",
+      "name": "google/gemma-4-31B-it",
+      "developer": "Google",
+      "facts": {
+        "Base architecture": "Dense model",
+        "Base parameters": "30.7B",
+        "Base modalities": "Text and image"
+      }
+    }
+  },
+  "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "This GLM Flash variant is explicitly labelled uncensored and uses a direct Chutes route. Compare it with the standard GLM Flash entry on NEAR AI when response behavior matters to your application.",
+    "useCase": "Evaluate contrasting arguments",
+    "method": "Ask for a balanced analysis of a supplied fictional policy. Check that the answer distinguishes evidence from opinion.",
+    "prompt": "Compare two fictional city plans: more night buses or longer library hours. Give two arguments for each and identify missing evidence.",
+    "alternative": "Choose standard GLM Flash for a behavioral baseline. Provider and variant change together, so differences cannot be attributed solely to alignment.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "An uncensored GLM Flash route for your application. See its exact ID, compare the standard variant and start with a small test.",
+    "reference": {
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "name": "zai-org/GLM-5.3-Flash",
+      "developer": "Z.ai",
+      "facts": {
+        "Base architecture": "Hybrid sparse and linear attention",
+        "Base parameters": "320B total; 18B active",
+        "Base license": "MIT"
+      }
+    }
+  },
+  "chutes/google/gemma-4-26B-A4B-it-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "The standard Gemma entry provides a separate choice from Turbo and Heretic. Its public input and output limits are useful for planning document workloads, but do not establish quality at the maximum length.",
+    "useCase": "Evaluate document compression",
+    "method": "Summarize supplied notes into a shorter brief and verify that names, dates and qualifiers survive.",
+    "prompt": "Condense this fictional note: The pilot starts in May, covers two districts, and depends on council approval. Preserve every condition.",
+    "alternative": "Use Heretic when explicitly evaluating an uncensored variant, or compare Turbo with the same prompts before changing production routing.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "The standard Gemma route, ready for your API client. Plan token costs and compare the other Gemma variants in one place.",
+    "reference": {
+      "url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "name": "google/gemma-4-26B-A4B-it",
+      "developer": "Google",
+      "facts": {
+        "Architecture": "Mixture-of-experts",
+        "Parameters": "25.2B total; 3.8B active",
+        "Base modalities": "Text and image"
+      }
+    }
+  },
+  "chutes/google/gemma-4-31B-turbo-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Gemma Turbo is a named direct route in the catalog. Treat Turbo as part of the upstream name, not a measured latency guarantee. Compare its actual response time and output quality before choosing it for interactive work.",
+    "useCase": "Evaluate short interactive replies",
+    "method": "Use short, repeatable prompts and record complete-request latency. Keep token limits identical when comparing alternatives.",
+    "prompt": "Explain why a queue helps a busy bakery in three short sentences for a ten-year-old.",
+    "alternative": "Choose Heretic for an uncensored comparison. Do not equate Turbo with a published tokens-per-second result.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Gemma Turbo through a private, direct API route. Check the catalog limits and measure the performance that matters to your application.",
+    "reference": {
+      "url": "https://huggingface.co/google/gemma-4-31B-it",
+      "name": "google/gemma-4-31B-it",
+      "developer": "Google",
+      "facts": {
+        "Base architecture": "Dense model",
+        "Base parameters": "30.7B",
+        "Base modalities": "Text and image"
+      }
+    }
+  },
+  "chutes/moonshotai/Kimi-K3-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Kimi uses an explicit Chutes route. Its separate input and output rates make output length an important part of a budget decision. Evaluate it on the same document tasks as the other standard routes.",
+    "useCase": "Evaluate multi-document synthesis",
+    "method": "Supply several short reports and ask for agreements, conflicts and source references. Manually check that every claim traces to an input.",
+    "prompt": "Report A: a fictional trial had 20 participants. Report B: only 12 completed it. Write a summary that preserves this distinction.",
+    "alternative": "Compare a lower-cost standard route when the task is repetitive; no quality advantage is assumed from price or context limits.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Kimi through a private API, without provisioning inference hardware. Estimate both input and output costs before sending a request.",
+    "reference": {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "name": "moonshotai/Kimi-K3",
+      "developer": "Moonshot AI",
+      "facts": {
+        "Architecture": "Mixture-of-experts",
+        "Parameters": "2.8T total; 104B active",
+        "Base modalities": "Text and image",
+        "License": "Kimi-K3 license"
+      }
+    }
+  },
+  "chutes/thinkingmachines/Inkling-2-Mini-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "Inkling Mini is a direct standard route with its own pricing and input/output limits. Use the calculator to evaluate a repeated small task before committing a larger batch. Mini is a name, not a verified parameter count.",
+    "useCase": "Evaluate repetitive transformations",
+    "method": "Transform short text into a fixed format. Measure invalid outputs and retries, not only the price of a successful call.",
+    "prompt": "Rewrite these fictional labels in sentence case: ACCOUNT SETTINGS; PAYMENT HISTORY; MODEL SELECTION. Return one per line.",
+    "alternative": "Choose another catalog entry if your validation set shows weak instruction adherence. The catalog does not publish an architecture or a benchmark score.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Inkling Mini through a direct API route. Plan a repeatable text workload, check current prices and integrate with a familiar SDK.",
+    "reference": {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "name": "thinkingmachines/Inkling-2-Mini",
+      "developer": "Thinking Machines Lab",
+      "facts": {
+        "Architecture": "Looped mixture-of-experts",
+        "Parameters": "26.4B total; 3.4B active; 5.4B effective with three passes",
+        "License": "Apache-2.0"
+      }
+    }
+  },
+  "chutes/zai-org/GLM-5.2-TEE": {
+    "reviewed": "2026-12-21",
+    "overview": "GLM 5.2 is a separate direct route from the GLM Flash entries. Keep the exact public ID in reproducible integrations instead of selecting only by the GLM family name.",
+    "useCase": "Evaluate code explanation",
+    "method": "Ask for an explanation of supplied code and verify it against tests. This is a candidate workload, not a coding benchmark claim.",
+    "prompt": "Explain this Python expression and give an example: sorted(set([3, 1, 3, 2])).",
+    "alternative": "Compare GLM Flash routes on cost and your acceptance tests before choosing. Version names alone do not quantify capability.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "GLM 5.2 through a private Chutes route. Use an explicit model ID and compare the Flash alternatives before committing your workload.",
+    "reference": {
+      "url": "https://huggingface.co/zai-org/GLM-5.2",
+      "name": "zai-org/GLM-5.2",
+      "developer": "Z.ai",
+      "facts": {
+        "Model card task": "Text generation",
+        "License": "MIT"
+      }
+    }
+  },
+  "deepseek-v4.1-flash-uncensored": {
+    "reviewed": "2026-12-21",
+    "overview": "This uncensored DeepSeek class tries its ordered upstreams before a response begins. The primary is labelled abliterated and the fallback is labelled uncensored. A stable public ID therefore does not pin one set of model weights.",
+    "useCase": "Evaluate resilient text workflows",
+    "method": "Use a task whose output you can validate across upstream variants. Save the response model field when running reproducible tests.",
+    "prompt": "Write a Python function that returns unique items in their original order. Include two small test cases.",
+    "alternative": "Use a direct available route when upstream identity matters more than failover. The standard DeepSeek route is a separate variant.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Uncensored DeepSeek with ordered upstream failover. One public model ID, prepaid token billing and a documented confidential inference route.",
+    "reference": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "developer": "DeepSeek AI",
+      "facts": {
+        "Base license": "MIT"
+      }
+    }
+  },
+  "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "reviewed": "2026-12-21",
+    "overview": "The standard DeepSeek Flash entry selects NEAR AI directly. It differs from the uncensored class in both alignment label and routing behavior, so compare complete routes rather than assuming only a filter changes.",
+    "useCase": "Evaluate a standard baseline",
+    "method": "Run the same analysis task on this route and the uncensored class. Score correctness independently of refusal behavior.",
+    "prompt": "A fictional shop sells 12 notebooks at 4 dollars each and spends 15 dollars on supplies. Explain the remaining amount.",
+    "alternative": "Choose the uncensored class when that behavior and ordered fallback are required; check its current token rates and trust assumptions separately.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Standard DeepSeek Flash on a direct NEAR AI route. Compare it with the uncensored class and connect your existing API client.",
+    "reference": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "developer": "DeepSeek AI",
+      "facts": {
+        "License": "MIT"
+      }
+    }
+  },
+  "nearai/z-ai/glm-5.3-flash": {
+    "reviewed": "2026-12-21",
+    "overview": "The standard GLM Flash route selects NEAR AI, while the uncensored GLM Flash entry selects Chutes. This makes provider provenance part of the selection alongside token prices and model behavior.",
+    "useCase": "Evaluate structured extraction",
+    "method": "Extract fields from supplied prose, parse the result in your application and reject invalid fields. Do not assume JSON enforcement from the model name.",
+    "prompt": "Extract name and appointment day from this fictional sentence: Alex will visit on Thursday. Return a JSON object.",
+    "alternative": "Try the uncensored GLM entry for a separate alignment evaluation. Tool calling and strict schemas still need per-route validation.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Standard GLM Flash through NEAR AI. Inspect current rates, compare the uncensored alternative and make your first API call.",
+    "reference": {
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "name": "zai-org/GLM-5.3-Flash",
+      "developer": "Z.ai",
+      "facts": {
+        "Architecture": "Hybrid sparse and linear attention",
+        "Parameters": "320B total; 18B active",
+        "License": "MIT"
+      }
+    }
+  },
+  "qwen3.8-27b": {
+    "reviewed": "2026-12-21",
+    "overview": "This standard Qwen class provides ordered failover under one public ID. Compare it with the uncensored Qwen class on the same tasks; the classes use different upstream variants and a different route order.",
+    "useCase": "Evaluate repeatable assistant tasks",
+    "method": "Use a small acceptance set with bounded answers. Record which upstream answered so failover does not obscure evaluation results.",
+    "prompt": "Turn this fictional request into a checklist: prepare the room, test the microphone, and send the agenda before Tuesday.",
+    "alternative": "Use a direct route if a single provider is required. Do not assume identical outputs across members of the class.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Standard Qwen with ordered upstream failover. Keep one public model ID while comparing costs and behavior with the uncensored class.",
+    "reference": {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "name": "Qwen/Qwen3.8-27B",
+      "developer": "Qwen",
+      "facts": {
+        "Model card task": "Image-text-to-text",
+        "License": "Apache-2.0"
+      }
+    }
+  },
+  "qwen3.8-27b-uncensored": {
+    "reviewed": "2026-12-21",
+    "overview": "The uncensored Qwen class starts with an abliterated NEAR AI variant and can fall back to a differently named uncensored Chutes variant. The returned model field is essential for interpreting any saved example.",
+    "useCase": "Evaluate fiction and tone",
+    "method": "Give a fixed character brief and compare continuity, tone and constraints with standard Qwen. Keep the evaluation independent of moderation labels.",
+    "prompt": "Write a witty exchange between two fictional museum guards who discover a painting has moved. Keep it under 120 words.",
+    "alternative": "Choose standard Qwen as a baseline for the same task. An uncensored label is not a guarantee of better reasoning or zero refusals.",
+    "sources": [
+      "https://api.sealedin.ai/v1/catalog",
+      "https://sealedin.ai/agents",
+      "https://sealedin.ai/trust"
+    ],
+    "lead": "Uncensored Qwen with ordered upstream failover. Compare the standard route, estimate token costs and start with your own prepaid key.",
+    "reference": {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "name": "Qwen/Qwen3.8-27B",
+      "developer": "Qwen",
+      "facts": {
+        "Base model card task": "Image-text-to-text",
+        "Base license": "Apache-2.0"
+      }
+    }
+  }
+}

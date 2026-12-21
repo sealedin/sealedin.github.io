@@ -5,6 +5,8 @@ Build with uncensored models without giving up prompt privacy. One API key, fami
 
 Full prompt privacy. Zero prompt retention. No account.
 
+
+
 Beta. Check model availability and compatibility before production use.
 
 [Get your API key](https://sealedin.ai/#buy) · [Try the API](#make-your-first-api-call)

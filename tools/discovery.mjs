@@ -87,6 +87,7 @@ export function discoveryPages(c, shell) {
   const pages = new Map();
   const add=page=>{const out=layout(page,shell);pages.set(page.slug+'.html',out.html);pages.set(page.slug+'.md',out.md);};
   add(mcpPage());
+  add(codingAgentPage(c));
   const uncensored=c.models.filter(m=>m.uncensored===true), abliterated=c.models.filter(catalog.abliterated);
   const chosen=(uncensored[0]||c.models[0]).id;
   add({slug:'uncensored-ai-api',title:'Uncensored AI API: Private Models, Pricing & Setup | SealedIn',description:'Use uncensored AI models through a private, OpenAI- and Anthropic-compatible API. Compare model IDs, prices and routes. No account required.',h1:'Uncensored AI API. Fully private.',eyebrow:'Uncensored AI API',lead:'Build with uncensored models without giving up prompt privacy. One API key, familiar OpenAI and Anthropic formats, and confidential inference from gateway to model.',sections:[
@@ -157,7 +158,48 @@ function mcpPage() {
     section('Keep the privacy boundary clear',[
       p('The local adapter sends inference directly to SealedIn. It opens no network listener, adds no telemetry and does not persist prompts, responses or keys. The public remote endpoint is hosted on Vercel and handles discovery only; hosting request metadata follows the hosting provider’s policy. Credentials are never sent to documentation pages, and HTTP redirects are refused.'),
       p('Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the ' + link('trust model','/trust') + ' and ' + link('privacy policy','/privacy') + '.'),
-      p('Source, configuration details and tests: ' + link('MCP README','https://github.com/sealedin/sealedin.github.io/tree/main/mcp') + '. Direct SDK integration: ' + link('agent reference','/agents') + '.')
+      p('Source, configuration details and tests: ' + link('MCP README','https://github.com/sealedin/sealedin.github.io/tree/main/mcp') + '. Direct SDK integration: ' + link('agent reference','/agents') + '. ' + link('Connect coding agents','/coding-agents') + '.')
+    ])
+  ]};
+}
+
+function codingAgentPage(c) {
+  const model = c.models.find(m => m.id === 'chutes/zai-org/GLM-5.2-TEE') || c.models[0];
+  return {slug:'coding-agents', title:'Use SealedIn with coding agents | SealedIn', description:'Connect Goose, Pi, Continue, Cline, OpenCode and Kilo to SealedIn with downloadable provider configurations.', h1:'Use SealedIn with coding agents', eyebrow:'API integrations', lead:'Bring your SealedIn API key to your coding assistant. These configurations contain the current public catalog and use the OpenAI-compatible inference endpoint.', sections:[
+    section('Before connecting',[
+      p('Use an existing prepaid key from ' + link('SealedIn','/#buy') + '. Set <code>SEALEDIN_API_KEY</code> locally; never commit the key. Downloaded files contain environment references, not credentials. Back up existing configuration and merge the SealedIn entry instead of replacing other providers.'),
+      p('Configuration formats were checked against current client documentation. No paid end-to-end agent session was run. A local configuration adds the provider to your client; it does not mean an upstream catalog PR has been accepted.'),
+      p('Downloads refresh from the public catalog during site builds. Re-download to update prices and models. Image and reasoning capabilities are reviewed by exact route; newly listed routes use conservative defaults until reviewed. Model availability can change between downloads.')
+    ]),
+    section('Goose',[
+      p('Download ' + link('sealedin-goose.json','/sealedin-goose.json') + ' into <code>~/.config/goose/custom_providers/</code> on macOS/Linux, or <code>%APPDATA%\\Block\\goose\\config\\custom_providers\\</code> on Windows. Set <code>SEALEDIN_API_KEY</code>, then select SealedIn in Goose Desktop or run:'),
+      code('bash','goose session start --provider sealedin --model ' + model.id),
+      p('Goose expects the complete <code>/v1/chat/completions</code> URL. The download supplies it and enables streaming. Its cost fields are USD per token. See ' + link('Goose custom providers','https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md#configure-custom-provider') + '.')
+    ],'goose'),
+    section('Pi',[
+      p('Download ' + link('sealedin-pi.json','/sealedin-pi.json') + ' and merge <code>providers.sealedin</code> into <code>~/.pi/agent/models.json</code> (or the agent directory selected by your Pi installation). Set <code>SEALEDIN_API_KEY</code>, open <code>/model</code> and choose SealedIn.'),
+      p('The configuration uses <code>openai-completions</code> and disables unsupported store, strict-tool and reasoning-effort fields. A thinking-level selector does not control SealedIn reasoning. The listed reasoning models use their server defaults. See ' + link('Pi model configuration','https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/models.md') + '.')
+    ],'pi'),
+    section('Continue',[
+      p('Download ' + link('sealedin-continue.yaml','/sealedin-continue.yaml') + '. For a fresh setup, use it as <code>~/.continue/config.yaml</code>; otherwise merge its <code>models</code> entries into your existing configuration. The file uses JSON syntax, which is valid YAML. Set <code>SEALEDIN_API_KEY</code> in your local Continue secrets file <code>~/.continue/.env</code>, then reload Continue and select a SealedIn model.'),
+      p('These are chat, edit and apply models, with tool use declared for reviewed routes. No embedding or autocomplete endpoint is implied. See ' + link('Continue configuration','https://docs.continue.dev/reference') + '.')
+    ],'continue'),
+    section('Cline',[
+      p('In API provider settings choose <strong>OpenAI Compatible</strong>. Enter base URL <code>https://api.sealedin.ai/v1</code>, paste your prepaid API key into the key field, and set the exact model ID below. Enable streaming. Model IDs include provider prefixes and are case-sensitive.'),
+      code('text',model.id),
+      p('Use the context limit and prices from the ' + link('model catalog','/models') + ' for the selected route. Do not copy upstream cache discounts or reasoning-effort switches. Choose a vision-capable route before enabling image input. A native provider proposal is tracked in ' + link('Cline discussion #16193','https://github.com/cline/cline/discussions/16193') + '.')
+    ],'cline'),
+    section('OpenCode and Kilo',[
+      p('Download ' + link('sealedin-opencode.json','/sealedin-opencode.json') + ' and merge <code>provider.sealedin</code> into the client configuration. For OpenCode this is <code>~/.config/opencode/opencode.json</code>; in Kilo use its own configuration file. Set <code>SEALEDIN_API_KEY</code> before launching the client, then choose SealedIn and a model.'),
+      p('Both clients consume models.dev data. The ' + link('models.dev submission','https://github.com/anomalyco/models.dev/pull/17564') + ' covers the built-in catalog after upstream acceptance and refresh. This custom configuration works independently of that submission.')
+    ],'opencode'),
+    section('Crush',[
+      p('A full provider entry and catalog sync have been submitted to ' + link('Catwalk #910','https://github.com/charmbracelet/catwalk/pull/910') + ', the catalog used by Crush. Until that is accepted and reaches your client, use Crush’s documented custom OpenAI-compatible provider setup with <code>https://api.sealedin.ai/v1</code> and an exact model ID.')
+    ],'crush'),
+    section('Costs and data handling',[
+      p('Inference spends your prepaid balance. Downloads use SealedIn input/output prices; Pi and Goose estimate cached input at the normal input rate because SealedIn does not publish cache discounts. This is a conservative estimate, not a separate cache tariff.'),
+      p('These clients use HTTPS and do not independently verify SealedIn attestation. Their local history, tool execution, telemetry and any external services have their own data handling. Read the ' + link('SealedIn trust model','/trust') + ' and your client settings before sending private code.'),
+      p('If authentication fails, check your key and balance. If a model is unavailable, download the latest catalog. Request timeouts can still incur charges; avoid automatic retry loops. See the ' + link('API reference','/docs') + '.')
     ])
   ]};
 }

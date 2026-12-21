@@ -109,4 +109,4 @@ The local adapter sends inference directly to SealedIn. It opens no network list
 
 Your MCP host and its assistant still receive the prompts and tool results. Their retention policies apply to that conversation. This adapter uses ordinary HTTPS and does not independently verify enclave attestation or the signed catalog. Read the [trust model](/trust.md) and [privacy policy](/privacy.md).
 
-Source, configuration details and tests: [MCP README](https://github.com/sealedin/sealedin.github.io/tree/main/mcp). Direct SDK integration: [agent reference](/agents.md).
+Source, configuration details and tests: [MCP README](https://github.com/sealedin/sealedin.github.io/tree/main/mcp). Direct SDK integration: [agent reference](/agents.md). [Connect coding agents](/coding-agents.md).

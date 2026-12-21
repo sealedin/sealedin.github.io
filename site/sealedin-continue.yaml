@@ -1,0 +1,319 @@
+{
+  "name": "SealedIn",
+  "version": "1.0.0",
+  "schema": "v1",
+  "models": [
+    {
+      "name": "SealedIn: Ergo",
+      "provider": "openai",
+      "model": "chutes/Amazon-FMR/Ergo-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Qwen4-35B",
+      "provider": "openai",
+      "model": "chutes/Qwen/Qwen4-35B-A3B-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use",
+        "image_input"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Gemma-4-31B Heretic",
+      "provider": "openai",
+      "model": "chutes/coder3101/gemma-4-31B-it-heretic-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 131072,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: GLM-5.3-Flash Uncensored",
+      "provider": "openai",
+      "model": "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Gemma-4-26B",
+      "provider": "openai",
+      "model": "chutes/google/gemma-4-26B-A4B-it-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 262144,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Gemma-4-31B Turbo",
+      "provider": "openai",
+      "model": "chutes/google/gemma-4-31B-turbo-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 131072,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Kimi-K3",
+      "provider": "openai",
+      "model": "chutes/moonshotai/Kimi-K3-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Inkling-2-Mini",
+      "provider": "openai",
+      "model": "chutes/thinkingmachines/Inkling-2-Mini-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 262144,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: GLM-5.2",
+      "provider": "openai",
+      "model": "chutes/zai-org/GLM-5.2-TEE",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: DeepSeek-V4.1-Flash Uncensored",
+      "provider": "openai",
+      "model": "deepseek-v4.1-flash-uncensored",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: DeepSeek-V4.1-Flash",
+      "provider": "openai",
+      "model": "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: GLM-5.3-Flash",
+      "provider": "openai",
+      "model": "nearai/z-ai/glm-5.3-flash",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use",
+        "image_input"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 1048576,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Qwen3.8-27B",
+      "provider": "openai",
+      "model": "qwen3.8-27b",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use",
+        "image_input"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 262144,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    },
+    {
+      "name": "SealedIn: Qwen3.8-27B Uncensored",
+      "provider": "openai",
+      "model": "qwen3.8-27b-uncensored",
+      "apiBase": "https://api.sealedin.ai/v1/",
+      "apiKey": "${{ secrets.SEALEDIN_API_KEY }}",
+      "roles": [
+        "chat",
+        "edit",
+        "apply"
+      ],
+      "capabilities": [
+        "tool_use",
+        "image_input"
+      ],
+      "defaultCompletionOptions": {
+        "contextLength": 262144,
+        "maxTokens": 16384
+      },
+      "requestOptions": {
+        "timeout": 600000
+      }
+    }
+  ]
+}

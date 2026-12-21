@@ -1,0 +1,58 @@
+{
+  "chutes/Amazon-FMR/Ergo-TEE": {
+    "vision": false,
+    "reasoning": true
+  },
+  "chutes/Qwen/Qwen4-35B-A3B-TEE": {
+    "vision": true,
+    "reasoning": true
+  },
+  "chutes/coder3101/gemma-4-31B-it-heretic-TEE": {
+    "vision": false,
+    "reasoning": false
+  },
+  "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+    "vision": false,
+    "reasoning": true
+  },
+  "chutes/google/gemma-4-26B-A4B-it-TEE": {
+    "vision": false,
+    "reasoning": false
+  },
+  "chutes/google/gemma-4-31B-turbo-TEE": {
+    "vision": false,
+    "reasoning": false
+  },
+  "chutes/moonshotai/Kimi-K3-TEE": {
+    "vision": false,
+    "reasoning": true
+  },
+  "chutes/thinkingmachines/Inkling-2-Mini-TEE": {
+    "vision": false,
+    "reasoning": true
+  },
+  "chutes/zai-org/GLM-5.2-TEE": {
+    "vision": false,
+    "reasoning": true
+  },
+  "deepseek-v4.1-flash-uncensored": {
+    "vision": false,
+    "reasoning": true
+  },
+  "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "vision": false,
+    "reasoning": true
+  },
+  "nearai/z-ai/glm-5.3-flash": {
+    "vision": true,
+    "reasoning": true
+  },
+  "qwen3.8-27b": {
+    "vision": true,
+    "reasoning": true
+  },
+  "qwen3.8-27b-uncensored": {
+    "vision": true,
+    "reasoning": true
+  }
+}

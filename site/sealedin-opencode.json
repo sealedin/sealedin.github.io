@@ -1,0 +1,316 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "sealedin": {
+      "name": "SealedIn",
+      "npm": "@ai-sdk/openai-compatible",
+      "env": [
+        "SEALEDIN_API_KEY"
+      ],
+      "options": {
+        "baseURL": "https://api.sealedin.ai/v1",
+        "apiKey": "{env:SEALEDIN_API_KEY}"
+      },
+      "models": {
+        "chutes/Amazon-FMR/Ergo-TEE": {
+          "name": "Ergo",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.85,
+            "output": 2.65
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/Qwen/Qwen4-35B-A3B-TEE": {
+          "name": "Qwen4-35B",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.029,
+            "output": 0.175
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/coder3101/gemma-4-31B-it-heretic-TEE": {
+          "name": "Gemma-4-31B Heretic",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 1.2
+          },
+          "reasoning": false,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+          "name": "GLM-5.3-Flash Uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.165,
+            "output": 0.55
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/google/gemma-4-26B-A4B-it-TEE": {
+          "name": "Gemma-4-26B",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.032,
+            "output": 0.117
+          },
+          "reasoning": false,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/google/gemma-4-31B-turbo-TEE": {
+          "name": "Gemma-4-31B Turbo",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.37
+          },
+          "reasoning": false,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/moonshotai/Kimi-K3-TEE": {
+          "name": "Kimi-K3",
+          "limit": {
+            "context": 1048576,
+            "output": 65535
+          },
+          "cost": {
+            "input": 1.85,
+            "output": 9.5
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/thinkingmachines/Inkling-2-Mini-TEE": {
+          "name": "Inkling-2-Mini",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.0241,
+            "output": 0.0965
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "chutes/zai-org/GLM-5.2-TEE": {
+          "name": "GLM-5.2",
+          "limit": {
+            "context": 1048576,
+            "output": 65535
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 3.95
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek-V4.1-Flash Uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 393216
+          },
+          "cost": {
+            "input": 0.35,
+            "output": 1.4
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+          "name": "DeepSeek-V4.1-Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "nearai/z-ai/glm-5.3-flash": {
+          "name": "GLM-5.3-Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.08,
+            "output": 0.5
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen3.8-27b": {
+          "name": "Qwen3.8-27B",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 1.35
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen3.8-27b-uncensored": {
+          "name": "Qwen3.8-27B Uncensored",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 1.5
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

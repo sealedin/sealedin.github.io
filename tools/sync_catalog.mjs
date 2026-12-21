@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoveryPages, GENERATED } from './discovery.mjs';
+import { codingAgentConfigs } from './coding-agents.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = createRequire(import.meta.url)(join(root, 'site/assets/catalog.js'));
@@ -51,7 +52,7 @@ export function sync(site, c, bonus) {
   if (bonus && catalog.checkBonus(bonus) !== '') throw new Error(`bonus terms refused: ${catalog.checkBonus(bonus)}`);
   const data = { catalog: c, bonus };
   const generated = discoveryPages(c, readFileSync(join(site, 'agents.html'), 'utf8'));
-  const files = new Map();
+  const files = new Map([...codingAgentConfigs(c)].map(([name, text]) => [join(site, name), text]));
   const removed = [];
   const names = new Set([...readdirSync(site), ...generated.keys()]);
   for (const name of [...names].sort()) {

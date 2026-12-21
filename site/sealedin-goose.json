@@ -1,0 +1,125 @@
+{
+  "name": "sealedin",
+  "engine": "openai",
+  "display_name": "SealedIn",
+  "description": "SealedIn OpenAI-compatible inference",
+  "api_key_env": "SEALEDIN_API_KEY",
+  "base_url": "https://api.sealedin.ai/v1/chat/completions",
+  "timeout_seconds": 600,
+  "supports_streaming": true,
+  "requires_auth": true,
+  "models": [
+    {
+      "name": "chutes/Amazon-FMR/Ergo-TEE",
+      "context_limit": 1048576,
+      "input_token_cost": 8.5e-7,
+      "output_token_cost": 0.00000265,
+      "cache_read_token_cost": 8.5e-7,
+      "cache_write_token_cost": 8.5e-7
+    },
+    {
+      "name": "chutes/Qwen/Qwen4-35B-A3B-TEE",
+      "context_limit": 1048576,
+      "input_token_cost": 2.9e-8,
+      "output_token_cost": 1.75e-7,
+      "cache_read_token_cost": 2.9e-8,
+      "cache_write_token_cost": 2.9e-8
+    },
+    {
+      "name": "chutes/coder3101/gemma-4-31B-it-heretic-TEE",
+      "context_limit": 131072,
+      "input_token_cost": 4.0000000000000003e-7,
+      "output_token_cost": 0.0000012,
+      "cache_read_token_cost": 4.0000000000000003e-7,
+      "cache_write_token_cost": 4.0000000000000003e-7
+    },
+    {
+      "name": "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+      "context_limit": 1048576,
+      "input_token_cost": 1.65e-7,
+      "output_token_cost": 5.5e-7,
+      "cache_read_token_cost": 1.65e-7,
+      "cache_write_token_cost": 1.65e-7
+    },
+    {
+      "name": "chutes/google/gemma-4-26B-A4B-it-TEE",
+      "context_limit": 262144,
+      "input_token_cost": 3.2e-8,
+      "output_token_cost": 1.17e-7,
+      "cache_read_token_cost": 3.2e-8,
+      "cache_write_token_cost": 3.2e-8
+    },
+    {
+      "name": "chutes/google/gemma-4-31B-turbo-TEE",
+      "context_limit": 131072,
+      "input_token_cost": 1.2e-7,
+      "output_token_cost": 3.7e-7,
+      "cache_read_token_cost": 1.2e-7,
+      "cache_write_token_cost": 1.2e-7
+    },
+    {
+      "name": "chutes/moonshotai/Kimi-K3-TEE",
+      "context_limit": 1048576,
+      "input_token_cost": 0.00000185,
+      "output_token_cost": 0.0000095,
+      "cache_read_token_cost": 0.00000185,
+      "cache_write_token_cost": 0.00000185
+    },
+    {
+      "name": "chutes/thinkingmachines/Inkling-2-Mini-TEE",
+      "context_limit": 262144,
+      "input_token_cost": 2.41e-8,
+      "output_token_cost": 9.65e-8,
+      "cache_read_token_cost": 2.41e-8,
+      "cache_write_token_cost": 2.41e-8
+    },
+    {
+      "name": "chutes/zai-org/GLM-5.2-TEE",
+      "context_limit": 1048576,
+      "input_token_cost": 0.00000125,
+      "output_token_cost": 0.00000395,
+      "cache_read_token_cost": 0.00000125,
+      "cache_write_token_cost": 0.00000125
+    },
+    {
+      "name": "deepseek-v4.1-flash-uncensored",
+      "context_limit": 1048576,
+      "input_token_cost": 3.5e-7,
+      "output_token_cost": 0.0000014,
+      "cache_read_token_cost": 3.5e-7,
+      "cache_write_token_cost": 3.5e-7
+    },
+    {
+      "name": "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "context_limit": 1048576,
+      "input_token_cost": 3e-7,
+      "output_token_cost": 0.0000012,
+      "cache_read_token_cost": 3e-7,
+      "cache_write_token_cost": 3e-7
+    },
+    {
+      "name": "nearai/z-ai/glm-5.3-flash",
+      "context_limit": 1048576,
+      "input_token_cost": 8e-8,
+      "output_token_cost": 5e-7,
+      "cache_read_token_cost": 8e-8,
+      "cache_write_token_cost": 8e-8
+    },
+    {
+      "name": "qwen3.8-27b",
+      "context_limit": 262144,
+      "input_token_cost": 6e-8,
+      "output_token_cost": 0.00000135,
+      "cache_read_token_cost": 6e-8,
+      "cache_write_token_cost": 6e-8
+    },
+    {
+      "name": "qwen3.8-27b-uncensored",
+      "context_limit": 262144,
+      "input_token_cost": 6e-8,
+      "output_token_cost": 0.0000015,
+      "cache_read_token_cost": 6e-8,
+      "cache_write_token_cost": 6e-8
+    }
+  ]
+}

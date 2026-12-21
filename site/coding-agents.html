@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- generated:discovery -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9SO5yBQVrUTiF2zcEPqrtnHzoeB03VdpZVNEk85Amjs=' 'sha256-Zh+IEXbyJfJ3vLj0fmfLH0Xs+ULX3Z/4B8aMweYSy5w=' https://static.ads-twitter.com https://t.co https://analytics.twitter.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; img-src 'self' https://t.co https://analytics.twitter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://t.co https://analytics.twitter.com https://td.doubleclick.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.sealedin.ai https://t.co https://analytics.twitter.com https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://pagead2.googlesyndication.com">
+<title>Use SealedIn with coding agents | SealedIn</title>
+
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SealedIn">
+<meta property="og:image" content="https://sealedin.ai/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@sealedinai">
+<meta name="twitter:image" content="https://sealedin.ai/apple-touch-icon.png">
+
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script src="/assets/catalog.js" defer></script>
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rjb1j');
+</script>
+<!-- End X conversion tracking base code -->
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYHPCD3WW9"></script>
+<script src="/assets/ga.js"></script>
+
+<meta name="description" content="Connect Goose, Pi, Continue, Cline, OpenCode and Kilo to SealedIn with downloadable provider configurations."><meta property="og:title" content="Use SealedIn with coding agents | SealedIn"><meta property="og:description" content="Connect Goose, Pi, Continue, Cline, OpenCode and Kilo to SealedIn with downloadable provider configurations."><meta property="og:url" content="https://sealedin.ai/coding-agents">
+<link rel="canonical" href="https://sealedin.ai/coding-agents"><link rel="alternate" type="text/markdown" href="/coding-agents.md"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/discovery.css"><meta name="twitter:title" content="Use SealedIn with coding agents | SealedIn"><meta name="twitter:description" content="Connect Goose, Pi, Continue, Cline, OpenCode and Kilo to SealedIn with downloadable provider configurations."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sealedin.ai/coding-agents","url":"https://sealedin.ai/coding-agents","name":"Use SealedIn with coding agents | SealedIn","description":"Connect Goose, Pi, Continue, Cline, OpenCode and Kilo to SealedIn with downloadable provider configurations.","isPartOf":{"@id":"https://sealedin.ai/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SealedIn","item":"https://sealedin.ai/"},{"@type":"ListItem","position":2,"name":"Use SealedIn with coding agents","item":"https://sealedin.ai/coding-agents"}]}]}</script>
+</head><body><a class="skip" href="#main">Skip to content</a><p class="beta">Beta. Check model availability and compatibility before production use.</p><header><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/uncensored-ai-api">Uncensored API</a><a href="/abliterated-ai-api">Abliterated API</a><a href="/models">Models</a><a href="/agents">For agents</a><a href="/mcp">MCP</a><a href="/trust">Privacy</a></nav></header><main id="main" class="wrap"><section class="hero"><p class="breadcrumb"><a href="/">SealedIn</a> / API integrations</p><p class="eyebrow">API integrations</p><h1>Use SealedIn with coding agents</h1><p class="lead">Bring your SealedIn API key to your coding assistant. These configurations contain the current public catalog and use the OpenAI-compatible inference endpoint.</p><div class="buttons"><a class="button" href="/#buy">Get your API key</a><a class="button secondary" href="#quickstart">Try the API</a></div><p class="seal">Full prompt privacy · Zero prompt retention · No account</p></section><section class="section"><h2>Before connecting</h2><p>Use an existing prepaid key from <a href="/#buy">SealedIn</a>. Set <code>SEALEDIN_API_KEY</code> locally; never commit the key. Downloaded files contain environment references, not credentials. Back up existing configuration and merge the SealedIn entry instead of replacing other providers.</p>
+<p>Configuration formats were checked against current client documentation. No paid end-to-end agent session was run. A local configuration adds the provider to your client; it does not mean an upstream catalog PR has been accepted.</p>
+<p>Downloads refresh from the public catalog during site builds. Re-download to update prices and models. Image and reasoning capabilities are reviewed by exact route; newly listed routes use conservative defaults until reviewed. Model availability can change between downloads.</p></section>
+<section class="section" id="goose"><h2>Goose</h2><p>Download <a href="/sealedin-goose.json">sealedin-goose.json</a> into <code>~/.config/goose/custom_providers/</code> on macOS/Linux, or <code>%APPDATA%\Block\goose\config\custom_providers\</code> on Windows. Set <code>SEALEDIN_API_KEY</code>, then select SealedIn in Goose Desktop or run:</p>
+<pre><code>goose session start --provider sealedin --model chutes/zai-org/GLM-5.2-TEE</code></pre>
+<p>Goose expects the complete <code>/v1/chat/completions</code> URL. The download supplies it and enables streaming. Its cost fields are USD per token. See <a href="https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md#configure-custom-provider">Goose custom providers</a>.</p></section>
+<section class="section" id="pi"><h2>Pi</h2><p>Download <a href="/sealedin-pi.json">sealedin-pi.json</a> and merge <code>providers.sealedin</code> into <code>~/.pi/agent/models.json</code> (or the agent directory selected by your Pi installation). Set <code>SEALEDIN_API_KEY</code>, open <code>/model</code> and choose SealedIn.</p>
+<p>The configuration uses <code>openai-completions</code> and disables unsupported store, strict-tool and reasoning-effort fields. A thinking-level selector does not control SealedIn reasoning. The listed reasoning models use their server defaults. See <a href="https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/models.md">Pi model configuration</a>.</p></section>
+<section class="section" id="continue"><h2>Continue</h2><p>Download <a href="/sealedin-continue.yaml">sealedin-continue.yaml</a>. For a fresh setup, use it as <code>~/.continue/config.yaml</code>; otherwise merge its <code>models</code> entries into your existing configuration. The file uses JSON syntax, which is valid YAML. Set <code>SEALEDIN_API_KEY</code> in your local Continue secrets file <code>~/.continue/.env</code>, then reload Continue and select a SealedIn model.</p>
+<p>These are chat, edit and apply models, with tool use declared for reviewed routes. No embedding or autocomplete endpoint is implied. See <a href="https://docs.continue.dev/reference">Continue configuration</a>.</p></section>
+<section class="section" id="cline"><h2>Cline</h2><p>In API provider settings choose <strong>OpenAI Compatible</strong>. Enter base URL <code>https://api.sealedin.ai/v1</code>, paste your prepaid API key into the key field, and set the exact model ID below. Enable streaming. Model IDs include provider prefixes and are case-sensitive.</p>
+<pre><code>chutes/zai-org/GLM-5.2-TEE</code></pre>
+<p>Use the context limit and prices from the <a href="/models">model catalog</a> for the selected route. Do not copy upstream cache discounts or reasoning-effort switches. Choose a vision-capable route before enabling image input. A native provider proposal is tracked in <a href="https://github.com/cline/cline/discussions/16193">Cline discussion #16193</a>.</p></section>
+<section class="section" id="opencode"><h2>OpenCode and Kilo</h2><p>Download <a href="/sealedin-opencode.json">sealedin-opencode.json</a> and merge <code>provider.sealedin</code> into the client configuration. For OpenCode this is <code>~/.config/opencode/opencode.json</code>; in Kilo use its own configuration file. Set <code>SEALEDIN_API_KEY</code> before launching the client, then choose SealedIn and a model.</p>
+<p>Both clients consume models.dev data. The <a href="https://github.com/anomalyco/models.dev/pull/17564">models.dev submission</a> covers the built-in catalog after upstream acceptance and refresh. This custom configuration works independently of that submission.</p></section>
+<section class="section" id="crush"><h2>Crush</h2><p>A full provider entry and catalog sync have been submitted to <a href="https://github.com/charmbracelet/catwalk/pull/910">Catwalk #910</a>, the catalog used by Crush. Until that is accepted and reaches your client, use Crush’s documented custom OpenAI-compatible provider setup with <code>https://api.sealedin.ai/v1</code> and an exact model ID.</p></section>
+<section class="section"><h2>Costs and data handling</h2><p>Inference spends your prepaid balance. Downloads use SealedIn input/output prices; Pi and Goose estimate cached input at the normal input rate because SealedIn does not publish cache discounts. This is a conservative estimate, not a separate cache tariff.</p>
+<p>These clients use HTTPS and do not independently verify SealedIn attestation. Their local history, tool execution, telemetry and any external services have their own data handling. Read the <a href="/trust">SealedIn trust model</a> and your client settings before sending private code.</p>
+<p>If authentication fails, check your key and balance. If a model is unavailable, download the latest catalog. Request timeouts can still incur charges; avoid automatic retry loops. See the <a href="/docs">API reference</a>.</p></section></main><footer><span>SealedIn · Private inference.</span><nav aria-label="Footer"><a href="/docs">API reference</a><a href="/coding-agents.md">Markdown</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer></body></html>

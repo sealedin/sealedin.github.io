@@ -12,6 +12,30 @@ Beta. Check model availability and compatibility before production use.
 
 [Get your API key](https://sealedin.ai/#buy) · [View API examples](#your-first-request)
 
+## Your prompts. Your business.
+
+A private route for GLM-5.2. An Intel TDX gateway, attested inference infrastructure and evidence you can inspect.
+
+### 01 / Check the code. Check the connection.
+
+SealedIn runs its gateway inside Intel TDX. Its attestation quote measures the running code and binds the enclave key; a signed endorsement links that key to the TLS certificate. TLS terminates inside the enclave. [Inspect the trust model](/trust.md).
+
+### 02 / The gateway checks the next stop.
+
+Before routing a request, the gateway checks upstream CPU and GPU attestation and encryption-key binding. It encrypts the request to that instance and periodically rechecks the evidence. [Verification walkthrough](/blog-attested-inference-verification.md).
+
+### 03 / No prompt archive. No account required.
+
+SealedIn does not store prompts or responses. Billing retains spend and balance per key. API access needs no email or account; the API does not use the website’s advertising tags. [Data policy](/privacy.md).
+
+### 04 / Open source. Open to inspection.
+
+The gateway source is public. Rebuild its image and compare the measurement with the enclave’s evidence. The model price catalog is signed by the enclave. [Gateway source](https://github.com/sealedin/gateway).
+
+Know the boundary: ordinary SDKs do not independently verify attestation. Hardware evidence does not prove model weights or upstream prompt handling; hardware and upstream deployment trust assumptions apply. Website analytics, your application and payment services have separate data boundaries.
+
+[Build with SealedIn](https://sealedin.ai/#buy).
+
 ## Know the exact route.
 
 GLM 5.2 is a separate direct route from the GLM Flash entries. Keep the exact public ID in reproducible integrations instead of selecting only by the GLM family name.

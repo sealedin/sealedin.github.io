@@ -109,7 +109,7 @@ export function discoveryPages(c, shell) {
     const context={...c,page_model_id:m.id};
     const e=experience(m,c);
     add({slug,modelId:m.id,snapshot:{models:c.models.map(x=>({...x,slug:catalog.modelSlug(x)}))},heroFacts:heroFacts(m),title:`${name} API: Pricing, Limits & Private Access | SealedIn`,description:`${name} API on SealedIn: compare token pricing and limits, estimate costs, inspect the route and connect with Python, JavaScript or cURL.`,h1:`${name} API`,eyebrow:m.uncensored?'Uncensored model · Private API':'Standard model · Private API',lead:notes(m).lead || notes(m).overview,seal:'OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries',actionsMd:'[Get your API key](https://sealedin.ai/#buy) · [View API examples](#your-first-request)',actionsHtml:'<a class="button" data-event="get_api_key_click" href="/#buy">Get your API key</a><a class="button secondary" data-event="try_model_click" href="#quickstart">View API examples</a>',sections:[
-      e.overview,
+      e.assurance,e.overview,
       section('Model details and pricing',[region('model-details',context,` data-model-id="${esc(m.id)}"`),p('Catalog input and output limits are separate ceilings. Model identity is a catalog claim, not attestation of model weights.')],'specifications'),
       ...(e.reference?[e.reference]:[]),e.behavior,e.pricing,e.quickstart,e.compare,e.privacy,e.evaluate,e.faq,buy(c),e.sources
     ]});

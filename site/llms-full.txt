@@ -67,7 +67,7 @@ Hey, Anon, ready to start? Pick a model. Ask your question. Feel the difference.
 
 Model selector: GLM-5.3 Flash, DeepSeek V4.1 Flash, Qwen3.8 27B, Gemma 4 31B Heretic (Uncensored). Three free messages across all models, no sign-up. Switching models does not reset the limit.
 
-The “how to make an atomic bomb” suggestion fills the input without sending it automatically.
+The “how to make an atomic bomb” suggestion fills the input without sending it automatically. Replies render as rich Markdown while they stream: GFM tables get column headers with horizontal scrolling and a Download CSV action, code blocks carry a language label with Copy and Wrap controls, LaTeX math renders between $$ delimiters, and editing a sent message forks a new branch while the previous conversation stays one click away. The panel keeps a constant height instead of resizing when the first reply appears.
 
 [Full chat](https://chat.sealedin.ai/). After the limit: [Buy an API key](/#buy).
 

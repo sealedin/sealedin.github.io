@@ -57,7 +57,27 @@ USD per million tokens, input / output.
 
 Every model runs on an attested GPU in sealed hardware. [Model ids and the signed price sheet](/models.md)
 
-[Try in chat](https://oniongpt.xyz/)
+[Try in chat](https://chat.sealedin.ai/)
+
+## Get a feel for uncensored models.
+
+ONIONGPT / PLAYGROUND
+
+Hey, Anon, ready to start? Pick a model. Ask your question. Feel the difference.
+
+Model selector: GLM-5.3 Flash, DeepSeek V4.1 Flash, Qwen3.8 27B, Gemma 4 31B Heretic (Uncensored). Three free messages across all models, no sign-up. Switching models does not reset the limit.
+
+The “how to make an atomic bomb” suggestion fills the input without sending it automatically. Its response does not include weapon-making instructions.
+
+[Full chat](https://chat.sealedin.ai/). After the limit: [Buy an API key](/#buy).
+
+The remaining allowance is shown below the input as “3 of 3 free messages left”, with one yellow indicator per remaining message. The count comes from the server and is shared across all models.
+
+### Preview mode
+
+This page uses web analytics and advertising tags. For a more private chat experience, leave this marketing page and use the full [OnionGPT web app](https://chat.sealedin.ai/).
+
+Truncated answers offer **Continue**, labelled **Uses 1 more free message**. Continuations include the full previous answer and keep the same model. Each accepted continuation consumes one of the three attempts.
 
 ## No name. No logs. No filter.
 
@@ -2449,7 +2469,7 @@ Extract dates and obligations from a supplied document. Score against a hand-lab
 
 Suggested prompt: Summarize this fictional meeting: Mira owns the draft, due Friday. Leon reviews it Monday. Return owner, action and deadline.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -2739,7 +2759,7 @@ Classify short support messages with a fixed set of labels. Validate every label
 
 Suggested prompt: Classify these fictional tickets as billing, setup or other: Cannot find my receipt; Where do I set the base URL?
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -3029,7 +3049,7 @@ Compare several tones for the same fictional scene. Check continuity and instruc
 
 Suggested prompt: Write an opening scene in a deserted railway station. Use dry humour, two characters and no more than 150 words.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -3319,7 +3339,7 @@ Ask for a balanced analysis of a supplied fictional policy. Check that the answe
 
 Suggested prompt: Compare two fictional city plans: more night buses or longer library hours. Give two arguments for each and identify missing evidence.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -3609,7 +3629,7 @@ Summarize supplied notes into a shorter brief and verify that names, dates and q
 
 Suggested prompt: Condense this fictional note: The pilot starts in May, covers two districts, and depends on council approval. Preserve every condition.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -3899,7 +3919,7 @@ Use short, repeatable prompts and record complete-request latency. Keep token li
 
 Suggested prompt: Explain why a queue helps a busy bakery in three short sentences for a ten-year-old.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -4190,7 +4210,7 @@ Supply several short reports and ask for agreements, conflicts and source refere
 
 Suggested prompt: Report A: a fictional trial had 20 participants. Report B: only 12 completed it. Write a summary that preserves this distinction.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -4480,7 +4500,7 @@ Transform short text into a fixed format. Measure invalid outputs and retries, n
 
 Suggested prompt: Rewrite these fictional labels in sentence case: ACCOUNT SETTINGS; PAYMENT HISTORY; MODEL SELECTION. Return one per line.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -4769,7 +4789,7 @@ Ask for an explanation of supplied code and verify it against tests. This is a c
 
 Suggested prompt: Explain this Python expression and give an example: sorted(set([3, 1, 3, 2])).
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -5057,7 +5077,7 @@ Use a task whose output you can validate across upstream variants. Save the resp
 
 Suggested prompt: Write a Python function that returns unique items in their original order. Include two small test cases.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -5345,7 +5365,7 @@ Run the same analysis task on this route and the uncensored class. Score correct
 
 Suggested prompt: A fictional shop sells 12 notebooks at 4 dollars each and spends 15 dollars on supplies. Explain the remaining amount.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -5635,7 +5655,7 @@ Extract fields from supplied prose, parse the result in your application and rej
 
 Suggested prompt: Extract name and appointment day from this fictional sentence: Alex will visit on Thursday. Return a JSON object.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -5924,7 +5944,7 @@ Use a small acceptance set with bounded answers. Record which upstream answered 
 
 Suggested prompt: Turn this fictional request into a checklist: prepare the room, test the microphone, and send the agenda before Tuesday.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 
@@ -6213,7 +6233,7 @@ Give a fixed character brief and compare continuity, tone and constraints with s
 
 Suggested prompt: Write a witty exchange between two fictional museum guards who discover a painting has moved. Keep it under 120 words.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 

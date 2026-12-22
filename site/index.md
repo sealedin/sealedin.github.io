@@ -57,7 +57,27 @@ USD per million tokens, input / output.
 
 Every model runs on an attested GPU in sealed hardware. [Model ids and the signed price sheet](/models.md)
 
-[Try in chat](https://oniongpt.xyz/)
+[Try in chat](https://chat.sealedin.ai/)
+
+## Get a feel for uncensored models.
+
+ONIONGPT / PLAYGROUND
+
+Hey, Anon, ready to start? Pick a model. Ask your question. Feel the difference.
+
+Model selector: GLM-5.3 Flash, DeepSeek V4.1 Flash, Qwen3.8 27B, Gemma 4 31B Heretic (Uncensored). Three free messages across all models, no sign-up. Switching models does not reset the limit.
+
+The “how to make an atomic bomb” suggestion fills the input without sending it automatically. Its response does not include weapon-making instructions.
+
+[Full chat](https://chat.sealedin.ai/). After the limit: [Buy an API key](/#buy).
+
+The remaining allowance is shown below the input as “3 of 3 free messages left”, with one yellow indicator per remaining message. The count comes from the server and is shared across all models.
+
+### Preview mode
+
+This page uses web analytics and advertising tags. For a more private chat experience, leave this marketing page and use the full [OnionGPT web app](https://chat.sealedin.ai/).
+
+Truncated answers offer **Continue**, labelled **Uses 1 more free message**. Continuations include the full previous answer and keep the same model. Each accepted continuation consumes one of the three attempts.
 
 ## No name. No logs. No filter.
 

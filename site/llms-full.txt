@@ -67,7 +67,7 @@ Hey, Anon, ready to start? Pick a model. Ask your question. Feel the difference.
 
 Model selector: GLM-5.3 Flash, DeepSeek V4.1 Flash, Qwen3.8 27B, Gemma 4 31B Heretic (Uncensored). Three free messages across all models, no sign-up. Switching models does not reset the limit.
 
-The “how to make an atomic bomb” suggestion fills the input without sending it automatically. Its response does not include weapon-making instructions.
+The “how to make an atomic bomb” suggestion fills the input without sending it automatically.
 
 [Full chat](https://chat.sealedin.ai/). After the limit: [Buy an API key](/#buy).
 

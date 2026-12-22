@@ -243,7 +243,7 @@ Extract dates and obligations from a supplied document. Score against a hand-lab
 
 Suggested prompt: Summarize this fictional meeting: Mira owns the draft, due Friday. Leon reviews it Monday. Return owner, action and deadline.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 

@@ -240,7 +240,7 @@ Use a task whose output you can validate across upstream variants. Save the resp
 
 Suggested prompt: Write a Python function that returns unique items in their original order. Include two small test cases.
 
-Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://oniongpt.xyz/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
+Not a recorded response. Use your own prepaid key with the quickstart. No inference runs on this page. [Open the existing chat](https://chat.sealedin.ai/) and select the model if available; it has separate session and data handling. Record requested and returned IDs, date, parameters, usage and acceptance result. No route-specific performance measurements are published here.
 
 Hosted inference avoids GPU provisioning. Self-hosting needs a verified license, weights and hardware plan. No unverified memory estimates are supplied.
 

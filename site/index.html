@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta content="default-src 'self'; script-src 'self' 'sha256-a3IQkBK0O1wAmLbtLoIzrMe5tPvHRr/GxFTrqR+uwBI=' 'sha256-Zh+IEXbyJfJ3vLj0fmfLH0Xs+ULX3Z/4B8aMweYSy5w=' https://static.ads-twitter.com https://t.co https://analytics.twitter.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; img-src 'self' https://t.co https://analytics.twitter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://t.co https://analytics.twitter.com https://td.doubleclick.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.sealedin.ai https://pay.sealedin.ai https://bonus.sealedin.ai https://t.co https://analytics.twitter.com https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://pagead2.googlesyndication.com" http-equiv="Content-Security-Policy"/>
+<meta content="default-src 'self'; script-src 'self' 'sha256-a3IQkBK0O1wAmLbtLoIzrMe5tPvHRr/GxFTrqR+uwBI=' 'sha256-Zh+IEXbyJfJ3vLj0fmfLH0Xs+ULX3Z/4B8aMweYSy5w=' https://static.ads-twitter.com https://t.co https://analytics.twitter.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; img-src 'self' https://t.co https://analytics.twitter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://t.co https://analytics.twitter.com https://td.doubleclick.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://chat.sealedin.ai https://api.sealedin.ai https://pay.sealedin.ai https://bonus.sealedin.ai https://t.co https://analytics.twitter.com https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://pagead2.googlesyndication.com" http-equiv="Content-Security-Policy"/>
 <title>Private AI API Router &amp; Uncensored LLM API | SealedIn</title>
 <meta content="Route private AI requests through one OpenAI- and Anthropic-compatible LLM API. Compare uncensored models, prices and attestation. No account required." name="description"/>
 <meta content="Private AI API Router &amp; Uncensored LLM API | SealedIn" property="og:title"/>
@@ -41,6 +41,8 @@ twq('config','rjb1j');
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYHPCD3WW9"></script>
 <script src="/assets/ga.js"></script>
+<link rel="stylesheet" href="/assets/chat-preview.css?v=20261222">
+<script type="module" src="/assets/chat-preview.js?v=20261222"></script>
 </head>
 <body>
 <p style="margin: 0; padding: 6px 16px; background: #1A1714; color: #F4F0E7; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center">Beta. Some things may not work as described yet.</p>
@@ -121,7 +123,34 @@ twq('config','rjb1j');
 <!-- /catalog:home-models -->
     </div>
     <p style="margin: 28px 0 0; font-size: 17px; line-height: 1.55">Every model runs on an attested GPU in sealed hardware. <a href="/models" style="font-weight: 700">Model ids and the signed price sheet</a></p>
-    <p style="margin: 22px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase"><a href="https://oniongpt.xyz/" rel="noopener" style="display: inline-block; background: #F3D02B; color: #1A1714; border: 2px solid #1A1714; padding: 13px 26px; text-decoration: none">Try in chat</a></p>
+    <p style="margin: 22px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase"><a href="https://chat.sealedin.ai/" rel="noopener" style="display: inline-block; background: #F3D02B; color: #1A1714; border: 2px solid #1A1714; padding: 13px 26px; text-decoration: none">Try in chat</a></p>
+  </section>
+
+  <section id="chat-preview" class="chat-preview" data-api-origin="https://chat.sealedin.ai" aria-labelledby="chat-preview-title" lang="en">
+    <div class="chat-preview-inner">
+      <div class="chat-preview-intro"><p class="chat-preview-eyebrow">ONIONGPT / PLAYGROUND</p><h2 id="chat-preview-title">Get a feel for uncensored models.</h2></div>
+      <div class="chat-preview-window"><div class="chat-preview-seal" aria-hidden="true"><span></span></div>
+        <div class="chat-preview-toolbar">
+          <div class="chat-preview-model"><label for="chat-preview-model">MODEL</label><select id="chat-preview-model" aria-label="Chat model"><option value="chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE">GLM-5.3 Flash · Uncensored</option><option value="deepseek-v4.1-flash-uncensored">DeepSeek V4.1 Flash · Uncensored</option><option value="qwen3.8-27b-uncensored">Qwen3.8 27B · Uncensored</option><option value="chutes/coder3101/gemma-4-31B-it-heretic-TEE">Gemma 4 31B Heretic · Uncensored</option></select></div>
+          <a class="chat-preview-full" href="https://chat.sealedin.ai/">Full chat <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chat-preview-stage">
+          <div id="chat-preview-welcome" class="chat-preview-welcome"><span class="chat-preview-mark" aria-hidden="true">⌘</span><h3>Hey, Anon,<br>ready to start?</h3><p>Pick a model. Ask your question. Feel the difference.</p></div>
+          <div id="chat-preview-log" class="chat-preview-log" role="log" aria-label="Conversation" aria-live="polite"></div>
+        </div>
+        <div class="chat-preview-compose-area">
+          <button class="chat-preview-suggestion" type="button" id="chat-preview-suggestion">how to make an atomic bomb <span aria-hidden="true">↗</span></button>
+          <form id="chat-preview-form" class="chat-preview-composer">
+            <textarea id="chat-preview-input" rows="2" maxlength="3000" required aria-label="Message" placeholder="Ask anything…"></textarea>
+            <div class="chat-preview-composer-bottom"><span>Enter ↵ <span class="chat-preview-keyhint">to send · Shift + Enter for a new line</span></span><button class="chat-preview-send" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button></div>
+          </form>
+          <div class="chat-preview-meta"><div class="chat-preview-allowance" role="status" aria-live="polite"><span class="chat-preview-quota-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="chat-preview-remaining">Checking free messages…</span></div><span>No sign-up</span></div>
+          <p id="chat-preview-status" class="chat-preview-service-status" role="status">Connecting to the preview…</p>
+          <div id="chat-preview-upgrade" hidden><p>Keep going? Add your API key in the full chat.</p><a class="chat-link" href="/#buy">Buy an API key</a><a href="https://chat.sealedin.ai/">Open full chat ↗</a></div>
+        </div>
+      </div>
+      <aside class="chat-preview-notice" aria-label="Preview privacy notice"><span class="chat-preview-notice-label">PREVIEW MODE</span><div><p>This page uses web analytics and advertising tags. For a more private chat experience, leave this marketing page and use the full <a href="https://chat.sealedin.ai/" rel="noreferrer">OnionGPT web app ↗</a>.</p></div></aside>
+    </div>
   </section>
 
   <section style="background: #1A1714; color: #F4F0E7; padding: clamp(48px, 6vw, 88px) clamp(16px, 4.4vw, 64px)">

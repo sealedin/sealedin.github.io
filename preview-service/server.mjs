@@ -152,5 +152,5 @@ export function createPreview({dbPath,secret,origin,apiOrigin=origin,apiKey,mode
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   process.umask(0o077);
   const app=createPreview({dbPath:process.env.PREVIEW_DB||'preview.sqlite',secret:process.env.PREVIEW_SECRET,origin:process.env.PREVIEW_ORIGIN||'https://sealedin.ai',apiOrigin:process.env.PREVIEW_API_ORIGIN||process.env.PREVIEW_ORIGIN||'https://sealedin.ai',apiKey:process.env.PREVIEW_API_KEY,model:process.env.PREVIEW_MODEL,dailyCap:Number(process.env.PREVIEW_DAILY_CAP||300),trustProxy:process.env.PREVIEW_TRUST_PROXY==='true'});
-  app.server.listen(Number(process.env.PORT||3090),'127.0.0.1');
+  app.server.listen(Number(process.env.PORT||3090),process.env.PREVIEW_HOST||'127.0.0.1');
 }

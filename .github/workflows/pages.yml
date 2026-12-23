@@ -6,8 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # A catalog change in the enclave reaches the published pages within six hours without a commit.
-    - cron: '17 */6 * * *'
+    # A catalog change in the enclave reaches the published pages within an hour without a commit. A gateway release
+    # runs this workflow by hand right after its deploy, so the hour is the backstop.
+    - cron: '17 * * * *'
 
 permissions:
   contents: read

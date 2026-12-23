@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE |
-| Price list date | 2026-12-14 |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 
@@ -209,9 +209,9 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.06 | $1.5 | 262144 | 65536 |
-| [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.06 | $1.35 | 262144 | 65536 |
+| [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.075 | $1.56 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.029 | $0.175 | 1048576 | 65536 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

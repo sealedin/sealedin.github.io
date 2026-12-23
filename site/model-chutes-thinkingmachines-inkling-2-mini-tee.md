@@ -6,7 +6,7 @@ Inkling Mini through a direct API route. Plan a repeatable text workload, check 
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.0241 · Output / 1M: $0.0965 · Input ceiling: 256K · Output ceiling: 64K
+Input / 1M: $0.06 · Output / 1M: $0.24 · Input ceiling: 256K · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/thinkingmachines/Inkling-2-Mini-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $0.0241 |
-| Output price / 1M tokens | $0.0965 |
+| Input price / 1M tokens | $0.06 |
+| Output price / 1M tokens | $0.24 |
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / thinkingmachines/Inkling-2-Mini-TEE |
-| Price list date | 2026-12-14 |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 
@@ -89,9 +89,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.0241 / 1M tokens. Output: $0.0965 / 1M tokens.
+Input: $0.06 / 1M tokens. Output: $0.24 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000049 per request; 100 requests/day = $0.00488 daily and $0.146412 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000121 per request; 100 requests/day = $0.012144 daily and $0.36432 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -209,9 +209,9 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Inkling-2-Mini](/model-chutes-thinkingmachines-inkling-2-mini-tee.md) | $0.0241 | $0.0965 | 262144 | 65536 |
+| [Inkling-2-Mini](/model-chutes-thinkingmachines-inkling-2-mini-tee.md) | $0.06 | $0.24 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.029 | $0.175 | 1048576 | 65536 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.

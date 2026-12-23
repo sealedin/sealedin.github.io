@@ -6,7 +6,7 @@ Standard Qwen with ordered upstream failover. Keep one public model ID while com
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.06 · Output / 1M: $1.35 · Input ceiling: 256K · Output ceiling: 64K
+Input / 1M: $0.075 · Output / 1M: $1.56 · Input ceiling: 256K · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | qwen3.8-27b |
 | Model type | Standard |
-| Input price / 1M tokens | $0.06 |
-| Output price / 1M tokens | $1.35 |
+| Input price / 1M tokens | $0.075 |
+| Output price / 1M tokens | $1.56 |
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
-| Route | Chutes Qwen/Qwen3.8-27B-TEE, then NEAR AI Qwen/Qwen3.8-27B |
-| Price list date | 2026-12-14 |
+| Route | NEAR AI Qwen/Qwen3.8-27B, then Chutes Qwen/Qwen3.8-27B-TEE |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 
@@ -88,9 +88,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.06 / 1M tokens. Output: $1.35 / 1M tokens.
+Input: $0.075 / 1M tokens. Output: $1.56 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000406 per request; 100 requests/day = $0.04056 daily and $1.2168 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000474 per request; 100 requests/day = $0.047436 daily and $1.42308 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -208,10 +208,10 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.06 | $1.35 | 262144 | 65536 |
+| [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.075 | $1.56 | 262144 | 65536 |
 | [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.06 | $1.5 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.029 | $0.175 | 1048576 | 65536 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

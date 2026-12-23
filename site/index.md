@@ -29,7 +29,7 @@ USD per million tokens, input / output.
 | Model | Price |
 |---|---:|
 | DeepSeek-V4.1-Flash Uncensored | 0.35 / 1.4 |
-| Qwen3.8-27B | 0.06 / 1.35 |
+| Qwen3.8-27B | 0.075 / 1.56 |
 | Qwen3.8-27B Uncensored | 0.06 / 1.5 |
 
 ### Chutes
@@ -37,13 +37,13 @@ USD per million tokens, input / output.
 | Model | Price |
 |---|---:|
 | Ergo | 0.85 / 2.65 |
-| Qwen4-35B | 0.029 / 0.175 |
+| Qwen4-35B | 0.036 / 0.22 |
 | Gemma-4-31B Heretic (uncensored) | 0.4 / 1.2 |
 | GLM-5.3-Flash Uncensored | 0.165 / 0.55 |
-| Gemma-4-26B | 0.032 / 0.117 |
+| Gemma-4-26B | 0.04 / 0.146 |
 | Gemma-4-31B Turbo | 0.12 / 0.37 |
 | Kimi-K3 | 1.85 / 9.5 |
-| Inkling-2-Mini | 0.0241 / 0.0965 |
+| Inkling-2-Mini | 0.06 / 0.24 |
 | GLM-5.2 | 1.25 / 3.95 |
 
 ### NEAR AI

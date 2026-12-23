@@ -20,10 +20,10 @@
     {
       "name": "chutes/Qwen/Qwen4-35B-A3B-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 2.9e-8,
-      "output_token_cost": 1.75e-7,
-      "cache_read_token_cost": 2.9e-8,
-      "cache_write_token_cost": 2.9e-8
+      "input_token_cost": 3.6e-8,
+      "output_token_cost": 2.2e-7,
+      "cache_read_token_cost": 3.6e-8,
+      "cache_write_token_cost": 3.6e-8
     },
     {
       "name": "chutes/coder3101/gemma-4-31B-it-heretic-TEE",
@@ -44,10 +44,10 @@
     {
       "name": "chutes/google/gemma-4-26B-A4B-it-TEE",
       "context_limit": 262144,
-      "input_token_cost": 3.2e-8,
-      "output_token_cost": 1.17e-7,
-      "cache_read_token_cost": 3.2e-8,
-      "cache_write_token_cost": 3.2e-8
+      "input_token_cost": 4e-8,
+      "output_token_cost": 1.4599999999999998e-7,
+      "cache_read_token_cost": 4e-8,
+      "cache_write_token_cost": 4e-8
     },
     {
       "name": "chutes/google/gemma-4-31B-turbo-TEE",
@@ -68,10 +68,10 @@
     {
       "name": "chutes/thinkingmachines/Inkling-2-Mini-TEE",
       "context_limit": 262144,
-      "input_token_cost": 2.41e-8,
-      "output_token_cost": 9.65e-8,
-      "cache_read_token_cost": 2.41e-8,
-      "cache_write_token_cost": 2.41e-8
+      "input_token_cost": 6e-8,
+      "output_token_cost": 2.4e-7,
+      "cache_read_token_cost": 6e-8,
+      "cache_write_token_cost": 6e-8
     },
     {
       "name": "chutes/zai-org/GLM-5.2-TEE",
@@ -108,10 +108,10 @@
     {
       "name": "qwen3.8-27b",
       "context_limit": 262144,
-      "input_token_cost": 6e-8,
-      "output_token_cost": 0.00000135,
-      "cache_read_token_cost": 6e-8,
-      "cache_write_token_cost": 6e-8
+      "input_token_cost": 7.5e-8,
+      "output_token_cost": 0.00000156,
+      "cache_read_token_cost": 7.5e-8,
+      "cache_write_token_cost": 7.5e-8
     },
     {
       "name": "qwen3.8-27b-uncensored",

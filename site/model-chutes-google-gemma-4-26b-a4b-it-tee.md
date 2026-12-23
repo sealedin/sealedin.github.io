@@ -6,7 +6,7 @@ The standard Gemma route, ready for your API client. Plan token costs and compar
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.032 · Output / 1M: $0.117 · Input ceiling: 256K · Output ceiling: 64K
+Input / 1M: $0.04 · Output / 1M: $0.146 · Input ceiling: 256K · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/google/gemma-4-26B-A4B-it-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $0.032 |
-| Output price / 1M tokens | $0.117 |
+| Input price / 1M tokens | $0.04 |
+| Output price / 1M tokens | $0.146 |
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / google/gemma-4-26B-A4B-it-TEE |
-| Price list date | 2026-12-14 |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 
@@ -89,9 +89,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.032 / 1M tokens. Output: $0.117 / 1M tokens.
+Input: $0.04 / 1M tokens. Output: $0.146 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000062 per request; 100 requests/day = $0.006195 daily and $0.185856 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000077 per request; 100 requests/day = $0.007738 daily and $0.232128 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -209,7 +209,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Gemma-4-26B](/model-chutes-google-gemma-4-26b-a4b-it-tee.md) | $0.032 | $0.117 | 262144 | 65536 |
+| [Gemma-4-26B](/model-chutes-google-gemma-4-26b-a4b-it-tee.md) | $0.04 | $0.146 | 262144 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
 | [Gemma-4-31B Turbo](/model-chutes-google-gemma-4-31b-turbo-tee.md) | $0.12 | $0.37 | 131072 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |

@@ -6,7 +6,7 @@ Qwen4 through a direct Chutes route. Compare its token rates and limits, then ma
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.029 · Output / 1M: $0.175 · Input ceiling: 1M · Output ceiling: 64K
+Input / 1M: $0.036 · Output / 1M: $0.22 · Input ceiling: 1M · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/Qwen/Qwen4-35B-A3B-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $0.029 |
-| Output price / 1M tokens | $0.175 |
+| Input price / 1M tokens | $0.036 |
+| Output price / 1M tokens | $0.22 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / Qwen/Qwen4-35B-A3B-TEE |
-| Price list date | 2026-12-14 |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 
@@ -89,9 +89,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.029 / 1M tokens. Output: $0.175 / 1M tokens.
+Input: $0.036 / 1M tokens. Output: $0.22 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000074 per request; 100 requests/day = $0.00738 daily and $0.2214 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000092 per request; 100 requests/day = $0.009232 daily and $0.27696 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -209,7 +209,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.029 | $0.175 | 1048576 | 65536 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |

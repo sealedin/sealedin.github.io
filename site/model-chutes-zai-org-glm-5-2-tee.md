@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65535 |
 | Route | Chutes / zai-org/GLM-5.2-TEE |
-| Price list date | 2026-12-14 |
+| Price list date | 2026-12-23 |
 
 <!-- /catalog:model-details -->
 

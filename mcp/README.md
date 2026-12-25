@@ -1,5 +1,7 @@
 # SealedIn MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sealedin-sealedin-github-io-a31f7e69/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sealedin-sealedin-github-io-a31f7e69)
+
 Official SealedIn tools for Claude Code, Cursor, Claude Desktop and other MCP clients. Choose a hosted public discovery endpoint or a local client with optional inference.
 
 ## Private AI without signup

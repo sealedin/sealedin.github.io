@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / Amazon-FMR/Ergo-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 

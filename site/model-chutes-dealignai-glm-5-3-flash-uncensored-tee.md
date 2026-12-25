@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / dealignai/GLM-5.3-Flash-UNCENSORED-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -210,7 +210,7 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
-| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.25 | $3.95 | 1048576 | 65535 |
+| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 

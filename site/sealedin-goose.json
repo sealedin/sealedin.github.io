@@ -60,10 +60,10 @@
     {
       "name": "chutes/moonshotai/Kimi-K3-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 0.00000185,
-      "output_token_cost": 0.0000095,
-      "cache_read_token_cost": 0.00000185,
-      "cache_write_token_cost": 0.00000185
+      "input_token_cost": 0.0000023,
+      "output_token_cost": 0.000012,
+      "cache_read_token_cost": 0.0000023,
+      "cache_write_token_cost": 0.0000023
     },
     {
       "name": "chutes/thinkingmachines/Inkling-2-Mini-TEE",
@@ -76,18 +76,18 @@
     {
       "name": "chutes/zai-org/GLM-5.2-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 0.00000125,
-      "output_token_cost": 0.00000395,
-      "cache_read_token_cost": 0.00000125,
-      "cache_write_token_cost": 0.00000125
+      "input_token_cost": 0.00000135,
+      "output_token_cost": 0.00000425,
+      "cache_read_token_cost": 0.00000135,
+      "cache_write_token_cost": 0.00000135
     },
     {
       "name": "deepseek-v4.1-flash-uncensored",
       "context_limit": 1048576,
-      "input_token_cost": 3.5e-7,
+      "input_token_cost": 5.5e-7,
       "output_token_cost": 0.0000014,
-      "cache_read_token_cost": 3.5e-7,
-      "cache_write_token_cost": 3.5e-7
+      "cache_read_token_cost": 5.5e-7,
+      "cache_write_token_cost": 5.5e-7
     },
     {
       "name": "nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -116,10 +116,10 @@
     {
       "name": "qwen3.8-27b-uncensored",
       "context_limit": 262144,
-      "input_token_cost": 6e-8,
-      "output_token_cost": 0.0000015,
-      "cache_read_token_cost": 6e-8,
-      "cache_write_token_cost": 6e-8
+      "input_token_cost": 1.0000000000000001e-7,
+      "output_token_cost": 0.000002,
+      "cache_read_token_cost": 1.0000000000000001e-7,
+      "cache_write_token_cost": 1.0000000000000001e-7
     }
   ]
 }

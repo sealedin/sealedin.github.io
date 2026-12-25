@@ -23,7 +23,7 @@ The catalog identifies these routes by an upstream ID containing â€œabliteratedâ
 
 Uncensored. Context 1M, max output 384K
 
-$0.35 input / $1.4 output per 1M tokens.
+$0.55 input / $1.4 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -33,7 +33,7 @@ Ordered upstream failover. See the route details.
 
 Uncensored. Context 256K, max output 64K
 
-$0.06 input / $1.5 output per 1M tokens.
+$0.1 input / $2 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 

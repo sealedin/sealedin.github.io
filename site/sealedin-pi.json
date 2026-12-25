@@ -122,10 +122,10 @@
           "contextWindow": 1048576,
           "maxTokens": 16384,
           "cost": {
-            "input": 1.85,
-            "output": 9.5,
-            "cacheRead": 1.85,
-            "cacheWrite": 1.85
+            "input": 2.3,
+            "output": 12,
+            "cacheRead": 2.3,
+            "cacheWrite": 2.3
           }
         },
         {
@@ -154,10 +154,10 @@
           "contextWindow": 1048576,
           "maxTokens": 16384,
           "cost": {
-            "input": 1.25,
-            "output": 3.95,
-            "cacheRead": 1.25,
-            "cacheWrite": 1.25
+            "input": 1.35,
+            "output": 4.25,
+            "cacheRead": 1.35,
+            "cacheWrite": 1.35
           }
         },
         {
@@ -170,10 +170,10 @@
           "contextWindow": 1048576,
           "maxTokens": 16384,
           "cost": {
-            "input": 0.35,
+            "input": 0.55,
             "output": 1.4,
-            "cacheRead": 0.35,
-            "cacheWrite": 0.35
+            "cacheRead": 0.55,
+            "cacheWrite": 0.55
           }
         },
         {
@@ -237,10 +237,10 @@
           "contextWindow": 262144,
           "maxTokens": 16384,
           "cost": {
-            "input": 0.06,
-            "output": 1.5,
-            "cacheRead": 0.06,
-            "cacheWrite": 0.06
+            "input": 0.1,
+            "output": 2,
+            "cacheRead": 0.1,
+            "cacheWrite": 0.1
           }
         }
       ]

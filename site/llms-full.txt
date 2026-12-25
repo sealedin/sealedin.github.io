@@ -28,9 +28,9 @@ USD per million tokens, input / output.
 
 | Model | Price |
 |---|---:|
-| DeepSeek-V4.1-Flash Uncensored | 0.35 / 1.4 |
+| DeepSeek-V4.1-Flash Uncensored | 0.55 / 1.4 |
 | Qwen3.8-27B | 0.075 / 1.56 |
-| Qwen3.8-27B Uncensored | 0.06 / 1.5 |
+| Qwen3.8-27B Uncensored | 0.1 / 2 |
 
 ### Chutes
 
@@ -42,9 +42,9 @@ USD per million tokens, input / output.
 | GLM-5.3-Flash Uncensored | 0.165 / 0.55 |
 | Gemma-4-26B | 0.04 / 0.146 |
 | Gemma-4-31B Turbo | 0.12 / 0.37 |
-| Kimi-K3 | 1.85 / 9.5 |
+| Kimi-K3 | 2.3 / 12 |
 | Inkling-2-Mini | 0.06 / 0.24 |
-| GLM-5.2 | 1.25 / 3.95 |
+| GLM-5.2 | 1.35 / 4.25 |
 
 ### NEAR AI
 
@@ -264,13 +264,13 @@ Use a public class ID for ordered upstream failover before the reply starts. The
 
 USD per million tokens, input / output. These entries are synchronized from the public catalog.
 
-<!-- catalog:agents-models -->deepseek-v4.1-flash-uncensored                  0.35 / 1.4
-  class: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE
+<!-- catalog:agents-models -->deepseek-v4.1-flash-uncensored                  0.55 / 1.4
+  class: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE
   context 1M, max output 384K
 qwen3.8-27b                                     0.075 / 1.56
   class: NEAR AI Qwen/Qwen3.8-27B, then Chutes Qwen/Qwen3.8-27B-TEE
   context 256K, max output 64K
-qwen3.8-27b-uncensored                          0.06 / 1.5
+qwen3.8-27b-uncensored                          0.1 / 2
   class: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE
   context 256K, max output 64K
 chutes/Amazon-FMR/Ergo-TEE                      0.85 / 2.65
@@ -285,18 +285,18 @@ chutes/google/gemma-4-26B-A4B-it-TEE            0.04 / 0.146
   context 256K, max output 64K
 chutes/google/gemma-4-31B-turbo-TEE             0.12 / 0.37
   context 128K, max output 64K
-chutes/moonshotai/Kimi-K3-TEE                   1.85 / 9.5
+chutes/moonshotai/Kimi-K3-TEE                   2.3 / 12
   context 1M, max output 64K
 chutes/thinkingmachines/Inkling-2-Mini-TEE      0.06 / 0.24
   context 256K, max output 64K
-chutes/zai-org/GLM-5.2-TEE                      1.25 / 3.95
+chutes/zai-org/GLM-5.2-TEE                      1.35 / 4.25
   context 1M, max output 64K
 nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017     0.3 / 1.2
   context 1M, max output 64K
 nearai/z-ai/glm-5.3-flash                       0.08 / 0.5
   context 1M, max output 128K<!-- /catalog:agents-models -->
 
-Prices as of <!-- catalog:list-date -->2026-12-23<!-- /catalog:list-date -->.
+Prices as of <!-- catalog:list-date -->2026-12-25<!-- /catalog:list-date -->.
 
 Model pages: https://sealedin.ai/models.md
 Uncensored API: https://sealedin.ai/uncensored-ai-api.md
@@ -347,9 +347,9 @@ Open-weight models over one attested API, <!-- catalog:uncensored-among -->four 
 
 | Model | Context | Max output | Price |
 |---|---:|---:|---:|
-| DeepSeek-V4.1-Flash Uncensored `deepseek-v4.1-flash-uncensored`: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE | 1M | 384K | 0.35 / 1.4 |
+| DeepSeek-V4.1-Flash Uncensored `deepseek-v4.1-flash-uncensored`: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE | 1M | 384K | 0.55 / 1.4 |
 | Qwen3.8-27B `qwen3.8-27b`: NEAR AI Qwen/Qwen3.8-27B, then Chutes Qwen/Qwen3.8-27B-TEE | 256K | 64K | 0.075 / 1.56 |
-| Qwen3.8-27B Uncensored `qwen3.8-27b-uncensored`: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE | 256K | 64K | 0.06 / 1.5 |
+| Qwen3.8-27B Uncensored `qwen3.8-27b-uncensored`: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE | 256K | 64K | 0.1 / 2 |
 
 ### Chutes
 
@@ -361,9 +361,9 @@ Open-weight models over one attested API, <!-- catalog:uncensored-among -->four 
 | GLM-5.3-Flash Uncensored `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 1M | 128K | 0.165 / 0.55 |
 | Gemma-4-26B `chutes/google/gemma-4-26B-A4B-it-TEE` | 256K | 64K | 0.04 / 0.146 |
 | Gemma-4-31B Turbo `chutes/google/gemma-4-31B-turbo-TEE` | 128K | 64K | 0.12 / 0.37 |
-| Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1M | 64K | 1.85 / 9.5 |
+| Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1M | 64K | 2.3 / 12 |
 | Inkling-2-Mini `chutes/thinkingmachines/Inkling-2-Mini-TEE` | 256K | 64K | 0.06 / 0.24 |
-| GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1M | 64K | 1.25 / 3.95 |
+| GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1M | 64K | 1.35 / 4.25 |
 
 ### NEAR AI
 
@@ -376,7 +376,7 @@ Open-weight models over one attested API, <!-- catalog:uncensored-among -->four 
 
 An id without a provider prefix is a class: one model at two upstreams. The first one answers; if it fails before the reply starts, the second one answers instead. The `model` field of the reply names the upstream that answered. A class costs the higher of its two list prices. A key issued earlier works with the ids sold now; `GET /v1/models` lists them.
 
-Prices as of <!-- catalog:list-date -->2026-12-23<!-- /catalog:list-date -->.
+Prices as of <!-- catalog:list-date -->2026-12-25<!-- /catalog:list-date -->.
 
 [How the GPU attestation is checked](/trust.md)
 
@@ -454,7 +454,7 @@ Chutes · Attested inference
 
 Standard. Context 1M, max output 64K
 
-$1.85 input / $9.5 output per 1M tokens.
+$2.3 input / $12 output per 1M tokens.
 
 Chutes · Attested inference
 
@@ -474,7 +474,7 @@ Chutes · Attested inference
 
 Standard. Context 1M, max output 64K
 
-$1.25 input / $3.95 output per 1M tokens.
+$1.35 input / $4.25 output per 1M tokens.
 
 Chutes · Attested inference
 
@@ -484,7 +484,7 @@ Chutes · Attested inference
 
 Uncensored. Context 1M, max output 384K
 
-$0.35 input / $1.4 output per 1M tokens.
+$0.55 input / $1.4 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -524,7 +524,7 @@ Ordered upstream failover. See the route details.
 
 Uncensored. Context 256K, max output 64K
 
-$0.06 input / $1.5 output per 1M tokens.
+$0.1 input / $2 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -2033,7 +2033,7 @@ Chutes · Attested inference
 
 Uncensored. Context 1M, max output 384K
 
-$0.35 input / $1.4 output per 1M tokens.
+$0.55 input / $1.4 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -2043,7 +2043,7 @@ Ordered upstream failover. See the route details.
 
 Uncensored. Context 256K, max output 64K
 
-$0.06 input / $1.5 output per 1M tokens.
+$0.1 input / $2 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -2141,7 +2141,7 @@ The catalog identifies these routes by an upstream ID containing “abliterated�
 
 Uncensored. Context 1M, max output 384K
 
-$0.35 input / $1.4 output per 1M tokens.
+$0.55 input / $1.4 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -2151,7 +2151,7 @@ Ordered upstream failover. See the route details.
 
 Uncensored. Context 256K, max output 64K
 
-$0.06 input / $1.5 output per 1M tokens.
+$0.1 input / $2 output per 1M tokens.
 
 Ordered upstream failover. See the route details.
 
@@ -2289,7 +2289,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / Amazon-FMR/Ergo-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -2580,7 +2580,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / Qwen/Qwen4-35B-A3B-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -2870,7 +2870,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 131072 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / coder3101/gemma-4-31B-it-heretic-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -3160,7 +3160,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / dealignai/GLM-5.3-Flash-UNCENSORED-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -3307,7 +3307,7 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
-| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.25 | $3.95 | 1048576 | 65535 |
+| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 
@@ -3450,7 +3450,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / google/gemma-4-26B-A4B-it-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -3740,7 +3740,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 131072 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / google/gemma-4-31B-turbo-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -3973,7 +3973,7 @@ Kimi through a private API, without provisioning inference hardware. Estimate bo
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $1.85 · Output / 1M: $9.5 · Input ceiling: 1M · Output ceiling: 64K
+Input / 1M: $2.3 · Output / 1M: $12 · Input ceiling: 1M · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -4025,12 +4025,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/moonshotai/Kimi-K3-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $1.85 |
-| Output price / 1M tokens | $9.5 |
+| Input price / 1M tokens | $2.3 |
+| Output price / 1M tokens | $12 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65535 |
 | Route | Chutes / moonshotai/Kimi-K3-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -4057,9 +4057,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $1.85 / 1M tokens. Output: $9.5 / 1M tokens.
+Input: $2.3 / 1M tokens. Output: $12 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.004282 per request; 100 requests/day = $0.4282 daily and $12.846 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.005372 per request; 100 requests/day = $0.5372 daily and $16.116 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -4177,7 +4177,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Kimi-K3](/model-chutes-moonshotai-kimi-k3-tee.md) | $1.85 | $9.5 | 1048576 | 65535 |
+| [Kimi-K3](/model-chutes-moonshotai-kimi-k3-tee.md) | $2.3 | $12 | 1048576 | 65535 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
@@ -4321,7 +4321,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / thinkingmachines/Inkling-2-Mini-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -4554,7 +4554,7 @@ GLM 5.2 through a private Chutes route. Use an explicit model ID and compare the
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $1.25 · Output / 1M: $3.95 · Input ceiling: 1M · Output ceiling: 64K
+Input / 1M: $1.35 · Output / 1M: $4.25 · Input ceiling: 1M · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -4606,12 +4606,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/zai-org/GLM-5.2-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $1.25 |
-| Output price / 1M tokens | $3.95 |
+| Input price / 1M tokens | $1.35 |
+| Output price / 1M tokens | $4.25 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65535 |
 | Route | Chutes / zai-org/GLM-5.2-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -4636,9 +4636,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $1.25 / 1M tokens. Output: $3.95 / 1M tokens.
+Input: $1.35 / 1M tokens. Output: $4.25 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.002261 per request; 100 requests/day = $0.22612 daily and $6.7836 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.002438 per request; 100 requests/day = $0.2438 daily and $7.314 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -4756,7 +4756,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.25 | $3.95 | 1048576 | 65535 |
+| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
@@ -4843,7 +4843,7 @@ Uncensored DeepSeek with ordered upstream failover. One public model ID, prepaid
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.35 · Output / 1M: $1.4 · Input ceiling: 1M · Output ceiling: 384K
+Input / 1M: $0.55 · Output / 1M: $1.4 · Input ceiling: 1M · Output ceiling: 384K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -4895,12 +4895,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | deepseek-v4.1-flash-uncensored |
 | Model type | Uncensored |
-| Input price / 1M tokens | $0.35 |
+| Input price / 1M tokens | $0.55 |
 | Output price / 1M tokens | $1.4 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 393216 |
-| Route | NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE |
-| Price list date | 2026-12-23 |
+| Route | NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -4924,9 +4924,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.35 / 1M tokens. Output: $1.4 / 1M tokens.
+Input: $0.55 / 1M tokens. Output: $1.4 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000708 per request; 100 requests/day = $0.07084 daily and $2.1252 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000908 per request; 100 requests/day = $0.09084 daily and $2.7252 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -5044,7 +5044,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.35 | $1.4 | 1048576 | 393216 |
+| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.55 | $1.4 | 1048576 | 393216 |
 | [DeepSeek-V4.1-Flash](/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md) | $0.3 | $1.2 | 1048576 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
@@ -5188,7 +5188,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65536 |
 | Route | NEAR AI / deepseek-ai/DeepSeek-V4.1-Flash-1017 |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -5333,7 +5333,7 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [DeepSeek-V4.1-Flash](/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md) | $0.3 | $1.2 | 1048576 | 65536 |
-| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.35 | $1.4 | 1048576 | 393216 |
+| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.55 | $1.4 | 1048576 | 393216 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 
@@ -5476,7 +5476,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | NEAR AI / z-ai/glm-5.3-flash |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -5624,7 +5624,7 @@ USD per million tokens. Catalog limits, not measured performance.
 |---|---:|---:|---:|---:|
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
-| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.25 | $3.95 | 1048576 | 65535 |
+| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
@@ -5766,7 +5766,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | NEAR AI Qwen/Qwen3.8-27B, then Chutes Qwen/Qwen3.8-27B-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -5912,7 +5912,7 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.075 | $1.56 | 262144 | 65536 |
-| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.06 | $1.5 | 262144 | 65536 |
+| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.1 | $2 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 
@@ -5998,7 +5998,7 @@ Uncensored Qwen with ordered upstream failover. Compare the standard route, esti
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.06 · Output / 1M: $1.5 · Input ceiling: 256K · Output ceiling: 64K
+Input / 1M: $0.1 · Output / 1M: $2 · Input ceiling: 256K · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -6050,12 +6050,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | qwen3.8-27b-uncensored |
 | Model type | Uncensored |
-| Input price / 1M tokens | $0.06 |
-| Output price / 1M tokens | $1.5 |
+| Input price / 1M tokens | $0.1 |
+| Output price / 1M tokens | $2 |
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -6080,9 +6080,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.06 / 1M tokens. Output: $1.5 / 1M tokens.
+Input: $0.1 / 1M tokens. Output: $2 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000444 per request; 100 requests/day = $0.0444 daily and $1.332 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000612 per request; 100 requests/day = $0.0612 daily and $1.836 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -6200,7 +6200,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.06 | $1.5 | 262144 | 65536 |
+| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.1 | $2 | 262144 | 65536 |
 | [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.075 | $1.56 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |

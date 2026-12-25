@@ -6,7 +6,7 @@ GLM 5.2 through a private Chutes route. Use an explicit model ID and compare the
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $1.25 · Output / 1M: $3.95 · Input ceiling: 1M · Output ceiling: 64K
+Input / 1M: $1.35 · Output / 1M: $4.25 · Input ceiling: 1M · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/zai-org/GLM-5.2-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $1.25 |
-| Output price / 1M tokens | $3.95 |
+| Input price / 1M tokens | $1.35 |
+| Output price / 1M tokens | $4.25 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65535 |
 | Route | Chutes / zai-org/GLM-5.2-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -88,9 +88,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $1.25 / 1M tokens. Output: $3.95 / 1M tokens.
+Input: $1.35 / 1M tokens. Output: $4.25 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.002261 per request; 100 requests/day = $0.22612 daily and $6.7836 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.002438 per request; 100 requests/day = $0.2438 daily and $7.314 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -208,7 +208,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.25 | $3.95 | 1048576 | 65535 |
+| [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |

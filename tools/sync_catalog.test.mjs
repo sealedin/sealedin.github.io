@@ -176,7 +176,7 @@ test('the catalog shows names, limits, sizes, marks and counts, and a second run
   c.list_sources[1].as_of = '2027-02-03';
   sync(dir, c, { ...terms(), budget_usd: 15, min_followers: 25 });
   const read = (name) => readFileSync(join(dir, name), 'utf8');
-  assert.ok(read('models.md').includes('| Renamed Model `chutes/zai-org/GLM-5.2-TEE` | 1M | 64K | 1.25 / 3.95 |'));
+  assert.ok(read('models.md').includes('| Renamed Model `chutes/zai-org/GLM-5.2-TEE` | 1M | 64K | 1.35 / 4.25 |'));
   assert.ok(read('models.md').includes('| Gemma-4-31B Heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` (uncensored) |'));
   assert.ok(!read('models.md').includes('Uncensored `qwen3.8-27b-uncensored` (uncensored)'));
   assert.ok(read('models.html').includes('Context 256K, output up to 64K'));

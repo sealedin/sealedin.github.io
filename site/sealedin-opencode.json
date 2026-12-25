@@ -146,8 +146,8 @@
             "output": 65535
           },
           "cost": {
-            "input": 1.85,
-            "output": 9.5
+            "input": 2.3,
+            "output": 12
           },
           "reasoning": true,
           "tool_call": true,
@@ -188,8 +188,8 @@
             "output": 65535
           },
           "cost": {
-            "input": 1.25,
-            "output": 3.95
+            "input": 1.35,
+            "output": 4.25
           },
           "reasoning": true,
           "tool_call": true,
@@ -209,7 +209,7 @@
             "output": 393216
           },
           "cost": {
-            "input": 0.35,
+            "input": 0.55,
             "output": 1.4
           },
           "reasoning": true,
@@ -295,8 +295,8 @@
             "output": 65536
           },
           "cost": {
-            "input": 0.06,
-            "output": 1.5
+            "input": 0.1,
+            "output": 2
           },
           "reasoning": true,
           "tool_call": true,

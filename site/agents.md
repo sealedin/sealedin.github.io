@@ -93,13 +93,13 @@ Use a public class ID for ordered upstream failover before the reply starts. The
 
 USD per million tokens, input / output. These entries are synchronized from the public catalog.
 
-<!-- catalog:agents-models -->deepseek-v4.1-flash-uncensored                  0.35 / 1.4
-  class: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE
+<!-- catalog:agents-models -->deepseek-v4.1-flash-uncensored                  0.55 / 1.4
+  class: NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE
   context 1M, max output 384K
 qwen3.8-27b                                     0.075 / 1.56
   class: NEAR AI Qwen/Qwen3.8-27B, then Chutes Qwen/Qwen3.8-27B-TEE
   context 256K, max output 64K
-qwen3.8-27b-uncensored                          0.06 / 1.5
+qwen3.8-27b-uncensored                          0.1 / 2
   class: NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE
   context 256K, max output 64K
 chutes/Amazon-FMR/Ergo-TEE                      0.85 / 2.65
@@ -114,18 +114,18 @@ chutes/google/gemma-4-26B-A4B-it-TEE            0.04 / 0.146
   context 256K, max output 64K
 chutes/google/gemma-4-31B-turbo-TEE             0.12 / 0.37
   context 128K, max output 64K
-chutes/moonshotai/Kimi-K3-TEE                   1.85 / 9.5
+chutes/moonshotai/Kimi-K3-TEE                   2.3 / 12
   context 1M, max output 64K
 chutes/thinkingmachines/Inkling-2-Mini-TEE      0.06 / 0.24
   context 256K, max output 64K
-chutes/zai-org/GLM-5.2-TEE                      1.25 / 3.95
+chutes/zai-org/GLM-5.2-TEE                      1.35 / 4.25
   context 1M, max output 64K
 nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017     0.3 / 1.2
   context 1M, max output 64K
 nearai/z-ai/glm-5.3-flash                       0.08 / 0.5
   context 1M, max output 128K<!-- /catalog:agents-models -->
 
-Prices as of <!-- catalog:list-date -->2026-12-23<!-- /catalog:list-date -->.
+Prices as of <!-- catalog:list-date -->2026-12-25<!-- /catalog:list-date -->.
 
 Model pages: https://sealedin.ai/models.md
 Uncensored API: https://sealedin.ai/uncensored-ai-api.md

@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 131072 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / coder3101/gemma-4-31B-it-heretic-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 

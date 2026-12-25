@@ -6,7 +6,7 @@ Kimi through a private API, without provisioning inference hardware. Estimate bo
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $1.85 · Output / 1M: $9.5 · Input ceiling: 1M · Output ceiling: 64K
+Input / 1M: $2.3 · Output / 1M: $12 · Input ceiling: 1M · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/moonshotai/Kimi-K3-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $1.85 |
-| Output price / 1M tokens | $9.5 |
+| Input price / 1M tokens | $2.3 |
+| Output price / 1M tokens | $12 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 65535 |
 | Route | Chutes / moonshotai/Kimi-K3-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -90,9 +90,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $1.85 / 1M tokens. Output: $9.5 / 1M tokens.
+Input: $2.3 / 1M tokens. Output: $12 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.004282 per request; 100 requests/day = $0.4282 daily and $12.846 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.005372 per request; 100 requests/day = $0.5372 daily and $16.116 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -210,7 +210,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Kimi-K3](/model-chutes-moonshotai-kimi-k3-tee.md) | $1.85 | $9.5 | 1048576 | 65535 |
+| [Kimi-K3](/model-chutes-moonshotai-kimi-k3-tee.md) | $2.3 | $12 | 1048576 | 65535 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |

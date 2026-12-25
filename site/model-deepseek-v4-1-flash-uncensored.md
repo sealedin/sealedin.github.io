@@ -6,7 +6,7 @@ Uncensored DeepSeek with ordered upstream failover. One public model ID, prepaid
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.35 · Output / 1M: $1.4 · Input ceiling: 1M · Output ceiling: 384K
+Input / 1M: $0.55 · Output / 1M: $1.4 · Input ceiling: 1M · Output ceiling: 384K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | deepseek-v4.1-flash-uncensored |
 | Model type | Uncensored |
-| Input price / 1M tokens | $0.35 |
+| Input price / 1M tokens | $0.55 |
 | Output price / 1M tokens | $1.4 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 393216 |
-| Route | NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE |
-| Price list date | 2026-12-23 |
+| Route | NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -87,9 +87,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.35 / 1M tokens. Output: $1.4 / 1M tokens.
+Input: $0.55 / 1M tokens. Output: $1.4 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000708 per request; 100 requests/day = $0.07084 daily and $2.1252 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000908 per request; 100 requests/day = $0.09084 daily and $2.7252 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -207,7 +207,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.35 | $1.4 | 1048576 | 393216 |
+| [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.55 | $1.4 | 1048576 | 393216 |
 | [DeepSeek-V4.1-Flash](/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md) | $0.3 | $1.2 | 1048576 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |

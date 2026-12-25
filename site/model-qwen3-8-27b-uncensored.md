@@ -6,7 +6,7 @@ Uncensored Qwen with ordered upstream failover. Compare the standard route, esti
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.06 · Output / 1M: $1.5 · Input ceiling: 256K · Output ceiling: 64K
+Input / 1M: $0.1 · Output / 1M: $2 · Input ceiling: 256K · Output ceiling: 64K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | qwen3.8-27b-uncensored |
 | Model type | Uncensored |
-| Input price / 1M tokens | $0.06 |
-| Output price / 1M tokens | $1.5 |
+| Input price / 1M tokens | $0.1 |
+| Output price / 1M tokens | $2 |
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | NEAR AI Qwen/Qwen3.8-27B-abliterated, then Chutes orcarouter/Qwen3.8-27B-Uncensored-TEE |
-| Price list date | 2026-12-23 |
+| Price list date | 2026-12-25 |
 
 <!-- /catalog:model-details -->
 
@@ -88,9 +88,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.06 / 1M tokens. Output: $1.5 / 1M tokens.
+Input: $0.1 / 1M tokens. Output: $2 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000444 per request; 100 requests/day = $0.0444 daily and $1.332 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.000612 per request; 100 requests/day = $0.0612 daily and $1.836 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -208,7 +208,7 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.06 | $1.5 | 262144 | 65536 |
+| [Qwen3.8-27B Uncensored](/model-qwen3-8-27b-uncensored.md) | $0.1 | $2 | 262144 | 65536 |
 | [Qwen3.8-27B](/model-qwen3-8-27b.md) | $0.075 | $1.56 | 262144 | 65536 |
 | [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
 | [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |

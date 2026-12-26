@@ -22,7 +22,7 @@
   var DISPLAY = /^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,63}$/;
   var LINK = /^https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9._~\/-]*)?$/;
   var LIMITS = ['default_requests_per_minute', 'parallel_requests', 'request_body_bytes', 'call_timeout_seconds',
-    'key_recover_window_seconds', 'upstream_reattest_seconds'];
+    'key_recover_window_seconds'];
   var MONO = "'IBM Plex Mono', monospace";
 
   // count tells a whole positive number of a size a page can show.
@@ -382,7 +382,6 @@
     'limit-body-mib': text(limit('request_body_bytes', mebibytes)),
     'limit-call-minutes': text(limit('call_timeout_seconds', minutes)),
     'limit-recover-minutes': text(limit('key_recover_window_seconds', minutes)),
-    'limit-reattest-minutes': text(limit('upstream_reattest_seconds', minutes)),
     'bonus-usd': bonus('budget_usd'),
     'bonus-keys': bonus('max_keys'),
     'bonus-age-days': bonus('min_account_age_days'),

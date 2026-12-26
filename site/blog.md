@@ -6,11 +6,11 @@ Practical guides to model routing, uncensored LLM APIs and private inference. Bu
 
 ## Release notes
 
-### [Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback](/blog-gateway-december-2026)
+### [Gateway v0.1.7–v0.1.12: clearer metrics and more reliable requests](/blog-gateway-december-2026)
 
 26 December 2026
 
-December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices.
+December Gateway updates: fewer failed Chutes requests, public metrics, updated routing and DeepSeek fallback, with pricing and attestation changes explained.
 
 ### [Gateway v0.1.6: two attested upstreams, one model ID](/blog-gateway-v0-1-6)
 

@@ -937,11 +937,11 @@ Practical guides to model routing, uncensored LLM APIs and private inference. Bu
 
 ## Release notes
 
-### [Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback](/blog-gateway-december-2026)
+### [Gateway v0.1.7–v0.1.12: clearer metrics and more reliable requests](/blog-gateway-december-2026)
 
 26 December 2026
 
-December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices.
+December Gateway updates: fewer failed Chutes requests, public metrics, updated routing and DeepSeek fallback, with pricing and attestation changes explained.
 
 ### [Gateway v0.1.6: two attested upstreams, one model ID](/blog-gateway-v0-1-6)
 
@@ -993,15 +993,43 @@ Start with the model catalog and API reference. SealedIn is in beta; check curre
 
 > Beta. Some things may not work as described yet.
 
-# Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback
+# Gateway v0.1.7–v0.1.12: clearer metrics and more reliable requests
 
 26 December 2026 · Release notes
 
-December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices.
+December Gateway updates: fewer failed Chutes requests, public metrics, updated routing and DeepSeek fallback, with pricing and attestation changes explained.
 
-Since [Gateway v0.1.6](/blog-gateway-v0-1-6) introduced a second upstream, five releases have made the route easier to inspect and changed how model classes are served. This roundup covers v0.1.7 through v0.1.11, published on 15–25 December 2026. The behavior described below is the state at v0.1.11.
+Since [Gateway v0.1.6](/blog-gateway-v0-1-6) introduced a second upstream, six releases have made the route easier to inspect and changed how model classes are served. This roundup covers v0.1.7 through v0.1.12, published on 15–26 December 2026. The behavior described below is the state at v0.1.12.
 
-The main changes for API users: more service information in the signed catalog, a public performance endpoint, NEAR AI first in every model class, and two upstream members again for DeepSeek V4.1 Flash Uncensored. Several prices also increased.
+The main changes for API users: more service information in the signed catalog, a public performance endpoint, NEAR AI first in every model class, and two upstream members again for DeepSeek V4.1 Flash Uncensored. Several prices increased in v0.1.9 and v0.1.11. The latest release, v0.1.12, focuses on reliability and changes no models, prices or keys.
+
+## Latest: v0.1.12 reduces failed requests on Chutes
+
+[SealedIn v0.1.12](https://github.com/sealedin/gateway/releases/tag/v0.1.12), released on 26 December, addresses two gateway-side causes of failed Chutes requests between 24 and 26 December. Chutes rate-limited reads of attestation evidence, and each refused read failed the client request even when recently verified instances were available. Newer instances also used a new field name for signed GPU evidence, which the gateway did not recognize.
+
+The API stays the same: the same models, prices and keys. The changes are in how the gateway checks and reuses upstream instances:
+
+- **Attest each upstream key once.** Evidence binds an instance's encryption key to its measured enclave. A restarted instance presents a new key, which must be attested before use. A verified key remains usable while the instance lists it and the egress keeps running; the gateway no longer re-attests it on a timer.
+- **Keep serving through verified instances when evidence reads are refused.** A refused evidence read no longer fails requests while verified instances remain listed. The gateway retries the read after a minute or the delay specified by the upstream, capped at ten minutes.
+- **Avoid repeatedly checking rejected instances.** An instance that fails verification is left alone for 30 minutes, unless the check itself could not be completed.
+- **Accept both signed GPU evidence field names.** At least one signed copy must be present, and every signed copy must match the evidence being verified.
+- **Apply key-based attestation to NEAR AI too.** A model key is attested once. If NEAR AI refuses a request, the model is attested again, no earlier than one minute after the previous check.
+
+For `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE`, the expected effect is far fewer 503 responses and a first token in seconds rather than around half a minute. This is the intended improvement, not a latency guarantee or a new benchmark result.
+
+**Still open at release time:** `chutes/coder3101/gemma-4-31B-it-heretic-TEE`. Its only instance uses a new Chutes guest image that is not yet in the measured policy, so the gateway continues to refuse it while that image is reviewed. This release should not be read as restoring every Chutes model.
+
+### What changes for verification
+
+The catalog signature tag remains `sealedin-catalog-v3`, but `limits.upstream_reattest_seconds` has been removed from `/v1/catalog`: there is no periodic interval anymore. Clients that read this field should stop requiring it. This supersedes earlier descriptions of periodic upstream re-attestation.
+
+The v0.1.12 compose hash in RTMR3, available in the event log returned by `/v1/quote`, is:
+
+```text
+9699f7a4d30fe7dc34a80ab409643fb3959499da14210ee7dc1f09e3e519a111
+```
+
+The new rule has explicit verification limits. A TCB status revoked after a key was attested is not noticed for that key until the instance or egress restarts. At NEAR AI, one key serves the model's enclaves, released by the pinned key service to the pinned application; an enclave joining after the model was attested is not checked until the egress restarts or a request is refused. The loaded container image and model weights remain outside what these checks prove.
 
 ## The signed catalog carries more of the service
 
@@ -1055,7 +1083,7 @@ The trust boundary remains: the egress does not verify the provenance of the con
 
 ## Price changes across these releases
 
-The table below records the changes in v0.1.9 and v0.1.11. Amounts are USD per million tokens, shown as input / output. These are historical release prices; check the [signed catalog](https://api.sealedin.ai/v1/catalog) for the price charged when you integrate.
+The table below records the changes in v0.1.9 and v0.1.11. Amounts are USD per million tokens, shown as input / output. v0.1.12 leaves these prices unchanged. These are historical release prices; check the [signed catalog](https://api.sealedin.ai/v1/catalog) for the price charged when you integrate.
 
 | Model ID | Before | At v0.1.11 | Changed in |
 | --- | --- | --- | --- |
@@ -1072,13 +1100,13 @@ Markup remains zero. A class uses the highest member list price for each token d
 
 ## What to review in your integration
 
-Read the current catalog, move parsers to `list_sources`, and account for the `sealedin-catalog-v3` signature tag. Check your budget against the revised prices and record the response's model ID when evaluating class behavior.
+Read the current catalog, move parsers to `list_sources`, and account for the `sealedin-catalog-v3` signature tag, and stop requiring `limits.upstream_reattest_seconds`. Check your budget against the revised prices and record the response's model ID when evaluating class behavior.
 
-Use `/v1/performance` to inform testing, while allowing for missing values and counter resets. If you pin gateway measurements, review the compose hash and image digests in the release you intend to trust. MRTD and RTMR0–2 are unchanged across these releases, but the compose hash in RTMR3 changes with each release.
+Use `/v1/performance` to inform testing, while allowing for missing values and counter resets. If you pin gateway measurements, review the compose hash and image digests in the release you intend to trust. For v0.1.7–v0.1.11, the release notes report unchanged MRTD and RTMR0–2. v0.1.12 rebuilds the images and publishes the new compose hash above; use the full release notes when updating pinned values.
 
 For developers reusing the gateway, v0.1.8 also moved the router packages from `internal/` to importable `router/` packages. Payment code remains internal; the move itself did not change client routes, prices or limits.
 
-Full notes and pinned image digests: [v0.1.7](https://github.com/sealedin/gateway/releases/tag/v0.1.7), [v0.1.8](https://github.com/sealedin/gateway/releases/tag/v0.1.8), [v0.1.9](https://github.com/sealedin/gateway/releases/tag/v0.1.9), [v0.1.10](https://github.com/sealedin/gateway/releases/tag/v0.1.10), [v0.1.11](https://github.com/sealedin/gateway/releases/tag/v0.1.11).
+Full notes and pinned image digests: [v0.1.7](https://github.com/sealedin/gateway/releases/tag/v0.1.7), [v0.1.8](https://github.com/sealedin/gateway/releases/tag/v0.1.8), [v0.1.9](https://github.com/sealedin/gateway/releases/tag/v0.1.9), [v0.1.10](https://github.com/sealedin/gateway/releases/tag/v0.1.10), [v0.1.11](https://github.com/sealedin/gateway/releases/tag/v0.1.11), [v0.1.12](https://github.com/sealedin/gateway/releases/tag/v0.1.12).
 
 ---
 

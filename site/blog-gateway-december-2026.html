@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="default-src 'self'; script-src 'self' 'sha256-Zh+IEXbyJfJ3vLj0fmfLH0Xs+ULX3Z/4B8aMweYSy5w=' https://static.ads-twitter.com https://t.co https://analytics.twitter.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; img-src 'self' https://ad.doubleclick.net https://www.google.ru https://t.co https://analytics.twitter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://t.co https://analytics.twitter.com https://td.doubleclick.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.sealedin.ai https://analytics.google.com https://ad.doubleclick.net https://t.co https://analytics.twitter.com https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://pagead2.googlesyndication.com" http-equiv="Content-Security-Policy"/>
+<title>Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback | SealedIn</title>
+<meta content="December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices." name="description"/>
+<link href="https://sealedin.ai/blog-gateway-december-2026" rel="canonical"/><link href="/blog-gateway-december-2026.md" rel="alternate" type="text/markdown"/>
+<meta content="Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback" property="og:title"/><meta content="December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices." property="og:description"/><meta content="https://sealedin.ai/blog-gateway-december-2026" property="og:url"/><meta content="article" property="og:type"/><meta content="SealedIn" property="og:site_name"/><meta content="https://sealedin.ai/assets/blog/blog-api-router-cover-v3.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/><meta content="@sealedinai" name="twitter:site"/><meta content="https://sealedin.ai/assets/blog/blog-api-router-cover-v3.webp" name="twitter:image"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/assets/fonts.css" rel="stylesheet"/><link href="/assets/blog-base.css" rel="stylesheet"/>
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rjb1j');
+</script>
+<!-- End X conversion tracking base code -->
+<!-- Google Analytics 4 -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JYHPCD3WW9"></script>
+<script src="/assets/ga.js"></script>
+<meta content="1200" property="og:image:width"/><meta content="675" property="og:image:height"/><meta content="SealedIn API routing illustration." property="og:image:alt"/><meta content="2026-12-26" property="article:published_time"/><meta content="2026-12-26" property="article:modified_time"/><link href="/assets/blog.css" rel="stylesheet"/><script defer="" src="/assets/blog.js"></script><link href="/assets/blog-visuals.css" rel="stylesheet"/><link href="/assets/blog-editorial.css" rel="stylesheet"/><link href="/assets/gateway-release.css" rel="stylesheet"/></head><body data-blog-design="blog-design-v2"><p class="beta">Beta. Some things may not work as described yet.</p><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="/">SealedIn</a><nav aria-label="Main"><a href="/models">Models</a><a aria-current="true" href="/blog">Blog</a><a href="/trust">Trust</a><a href="/docs">API</a><a class="button" href="/#buy">Get a key</a></nav></header><main id="main"><article itemscope itemtype="https://schema.org/BlogPosting">
+<meta itemprop="mainEntityOfPage" content="https://sealedin.ai/blog-gateway-december-2026"><meta itemprop="image" content="https://sealedin.ai/assets/blog/blog-api-router-cover-v3.webp"><meta itemprop="dateModified" content="2026-12-26">
+<header class="hero"><div class="wrap release-heading"><p class="breadcrumb"><a href="/blog">Blog</a> / Release notes</p><h1 itemprop="headline">Gateway v0.1.7–v0.1.11: clearer metrics, updated routing and DeepSeek fallback</h1><p class="lede" itemprop="description">December Gateway updates: a richer signed catalog, public performance metrics, NEAR AI-first routing, restored DeepSeek fallback and revised prices.</p><div class="article-meta"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">SealedIn</span></span><time datetime="2026-12-26" itemprop="datePublished">26 DEC 2026</time><span>7 MIN READ</span><a href="/blog-gateway-december-2026.md">Markdown ↗</a></div><figure class="release-cover"><img src="/assets/blog/blog-api-router-cover-v3.webp" alt="SealedIn API routing illustration." width="1200" height="675" fetchpriority="high"></figure></div></header>
+<div class="wrap article-layout"><nav class="toc" aria-label="On this page"><p>In this roundup</p><ol></ol></nav><div class="article-body" itemprop="articleBody"><p>Since <a href="/blog-gateway-v0-1-6">Gateway v0.1.6</a> introduced a second upstream, five releases have made the route easier to inspect and changed how model classes are served. This roundup covers v0.1.7 through v0.1.11, published on 15–25 December 2026. The behavior described below is the state at v0.1.11.</p>
+<p>The main changes for API users: more service information in the signed catalog, a public performance endpoint, NEAR AI first in every model class, and two upstream members again for DeepSeek V4.1 Flash Uncensored. Several prices also increased.</p>
+<h2 id="the-signed-catalog-carries-more-of-the-service">The signed catalog carries more of the service</h2>
+<p><a href="https://github.com/sealedin/gateway/releases/tag/v0.1.7">v0.1.7</a> added model names, uncensored flags, input and output token limits, and service-wide limits to <code>/v1/catalog</code>. Clients can read purchase, request and timeout limits from the same signed source as the model catalog.</p>
+<p>The new <code>list_sources</code> field records a URL and date for each upstream price list. It replaces <code>list_as_of</code> and <code>list_source</code>, so integrations that read those older fields need updating. The catalog signature tag is now <code>sealedin-catalog-v3</code>; later fields can arrive under that tag, so consumers should tolerate unknown fields.</p>
+<p>Eligible older keys are brought forward to the current model catalog when the gateway starts. This applies to keys whose model lists contain SealedIn&#39;s current or retired IDs; it does not reset their budgets, rate limits or blocked status.</p>
+<p>The release also made <code>docs/openapi.json</code> in the gateway repository the source of the API description and allowed pages on <code>sealedin.ai</code> to read <code>/v1/quote</code> and <code>/v1/tls</code> in the browser. Reading evidence is only the first step of verification.</p>
+<h2 id="performance-figures-are-now-public">Performance figures are now public</h2>
+<p><a href="https://github.com/sealedin/gateway/releases/tag/v0.1.8">v0.1.8</a> added aggregated upstream call statistics for the operator. <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.10">v0.1.10</a> exposed a smaller public view through <code>GET /v1/performance</code>, with no API key required:</p>
+<pre><code class="language-sh">curl --fail-with-body https://api.sealedin.ai/v1/performance
+</code></pre>
+<p>For each catalog model and answering upstream, the endpoint reports success rate, p50 and p95 first-byte latency, and output tokens per second. It includes the current UTC day and the seven UTC days ending with it. Class results are also split by the member on which a call ended.</p>
+<p>Read these figures with their measurement boundaries:</p>
+<ul>
+<li>Success rate excludes request faults with status 400, 413 or 422 and clients that disconnected.</li>
+<li>First-token latency is measured to the first byte of the reply, which can precede actual text. It includes attestation and earlier class members tried, but excludes time spent in the gateway before the request reaches the egress.</li>
+<li>Output speed excludes the wait for the first byte. Latency percentiles are estimates from fixed buckets.</li>
+<li>A figure is <code>null</code> below the 20-call minimum. Counters live in memory and reset on restart; <code>since</code> tells you when collection began.</li>
+<li>Responses are cached for one minute and are not signed by the enclave key. The endpoint uses the gateway certificate endorsed by <code>/v1/tls</code>; it returns 503 if the egress does not answer.</li>
+</ul>
+<p>No request or key details, call counts, statuses or failure reasons are published through this endpoint. These are service observations with stated limits, not a promise about the next request.</p>
+<h2 id="near-ai-goes-first-and-unavailable-members-are-skipped">NEAR AI goes first, and unavailable members are skipped</h2>
+<p><a href="https://github.com/sealedin/gateway/releases/tag/v0.1.9">v0.1.9</a> changed the class routing rule: NEAR AI is tried first and Chutes is the fallback, regardless of list price. Only <code>qwen3.8-27b</code> changed order; the two uncensored classes already used NEAR AI first. This supersedes the cheaper-first rule described in our v0.1.6 post.</p>
+<p>Before serving a class, the egress checks the upstream model list. A member that has disappeared or is no longer listed as TEE-served is skipped. The preceding available member is then treated as the last one, without the five-second handoff deadline. If the list cannot be read within two seconds, the existing behavior is retained. If all members are unlisted, the last member is still asked so the upstream returns its own error.</p>
+<p>The response&#39;s <code>model</code> field continues to identify the member that answered. Class pricing still uses the higher member price, separately for input and output. Once a reply has started, the gateway does not retry it on another provider.</p>
+<h2 id="deepseek-has-two-members-again-with-amd-sev-snp-support">DeepSeek has two members again, with AMD SEV-SNP support</h2>
+<p>The old Chutes member of <code>deepseek-v4.1-flash-uncensored</code> had disappeared from its upstream list. During v0.1.9 and v0.1.10, the class could answer only through NEAR AI, despite the stale member still appearing in the signed catalog.</p>
+<p><a href="https://github.com/sealedin/gateway/releases/tag/v0.1.11">v0.1.11</a> moves both members to the 1214 snapshots, restoring the class to two members: NEAR AI first, Chutes second. Applications keep the same class ID.</p>
+<p>NEAR AI serves the new snapshot from AMD SEV-SNP enclaves. The gateway now supports these reports and admits enclaves only when their launch measurement and compose hash match the measured policy. A request to this class can therefore run in an AMD SEV-SNP enclave rather than an Intel TDX one.</p>
+<p>The accepted SEV-SNP values were captured on 23 December. If NEAR AI redeploys with different values, the class will use Chutes alone until a release updates the policy.</p>
+<p>The trust boundary remains: the egress does not verify the provenance of the container image NEAR AI deploys inside its enclave. Confidentiality on that upstream still depends on NEAR AI&#39;s control of deployments. Attestation also does not prove which model weights produced an answer. See the <a href="/trust">trust model</a> before deciding whether this route fits your workload.</p>
+<h2 id="price-changes-across-these-releases">Price changes across these releases</h2>
+<p>The table below records the changes in v0.1.9 and v0.1.11. Amounts are USD per million tokens, shown as input / output. These are historical release prices; check the <a href="https://api.sealedin.ai/v1/catalog">signed catalog</a> for the price charged when you integrate.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Model ID</th>
+<th scope="col">Before</th>
+<th scope="col">At v0.1.11</th>
+<th scope="col">Changed in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>chutes/Qwen/Qwen4-35B-A3B-TEE</code></td>
+<td>0.029 / 0.175</td>
+<td>0.036 / 0.22</td>
+<td>v0.1.9</td>
+</tr>
+<tr>
+<td><code>chutes/google/gemma-4-26B-A4B-it-TEE</code></td>
+<td>0.032 / 0.117</td>
+<td>0.04 / 0.146</td>
+<td>v0.1.9</td>
+</tr>
+<tr>
+<td><code>chutes/thinkingmachines/Inkling-2-Mini-TEE</code></td>
+<td>0.0241 / 0.0965</td>
+<td>0.06 / 0.24</td>
+<td>v0.1.9</td>
+</tr>
+<tr>
+<td><code>qwen3.8-27b</code></td>
+<td>0.06 / 1.35</td>
+<td>0.075 / 1.56</td>
+<td>v0.1.9</td>
+</tr>
+<tr>
+<td><code>chutes/zai-org/GLM-5.2-TEE</code></td>
+<td>1.25 / 3.95</td>
+<td>1.35 / 4.25</td>
+<td>v0.1.11</td>
+</tr>
+<tr>
+<td><code>chutes/moonshotai/Kimi-K3-TEE</code></td>
+<td>1.85 / 9.50</td>
+<td>2.30 / 12.00</td>
+<td>v0.1.11</td>
+</tr>
+<tr>
+<td><code>qwen3.8-27b-uncensored</code></td>
+<td>0.06 / 1.50</td>
+<td>0.10 / 2.00</td>
+<td>v0.1.11</td>
+</tr>
+<tr>
+<td><code>deepseek-v4.1-flash-uncensored</code></td>
+<td>0.35 / 1.40</td>
+<td>0.55 / 1.40</td>
+<td>v0.1.11</td>
+</tr>
+</tbody></table></div>
+<p>Markup remains zero. A class uses the highest member list price for each token direction, even if the cheaper member answers. Prices change with releases; between an upstream price change and the next release, the catalog price remains the price charged.</p>
+<h2 id="what-to-review-in-your-integration">What to review in your integration</h2>
+<p>Read the current catalog, move parsers to <code>list_sources</code>, and account for the <code>sealedin-catalog-v3</code> signature tag. Check your budget against the revised prices and record the response&#39;s model ID when evaluating class behavior.</p>
+<p>Use <code>/v1/performance</code> to inform testing, while allowing for missing values and counter resets. If you pin gateway measurements, review the compose hash and image digests in the release you intend to trust. MRTD and RTMR0–2 are unchanged across these releases, but the compose hash in RTMR3 changes with each release.</p>
+<p>For developers reusing the gateway, v0.1.8 also moved the router packages from <code>internal/</code> to importable <code>router/</code> packages. Payment code remains internal; the move itself did not change client routes, prices or limits.</p>
+<p>Full notes and pinned image digests: <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.7">v0.1.7</a>, <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.8">v0.1.8</a>, <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.9">v0.1.9</a>, <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.10">v0.1.10</a>, <a href="https://github.com/sealedin/gateway/releases/tag/v0.1.11">v0.1.11</a>.</p>
+<p class="related-links"><a href="/models">Browse models</a> · <a href="/docs">API reference</a> · <a href="/blog">All field notes</a></p></div></div></article></main><footer class="footer"><div class="wrap"><nav aria-label="Footer"><a href="/blog">Blog</a><a href="/models">Models</a><a href="/docs">API reference</a><a href="/trust">Trust</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/sealedin">GitHub</a></nav></div></footer><div aria-hidden="true" class="seal"></div></body></html>

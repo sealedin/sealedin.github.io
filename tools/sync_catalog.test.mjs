@@ -6,7 +6,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'n
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fill, sync } from './sync_catalog.mjs';
+import { fill, sync, TWINS } from './sync_catalog.mjs';
 import { described } from './sync_openapi.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,7 +39,15 @@ test('a changed catalog reaches pages, twins and llms-full.txt, and a second run
   for (const name of ['agents.html', 'agents.md', 'claude-code.html', 'claude-code.md', 'index.html', 'index.md', 'llms-full.txt', 'models.html', 'models.md', 'sitemap.xml', 'llms.txt']) assert.ok(changed.includes(name), name);
   assert.ok(changed.includes('model-chutes-moonshotai-kimi-k3-tee.html')); // retired generated page is removed
   for (const name of ['models.html', 'models.md', 'agents.html', 'agents.md', 'index.html', 'index.md', 'llms-full.txt']) {
-    const text = readFileSync(join(dir, name), 'utf8');
+    let text = readFileSync(join(dir, name), 'utf8');
+    // Historical posts retain the model IDs and prices documented at release time.
+    if (name === 'llms-full.txt') {
+      for (const slug of TWINS.filter((slug) => slug.startsWith('blog-'))) {
+        const post = readFileSync(join(here, '../site', slug + '.md'), 'utf8').trim();
+        assert.ok(text.includes(post), `${slug} historical content changed`);
+        text = text.replace(post, '');
+      }
+    }
     assert.ok(!text.includes('Kimi-K3'), `${name} still lists the removed model`);
     assert.ok(text.includes('7.77'), `${name} lacks the new price`);
   }

@@ -18,12 +18,12 @@ Open-weight models over one attested API, <!-- catalog:uncensored-among -->four 
 
 | Model | Context | Max output | Price |
 |---|---:|---:|---:|
-| Ergo `chutes/Amazon-FMR/Ergo-TEE` | 1M | 128K | 0.85 / 2.65 |
-| Qwen4-35B `chutes/Qwen/Qwen4-35B-A3B-TEE` | 1M | 64K | 0.036 / 0.22 |
+| Ergo `chutes/Amazon-FMR/Ergo-TEE` | 1M | 128K | 1.6 / 5.05 |
+| Qwen4-35B `chutes/Qwen/Qwen4-35B-A3B-TEE` | 1M | 64K | 0.06 / 0.37 |
 | Gemma-4-31B Heretic `chutes/coder3101/gemma-4-31B-it-heretic-TEE` (uncensored) | 128K | 64K | 0.4 / 1.2 |
-| GLM-5.3-Flash Uncensored `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 1M | 128K | 0.165 / 0.55 |
+| GLM-5.3-Flash Uncensored `chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE` | 1M | 128K | 0.7 / 2.4 |
 | Gemma-4-26B `chutes/google/gemma-4-26B-A4B-it-TEE` | 256K | 64K | 0.04 / 0.146 |
-| Gemma-4-31B Turbo `chutes/google/gemma-4-31B-turbo-TEE` | 128K | 64K | 0.12 / 0.37 |
+| Gemma-4-31B Turbo `chutes/google/gemma-4-31B-turbo-TEE` | 128K | 64K | 0.095 / 0.29 |
 | Kimi-K3 `chutes/moonshotai/Kimi-K3-TEE` | 1M | 64K | 2.3 / 12 |
 | Inkling-2-Mini `chutes/thinkingmachines/Inkling-2-Mini-TEE` | 256K | 64K | 0.06 / 0.24 |
 | GLM-5.2 `chutes/zai-org/GLM-5.2-TEE` | 1M | 64K | 1.35 / 4.25 |
@@ -39,7 +39,7 @@ Open-weight models over one attested API, <!-- catalog:uncensored-among -->four 
 
 An id without a provider prefix is a class: one model at two upstreams. The first one answers; if it fails before the reply starts, the second one answers instead. The `model` field of the reply names the upstream that answered. A class costs the higher of its two list prices. A key issued earlier works with the ids sold now; `GET /v1/models` lists them.
 
-Prices as of <!-- catalog:list-date -->2026-12-25<!-- /catalog:list-date -->.
+Prices as of <!-- catalog:list-date -->2026-12-29<!-- /catalog:list-date -->.
 
 [How the GPU attestation is checked](/trust.md)
 
@@ -57,7 +57,7 @@ Exact model IDs, prices, limits and setup examples. [Uncensored AI API](/uncenso
 
 Standard. Context 1M, max output 128K
 
-$0.85 input / $2.65 output per 1M tokens.
+$1.6 input / $5.05 output per 1M tokens.
 
 Chutes · Attested inference
 
@@ -67,7 +67,7 @@ Chutes · Attested inference
 
 Standard. Context 1M, max output 64K
 
-$0.036 input / $0.22 output per 1M tokens.
+$0.06 input / $0.37 output per 1M tokens.
 
 Chutes · Attested inference
 
@@ -87,7 +87,7 @@ Chutes · Attested inference
 
 Uncensored. Context 1M, max output 128K
 
-$0.165 input / $0.55 output per 1M tokens.
+$0.7 input / $2.4 output per 1M tokens.
 
 Chutes · Attested inference
 
@@ -107,7 +107,7 @@ Chutes · Attested inference
 
 Standard. Context 128K, max output 64K
 
-$0.12 input / $0.37 output per 1M tokens.
+$0.095 input / $0.29 output per 1M tokens.
 
 Chutes · Attested inference
 

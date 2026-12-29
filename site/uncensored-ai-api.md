@@ -33,7 +33,7 @@ Chutes · Attested inference
 
 Uncensored. Context 1M, max output 128K
 
-$0.165 input / $0.55 output per 1M tokens.
+$0.7 input / $2.4 output per 1M tokens.
 
 Chutes · Attested inference
 

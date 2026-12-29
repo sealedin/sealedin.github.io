@@ -12,18 +12,18 @@
     {
       "name": "chutes/Amazon-FMR/Ergo-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 8.5e-7,
-      "output_token_cost": 0.00000265,
-      "cache_read_token_cost": 8.5e-7,
-      "cache_write_token_cost": 8.5e-7
+      "input_token_cost": 0.0000016000000000000001,
+      "output_token_cost": 0.00000505,
+      "cache_read_token_cost": 0.0000016000000000000001,
+      "cache_write_token_cost": 0.0000016000000000000001
     },
     {
       "name": "chutes/Qwen/Qwen4-35B-A3B-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 3.6e-8,
-      "output_token_cost": 2.2e-7,
-      "cache_read_token_cost": 3.6e-8,
-      "cache_write_token_cost": 3.6e-8
+      "input_token_cost": 6e-8,
+      "output_token_cost": 3.7e-7,
+      "cache_read_token_cost": 6e-8,
+      "cache_write_token_cost": 6e-8
     },
     {
       "name": "chutes/coder3101/gemma-4-31B-it-heretic-TEE",
@@ -36,10 +36,10 @@
     {
       "name": "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
       "context_limit": 1048576,
-      "input_token_cost": 1.65e-7,
-      "output_token_cost": 5.5e-7,
-      "cache_read_token_cost": 1.65e-7,
-      "cache_write_token_cost": 1.65e-7
+      "input_token_cost": 7e-7,
+      "output_token_cost": 0.0000024,
+      "cache_read_token_cost": 7e-7,
+      "cache_write_token_cost": 7e-7
     },
     {
       "name": "chutes/google/gemma-4-26B-A4B-it-TEE",
@@ -52,10 +52,10 @@
     {
       "name": "chutes/google/gemma-4-31B-turbo-TEE",
       "context_limit": 131072,
-      "input_token_cost": 1.2e-7,
-      "output_token_cost": 3.7e-7,
-      "cache_read_token_cost": 1.2e-7,
-      "cache_write_token_cost": 1.2e-7
+      "input_token_cost": 9.5e-8,
+      "output_token_cost": 2.9e-7,
+      "cache_read_token_cost": 9.5e-8,
+      "cache_write_token_cost": 9.5e-8
     },
     {
       "name": "chutes/moonshotai/Kimi-K3-TEE",

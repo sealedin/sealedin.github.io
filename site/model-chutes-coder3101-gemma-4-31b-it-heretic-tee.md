@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 131072 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / coder3101/gemma-4-31B-it-heretic-TEE |
-| Price list date | 2026-12-25 |
+| Price list date | 2026-12-29 |
 
 <!-- /catalog:model-details -->
 
@@ -211,8 +211,8 @@ USD per million tokens. Catalog limits, not measured performance.
 |---|---:|---:|---:|---:|
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
 | [Gemma-4-26B](/model-chutes-google-gemma-4-26b-a4b-it-tee.md) | $0.04 | $0.146 | 262144 | 65536 |
-| [Gemma-4-31B Turbo](/model-chutes-google-gemma-4-31b-turbo-tee.md) | $0.12 | $0.37 | 131072 | 65536 |
-| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
+| [Gemma-4-31B Turbo](/model-chutes-google-gemma-4-31b-turbo-tee.md) | $0.095 | $0.29 | 131072 | 65536 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $1.6 | $5.05 | 1048576 | 131072 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 393216 |
 | Route | NEAR AI deepseek-ai/DeepSeek-V4.1-Flash-1214-abliterated, then Chutes dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE |
-| Price list date | 2026-12-25 |
+| Price list date | 2026-12-29 |
 
 <!-- /catalog:model-details -->
 
@@ -209,8 +209,8 @@ USD per million tokens. Catalog limits, not measured performance.
 |---|---:|---:|---:|---:|
 | [DeepSeek-V4.1-Flash Uncensored](/model-deepseek-v4-1-flash-uncensored.md) | $0.55 | $1.4 | 1048576 | 393216 |
 | [DeepSeek-V4.1-Flash](/model-nearai-deepseek-ai-deepseek-v4-1-flash-1017.md) | $0.3 | $1.2 | 1048576 | 65536 |
-| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $1.6 | $5.05 | 1048576 | 131072 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.06 | $0.37 | 1048576 | 65536 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

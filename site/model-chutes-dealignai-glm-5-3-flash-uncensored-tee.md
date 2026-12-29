@@ -6,7 +6,7 @@ An uncensored GLM Flash route for your application. See its exact ID, compare th
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.165 · Output / 1M: $0.55 · Input ceiling: 1M · Output ceiling: 128K
+Input / 1M: $0.7 · Output / 1M: $2.4 · Input ceiling: 1M · Output ceiling: 128K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE |
 | Model type | Uncensored |
-| Input price / 1M tokens | $0.165 |
-| Output price / 1M tokens | $0.55 |
+| Input price / 1M tokens | $0.7 |
+| Output price / 1M tokens | $2.4 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / dealignai/GLM-5.3-Flash-UNCENSORED-TEE |
-| Price list date | 2026-12-25 |
+| Price list date | 2026-12-29 |
 
 <!-- /catalog:model-details -->
 
@@ -89,9 +89,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.165 / 1M tokens. Output: $0.55 / 1M tokens.
+Input: $0.7 / 1M tokens. Output: $2.4 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.000306 per request; 100 requests/day = $0.03058 daily and $0.9174 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.001314 per request; 100 requests/day = $0.13144 daily and $3.9432 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -209,10 +209,10 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
+| [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.7 | $2.4 | 1048576 | 131072 |
 | [GLM-5.2](/model-chutes-zai-org-glm-5-2-tee.md) | $1.35 | $4.25 | 1048576 | 65535 |
 | [GLM-5.3-Flash](/model-nearai-z-ai-glm-5-3-flash.md) | $0.08 | $0.5 | 1048576 | 131072 |
-| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $1.6 | $5.05 | 1048576 | 131072 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

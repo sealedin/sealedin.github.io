@@ -36,12 +36,12 @@ USD per million tokens, input / output.
 
 | Model | Price |
 |---|---:|
-| Ergo | 0.85 / 2.65 |
-| Qwen4-35B | 0.036 / 0.22 |
+| Ergo | 1.6 / 5.05 |
+| Qwen4-35B | 0.06 / 0.37 |
 | Gemma-4-31B Heretic (uncensored) | 0.4 / 1.2 |
-| GLM-5.3-Flash Uncensored | 0.165 / 0.55 |
+| GLM-5.3-Flash Uncensored | 0.7 / 2.4 |
 | Gemma-4-26B | 0.04 / 0.146 |
-| Gemma-4-31B Turbo | 0.12 / 0.37 |
+| Gemma-4-31B Turbo | 0.095 / 0.29 |
 | Kimi-K3 | 2.3 / 12 |
 | Inkling-2-Mini | 0.06 / 0.24 |
 | GLM-5.2 | 1.35 / 4.25 |

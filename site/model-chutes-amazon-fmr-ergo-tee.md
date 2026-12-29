@@ -6,7 +6,7 @@ Ergo through one private API. Inspect the direct route, estimate your workload a
 
 OpenAI & Anthropic formats · Prepaid access · Documented trust boundaries
 
-Input / 1M: $0.85 · Output / 1M: $2.65 · Input ceiling: 1M · Output ceiling: 128K
+Input / 1M: $1.6 · Output / 1M: $5.05 · Input ceiling: 1M · Output ceiling: 128K
 
 Beta. Check model availability and compatibility before production use.
 
@@ -58,12 +58,12 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 |---|---|
 | Model ID | chutes/Amazon-FMR/Ergo-TEE |
 | Model type | Standard |
-| Input price / 1M tokens | $0.85 |
-| Output price / 1M tokens | $2.65 |
+| Input price / 1M tokens | $1.6 |
+| Output price / 1M tokens | $5.05 |
 | Maximum input tokens | 1048576 |
 | Maximum output tokens | 131072 |
 | Route | Chutes / Amazon-FMR/Ergo-TEE |
-| Price list date | 2026-12-25 |
+| Price list date | 2026-12-29 |
 
 <!-- /catalog:model-details -->
 
@@ -90,9 +90,9 @@ The catalog alone does not establish architecture, parameter count, license, qua
 
 ## Price your workload.
 
-Input: $0.85 / 1M tokens. Output: $2.65 / 1M tokens.
+Input: $1.6 / 1M tokens. Output: $5.05 / 1M tokens.
 
-Example: 1,000 input + 256 output tokens = $0.001528 per request; 100 requests/day = $0.15284 daily and $4.5852 per 30-day month.
+Example: 1,000 input + 256 output tokens = $0.002893 per request; 100 requests/day = $0.28928 daily and $8.6784 per 30-day month.
 
 Formula: (input tokens × input rate + output tokens × output rate) / 1,000,000. Excludes retries and unreported upstream accounting. Use the HTML calculator for other workloads.
 
@@ -210,10 +210,10 @@ USD per million tokens. Catalog limits, not measured performance.
 
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
-| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $1.6 | $5.05 | 1048576 | 131072 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.06 | $0.37 | 1048576 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
-| [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.165 | $0.55 | 1048576 | 131072 |
+| [GLM-5.3-Flash Uncensored](/model-chutes-dealignai-glm-5-3-flash-uncensored-tee.md) | $0.7 | $2.4 | 1048576 | 131072 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.
 

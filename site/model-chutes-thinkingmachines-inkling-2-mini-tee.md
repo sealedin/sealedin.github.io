@@ -63,7 +63,7 @@ Suggested evaluation workloads, not measured capability rankings. Editorial revi
 | Maximum input tokens | 262144 |
 | Maximum output tokens | 65536 |
 | Route | Chutes / thinkingmachines/Inkling-2-Mini-TEE |
-| Price list date | 2026-12-25 |
+| Price list date | 2026-12-29 |
 
 <!-- /catalog:model-details -->
 
@@ -210,8 +210,8 @@ USD per million tokens. Catalog limits, not measured performance.
 | Model | Input | Output | Input ceiling | Output ceiling |
 |---|---:|---:|---:|---:|
 | [Inkling-2-Mini](/model-chutes-thinkingmachines-inkling-2-mini-tee.md) | $0.06 | $0.24 | 262144 | 65536 |
-| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $0.85 | $2.65 | 1048576 | 131072 |
-| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.036 | $0.22 | 1048576 | 65536 |
+| [Ergo](/model-chutes-amazon-fmr-ergo-tee.md) | $1.6 | $5.05 | 1048576 | 131072 |
+| [Qwen4-35B](/model-chutes-qwen-qwen4-35b-a3b-tee.md) | $0.06 | $0.37 | 1048576 | 65536 |
 | [Gemma-4-31B Heretic](/model-chutes-coder3101-gemma-4-31b-it-heretic-tee.md) | $0.4 | $1.2 | 131072 | 65536 |
 
 All routes share the documented SealedIn trust assumptions. No quality, speed or tool-support ranking is implied.

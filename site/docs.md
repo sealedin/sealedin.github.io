@@ -22,6 +22,7 @@ Send the key as `Authorization: Bearer KEY`, or as `x-api-key: KEY` on the Anthr
 | `POST /v1/messages` | yes | Message in the Anthropic format |
 | `GET /v1/models` | yes | Model list in the OpenAI format |
 | `GET /key/info` | yes | The calling key's own spend and budget |
+| `GET /v1/balance` | no | What a key has left, by the SHA-256 of the key |
 
 ## Check the gateway
 
@@ -116,7 +117,8 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 | Status | Meaning |
 |---|---|
 | 200 | The completion, or a server-sent event stream when `stream` is true |
-| 400 | A malformed request, or `budget_exceeded`: the key cannot cover the worst case of this request. Lower `max_tokens`, shorten the prompt or top up |
+| 400 | A malformed request |
+| 422 | `budget_exceeded`: the key has too few credits for the worst case of this request. `error.message` says so and `error.top_up_url` is [the key's page](/key.md). Top up there, or lower `max_tokens`, shorten the prompt or wait for running requests to end |
 | 401 | Missing, unknown or blocked key |
 | 413 | The body is over <!-- catalog:limit-body-mib -->32<!-- /catalog:limit-body-mib --> MiB |
 | 429 | Rate limit, or more than <!-- catalog:limit-parallel -->10<!-- /catalog:limit-parallel --> requests running on the key. See `Retry-After` |
@@ -145,6 +147,14 @@ The calling key's own info, including `spend` and `max_budget` in USD. 401 for a
 ```bash
 curl https://api.sealedin.ai/key/info \
   -H "Authorization: Bearer $SEALEDIN_KEY"
+```
+
+### GET /v1/balance
+
+What a key has left, without the key: `{"max_budget_usd", "spend_usd", "remaining_usd"}` in USD. `token` is the SHA-256 of the key in lowercase hex, the part after `#` in the address of [the key's page](/key.md), which shows the same figures and tops the key up. Whoever has the token sees the balance; it cannot spend the key. 404 for an unknown or blocked key, 429 with `Retry-After` when all readers together ask too often.
+
+```bash
+curl "https://api.sealedin.ai/v1/balance?token=$(printf %s "$SEALEDIN_KEY" | sha256sum | cut -d' ' -f1)"
 ```
 
 ## Limits

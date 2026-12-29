@@ -650,8 +650,20 @@
     return models.find((id) => typeof id === 'string' && /^[\w./:-]+$/.test(id)) ?? null;
   }
 
-  function keyView(body) {
+  // The page of a key: its balance and its top-ups, under the SHA-256 of the key, which is computed here and sent nowhere.
+  async function keyPage(key) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+    return `https://sealedin.ai/key#${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  async function keyView(body) {
     const model = firstModel(body.models);
+    let page = [];
+    try {
+      page = [para('Save this link too. It shows what the key has left and tops the same key up, without the key:'), copyBlock('Key page', await keyPage(body.key))];
+    } catch {
+      // Without the browser's hashing there is no link to show; the key works all the same.
+    }
     const claude = [`export ANTHROPIC_BASE_URL=${API}`, `export ANTHROPIC_AUTH_TOKEN=${body.key}`, ...(model ? [`export ANTHROPIC_MODEL=${model}`] : []), 'claude'];
     const cursor = [
       'Cursor Settings, Models:',
@@ -663,6 +675,7 @@
       'Your key. Shown once.',
       copyBlock('Key', body.key),
       para('Anyone holding it can spend your balance.'),
+      ...page,
       ...facts(body),
       copyBlock('Claude Code', claude.join('\n')),
       copyBlock('Cursor', cursor.join('\n')),

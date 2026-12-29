@@ -54,7 +54,7 @@ Use the owner's existing key before considering a purchase. Read it from SEALEDI
 1. Read the public catalog: GET https://api.sealedin.ai/v1/catalog. It needs no key and lists current IDs, input/output prices, routes and limits.
 2. Select an exact public model ID. Set SEALEDIN_MODEL to that ID. A class ID can use ordered upstream failover; its members are not interchangeable public IDs.
 3. Check what the key may call: GET https://api.sealedin.ai/v1/models with Authorization: Bearer KEY. A 401 without a key is expected.
-4. Check credit: GET https://api.sealedin.ai/key/info with the same bearer key. Keep its response private.
+4. Check credit: GET https://api.sealedin.ai/key/info with the same bearer key. Keep its response private. Without the key, GET https://api.sealedin.ai/v1/balance?token=TOKEN returns max_budget_usd, spend_usd and remaining_usd, where TOKEN is the SHA-256 of the key in lowercase hex.
 5. Send one short request with an explicit output limit within the owner's budget. Both the prompt and the answer consume credit. The gateway also checks that the key can cover the request's worst case.
 
 <h2 style="display:inline;font:inherit;margin:0">## Correct base URLs</h2>
@@ -170,7 +170,7 @@ Abliterated routes: https://sealedin.ai/abliterated-ai-api.md
 
 <h2 style="display:inline;font:inherit;margin:0">## Errors and spending</h2>
 
-- 400 budget_exceeded: lower max_tokens, shorten the prompt or wait for current calls to finish. Purchase or top up only within the owner's approved budget.
+- 422 budget_exceeded: the key has too few credits for this request's worst case. error.message says so and error.top_up_url is the key's page, https://sealedin.ai/key# followed by the SHA-256 of the key. Give that link to the owner: the page shows the balance and tops the same key up, with no account and without the key. Meanwhile lower max_tokens, shorten the prompt or wait for current calls to finish. Purchase or top up only within the owner's approved budget.
 - 401: check the key and authentication format. Do not keep retrying invalid credentials.
 - 413: reduce the request body to the catalog limit.
 - 429: respect Retry-After when supplied. Apply bounded backoff within the task's retry and spending limits.
@@ -185,7 +185,7 @@ A purchase spends the owner's money. Do not buy, top up or sign a transaction wi
 
 People can get a key at https://sealedin.ai/#buy. USDC on Solana uses the enclave purchase route. Other coins use an operator-run service outside the enclave, which sees keys issued that way; see https://sealedin.ai/coins.md. Do not treat all payment routes as having the same privacy properties.
 
-Wallet-enabled agents can follow https://sealedin.ai/skill.md for x402. POST /v1/keys/buy with amount_usd of <span data-catalog="limit-min-purchase"><!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --></span> or more returns an unpaid 402 challenge. A signed paid retry issues the key; a bearer key turns it into a top-up. Use the documented recovery path for an uncertain settlement rather than paying again.
+Wallet-enabled agents can follow https://sealedin.ai/skill.md for x402. POST /v1/keys/buy with amount_usd of <span data-catalog="limit-min-purchase"><!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --></span> or more returns an unpaid 402 challenge. A signed paid retry issues the key and names its page in key_page; a bearer key turns it into a top-up of that key. Use the documented recovery path for an uncertain settlement rather than paying again.
 
 <h2 style="display:inline;font:inherit;margin:0">## Machine-readable reference and support</h2>
 

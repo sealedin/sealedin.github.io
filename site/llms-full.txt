@@ -188,7 +188,7 @@ Use the owner's existing key before considering a purchase. Read it from SEALEDI
 1. Read the public catalog: GET https://api.sealedin.ai/v1/catalog. It needs no key and lists current IDs, input/output prices, routes and limits.
 2. Select an exact public model ID. Set SEALEDIN_MODEL to that ID. A class ID can use ordered upstream failover; its members are not interchangeable public IDs.
 3. Check what the key may call: GET https://api.sealedin.ai/v1/models with Authorization: Bearer KEY. A 401 without a key is expected.
-4. Check credit: GET https://api.sealedin.ai/key/info with the same bearer key. Keep its response private.
+4. Check credit: GET https://api.sealedin.ai/key/info with the same bearer key. Keep its response private. Without the key, GET https://api.sealedin.ai/v1/balance?token=TOKEN returns max_budget_usd, spend_usd and remaining_usd, where TOKEN is the SHA-256 of the key in lowercase hex.
 5. Send one short request with an explicit output limit within the owner's budget. Both the prompt and the answer consume credit. The gateway also checks that the key can cover the request's worst case.
 
 ## Correct base URLs
@@ -304,7 +304,7 @@ Abliterated routes: https://sealedin.ai/abliterated-ai-api.md
 
 ## Errors and spending
 
-- 400 budget_exceeded: lower max_tokens, shorten the prompt or wait for current calls to finish. Purchase or top up only within the owner's approved budget.
+- 422 budget_exceeded: the key has too few credits for this request's worst case. error.message says so and error.top_up_url is the key's page, https://sealedin.ai/key# followed by the SHA-256 of the key. Give that link to the owner: the page shows the balance and tops the same key up, with no account and without the key. Meanwhile lower max_tokens, shorten the prompt or wait for current calls to finish. Purchase or top up only within the owner's approved budget.
 - 401: check the key and authentication format. Do not keep retrying invalid credentials.
 - 413: reduce the request body to the catalog limit.
 - 429: respect Retry-After when supplied. Apply bounded backoff within the task's retry and spending limits.
@@ -319,7 +319,7 @@ A purchase spends the owner's money. Do not buy, top up or sign a transaction wi
 
 People can get a key at https://sealedin.ai/#buy. USDC on Solana uses the enclave purchase route. Other coins use an operator-run service outside the enclave, which sees keys issued that way; see https://sealedin.ai/coins.md. Do not treat all payment routes as having the same privacy properties.
 
-Wallet-enabled agents can follow https://sealedin.ai/skill.md for x402. POST /v1/keys/buy with amount_usd of <!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --> or more returns an unpaid 402 challenge. A signed paid retry issues the key; a bearer key turns it into a top-up. Use the documented recovery path for an uncertain settlement rather than paying again.
+Wallet-enabled agents can follow https://sealedin.ai/skill.md for x402. POST /v1/keys/buy with amount_usd of <!-- catalog:limit-min-purchase -->5<!-- /catalog:limit-min-purchase --> or more returns an unpaid 402 challenge. A signed paid retry issues the key and names its page in key_page; a bearer key turns it into a top-up of that key. Use the documented recovery path for an uncertain settlement rather than paying again.
 
 ## Machine-readable reference and support
 
@@ -680,7 +680,7 @@ No USDC on Solana? Buy a key with Bitcoin, Monero, USDT on Tron or another coin 
 
 This page needs JavaScript to ask for an address. Without it, and for agents, the calls are below.
 
-Read before you pay. This route is run by us, the operator, outside the enclave, so we see a key bought here. A key bought with USDC on Solana on [the home page](/index.md) is derived inside the enclave and no operator sees it. The coins pass through PayGate.to, a forwarder that sends them on to us and tells us of the payment; we credit what it reports. One order buys one new key and cannot top up a key you have. Pay each address once: a second payment to it is credited by hand, through [support](/support.md). A payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.
+Read before you pay. This route is run by us, the operator, outside the enclave, so we see a key bought here. A key bought with USDC on Solana on [the home page](/index.md) is derived inside the enclave and no operator sees it. The coins pass through PayGate.to, a forwarder that sends them on to us and tells us of the payment; we credit what it reports. One order here buys one new key. To add credit to a key you have, open [the page of that key](/key.md): its link came with the key. Pay each address once: a second payment to it is credited by hand, through [support](/support.md). A payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.
 
 ## Without a browser
 
@@ -693,6 +693,30 @@ GET  /pay/orders/<order>             Authorization: Bearer <claim> -> {status: "
 ```
 
 Keep `claim`: it is shown once and is the only way to read the key. Send `amount` of the coin to `address`, then ask for the order until `status` is `paid`.
+
+---
+
+> Beta. Some things may not work as described yet.
+
+# [SealedIn](/index.md) Your key, topped up.
+
+This page belongs to one key. It shows what the key has left and adds credit to the same key, so nothing changes in your client. No account. The address ends in `#` and the SHA-256 of the key: you get the link with the key when you buy it, and again in the reply that refuses a request for lack of credits. The key itself never comes to this page.
+
+This page needs JavaScript to read the balance. Without it, and for agents, the calls are below.
+
+Read before you share the link. Whoever has this address sees the balance of the key and can add credit to it; they cannot spend it or learn the key. The part after `#` is not sent to the server that hosts this page. The page gives it to the enclave to read the balance and, when you top up, to the payment service we run outside the enclave. A top-up with a coin passes through PayGate.to, as on [the coins page](/coins.md): pay each address once, a payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.
+
+## Without a browser
+
+The token is the SHA-256 of the key in lowercase hex, the part of this page's address after `#`.
+
+```
+GET  https://api.sealedin.ai/v1/balance?token=<token>   {max_budget_usd, spend_usd, remaining_usd}, no key needed
+POST https://pay.sealedin.ai/pay/orders                 {"ticker": "xmr", "usd": 20, "top_up": "<token>"} -> 201 {order, claim, address, amount, expires_at, status}
+GET  https://pay.sealedin.ai/pay/orders/<order>         Authorization: Bearer <claim> -> {status: "pending"} or {status: "paid", credited_usd, top_up: true}
+```
+
+An agent with a Solana wallet tops up inside the enclave instead: `POST /v1/keys/buy` with the key as bearer, as [the skill](/skill.md) describes. A request refused for lack of credits answers with the error type `budget_exceeded` and this page's address in `error.top_up_url`.
 
 ---
 
@@ -784,6 +808,7 @@ Send the key as `Authorization: Bearer KEY`, or as `x-api-key: KEY` on the Anthr
 | `POST /v1/messages` | yes | Message in the Anthropic format |
 | `GET /v1/models` | yes | Model list in the OpenAI format |
 | `GET /key/info` | yes | The calling key's own spend and budget |
+| `GET /v1/balance` | no | What a key has left, by the SHA-256 of the key |
 
 ## Check the gateway
 
@@ -878,7 +903,8 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 | Status | Meaning |
 |---|---|
 | 200 | The completion, or a server-sent event stream when `stream` is true |
-| 400 | A malformed request, or `budget_exceeded`: the key cannot cover the worst case of this request. Lower `max_tokens`, shorten the prompt or top up |
+| 400 | A malformed request |
+| 422 | `budget_exceeded`: the key has too few credits for the worst case of this request. `error.message` says so and `error.top_up_url` is [the key's page](/key.md). Top up there, or lower `max_tokens`, shorten the prompt or wait for running requests to end |
 | 401 | Missing, unknown or blocked key |
 | 413 | The body is over <!-- catalog:limit-body-mib -->32<!-- /catalog:limit-body-mib --> MiB |
 | 429 | Rate limit, or more than <!-- catalog:limit-parallel -->10<!-- /catalog:limit-parallel --> requests running on the key. See `Retry-After` |
@@ -907,6 +933,14 @@ The calling key's own info, including `spend` and `max_budget` in USD. 401 for a
 ```bash
 curl https://api.sealedin.ai/key/info \
   -H "Authorization: Bearer $SEALEDIN_KEY"
+```
+
+### GET /v1/balance
+
+What a key has left, without the key: `{"max_budget_usd", "spend_usd", "remaining_usd"}` in USD. `token` is the SHA-256 of the key in lowercase hex, the part after `#` in the address of [the key's page](/key.md), which shows the same figures and tops the key up. Whoever has the token sees the balance; it cannot spend the key. 404 for an unknown or blocked key, 429 with `Retry-After` when all readers together ask too often.
+
+```bash
+curl "https://api.sealedin.ai/v1/balance?token=$(printf %s "$SEALEDIN_KEY" | sha256sum | cut -d' ' -f1)"
 ```
 
 ## Limits
@@ -1897,7 +1931,7 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 
 ## Afterwards
 
-- Balance: `GET /key/info` with the key as bearer shows its spend and budget.
+- Balance: `GET /key/info` with the key as bearer shows its spend and budget. The purchase reply also carries `key_page`, `https://sealedin.ai/key#` and the SHA-256 of the key: a page that shows the balance and tops the same key up without the key. `GET /v1/balance?token=<that SHA-256>` returns `{max_budget_usd, spend_usd, remaining_usd}` and needs no key.
 - Top-up: step 3 to 5 again with `Authorization: Bearer <key>` adds the amount to the same key.
 - Lost key: `POST /v1/keys/recover` with `{"transaction", "payer", "timestamp", "signature"}` returns the same key. The wallet signs the bytes `sealedin-key-recover-v1`, one NUL, the 64 raw bytes of the transaction signature and the timestamp as 8 big-endian bytes.
 
@@ -1907,7 +1941,7 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 - 409: the transaction is settled or in flight. Recover the key, do not pay again.
 - 502 after payment: settled but no key yet. Recover it.
 - 503: nothing was charged. Retry later.
-- 400 `budget_exceeded` on a model call: lower `max_tokens`, shorten the prompt or top up.
+- 422 `budget_exceeded` on a model call: the key has too few credits for the request's worst case. `error.top_up_url` is the key's page. Top up, lower `max_tokens` or shorten the prompt.
 
 Routes and status codes: https://sealedin.ai/openapi.json
 

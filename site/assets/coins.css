@@ -43,10 +43,33 @@
 .coins-option[aria-selected="true"] .coins-symbol { font-weight: 700; text-decoration: underline; }
 .coins-light .coins-pick { border-color: #1A1714; }
 .coins-flow .coins-least { margin-top: 8px; font: 400 14px 'IBM Plex Mono', monospace; }
-/* The key page: the balance above the top-up panel. */
-.key-balance { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; max-width: 720px; }
-.key-balance p { margin: 0; flex-basis: 100%; }
-.key-figure span { display: block; font: 700 16px 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
-.key-figure strong { display: block; font: 900 40px/1.1 'Big Shoulders', sans-serif; }
-.key-figure:first-child strong { color: #F3D02B; }
+/* The key page: the balance beside the top-up panel. */
+.key-label, .key-eyebrow { display: block; margin: 0; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #C6A26F; }
+.key-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-top: 40px; }
+.key-head > div:first-child { flex: 1 1 520px; min-width: 0; }
+.key-print { flex: 0 1 400px; min-width: 0; box-sizing: border-box; padding: 14px 16px; border: 1px solid #4A433A; }
+.key-print[hidden] { display: none; }
+.key-print-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.key-print code { font: 500 16px 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+.key-copy { flex: none; min-height: 44px; padding: 0 14px; background: transparent; color: #F4F0E7; border: 1px solid #F4F0E7; border-radius: 0; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.key-layout { display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; margin-top: 36px; }
+.key-balance { flex: 999 1 520px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 3vw, 36px); border: 1px solid #4A433A; }
+.key-balance p { margin: 0; }
+.key-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-top: 4px; }
+.key-left strong { font: 900 clamp(96px, 14vw, 148px)/0.9 'Big Shoulders', sans-serif; color: #F3D02B; }
+.key-left span { font: 900 44px/1 'Big Shoulders', sans-serif; }
+.key-bar { display: flex; height: 18px; background: #F3D02B; }
+.key-bar div { background: #F4F0E7; }
+.key-bar-words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 8px; font: 400 14px 'IBM Plex Mono', monospace; color: #C6A26F; }
+.key-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid #4A433A; }
+.key-figure strong { display: block; font: 900 44px/1.1 'Big Shoulders', sans-serif; }
+.key-figure small { font-size: 22px; }
+.key-low { margin-top: auto !important; padding: 16px 18px; background: #2B2621; font-size: 16px; line-height: 1.5; }
+.key-layout .coins-flow { flex: 1 1 380px; min-width: 0; max-width: none; margin-top: 0; }
+.coins-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.coins-presets .coins-btn { min-height: 48px; padding: 0; border-width: 1px; font: 900 24px 'Big Shoulders', sans-serif; letter-spacing: 0; }
+.coins-presets .coins-btn[aria-pressed="true"] { background: #F4F0E7; color: #1A1714; }
+.key-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 64px; font-size: 16px; }
+.key-facts > div { padding-top: 14px; border-top: 3px solid #F3D02B; }
+.key-facts p { margin: 8px 0 0; }
 .coins-flow:empty { display: none; }

@@ -319,6 +319,16 @@
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
     const about = el('p', { className: 'coins-about', hidden: !sealed && !TOP_UP });
+    // A top-up offers round sums; the field below still takes any amount.
+    const presets = TOP_UP ? el('div', { className: 'coins-presets' }, ...[25, 50, 100, 300].map((sum) => button(String(sum), () => {
+      amount.value = String(sum);
+      markPreset();
+    }))) : '';
+    const markPreset = () => {
+      if (presets) for (const preset of presets.children) preset.setAttribute('aria-pressed', String(preset.textContent === amount.value.trim()));
+    };
+    amount.addEventListener('input', markPreset);
+    markPreset();
     const error = el('p', { className: 'coins-error', hidden: true });
     error.setAttribute('role', 'alert');
     const go = button('Continue', async () => {
@@ -354,7 +364,7 @@
       else about.replaceChildren('This coin goes through PayGate.to and a service we run outside the enclave, so we see a key bought this way. One order buys one new key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');
     };
     describe();
-    show(title, el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
+    show(title, el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, presets, amount, error, el('div', { className: 'coins-actions' }, go));
   }
 
   // Shows the payment view, or returns the words that say why there is no order.

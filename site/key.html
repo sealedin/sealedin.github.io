@@ -40,14 +40,35 @@ twq('config','rjb1j');
 <body>
 <p style="margin: 0; padding: 6px 16px; background: #1A1714; color: #F4F0E7; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center">Beta. Some things may not work as described yet.</p>
 <div style="font-family: 'Archivo', sans-serif; color: #F4F0E7; background: #1A1714; overflow-x: hidden">
-  <main style="max-width: 980px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) 16px; font-size: 19px; line-height: 1.55">
+  <main style="max-width: 1160px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) 16px; font-size: 19px; line-height: 1.55">
     <a href="/" style="font-family: 'Big Shoulders Stencil', sans-serif; font-weight: 900; font-size: 30px; text-decoration: none; text-transform: uppercase; color: #F4F0E7">SealedIn</a>
-    <h1 style="margin: 32px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Your key, <span style="color: #F3D02B">topped up.</span></h1>
-    <p style="margin: 28px 0 0; max-width: 720px">This page belongs to one key. It shows what the key has left and adds credit to the same key, so nothing changes in your client. No account. The address ends in <code>#</code> and the SHA-256 of the key: you get the link with the key when you buy it, and again in the reply that refuses a request for lack of credits. The key itself never comes to this page.</p>
-    <div id="key-balance" class="key-balance" aria-live="polite"><p>This page needs JavaScript to read the balance. Without it, and for agents, the calls are below.</p></div>
-    <div id="coins-flow" class="coins-flow" tabindex="-1" data-top-up=""></div>
-    <p style="margin: 28px 0 0; max-width: 720px">Read before you share the link. Whoever has this address sees the balance of the key and can add credit to it; they cannot spend it or learn the key. The part after <code>#</code> is not sent to the server that hosts this page. The page gives it to the enclave to read the balance and, when you top up, to the payment service we run outside the enclave. A top-up with a coin passes through PayGate.to, as on <a href="/coins">the coins page</a>: pay each address once, a payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.</p>
-    <h2 style="margin: 48px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Without a browser</h2>
+    <div class="key-head">
+      <div>
+        <p class="key-eyebrow">Key page, no account</p>
+        <h1 style="margin: 8px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(52px, 7vw, 84px); line-height: 0.95; text-transform: uppercase">Your key, <span style="color: #F3D02B">topped up.</span></h1>
+      </div>
+      <div id="key-print" class="key-print" hidden></div>
+    </div>
+    <p style="margin: 24px 0 0; max-width: 720px">This page belongs to one key. It shows what the key has left and adds credit to the same key, so nothing changes in your client. No account. The address ends in <code>#</code> and the SHA-256 of the key: you get the link with the key when you buy it, and again in the reply that refuses a request for lack of credits. The key itself never comes to this page.</p>
+    <div class="key-layout">
+      <div id="key-balance" class="key-balance" aria-live="polite"><p>This page needs JavaScript to read the balance. Without it, and for agents, the calls are below.</p></div>
+      <div id="coins-flow" class="coins-flow" tabindex="-1" data-top-up=""></div>
+    </div>
+    <div class="key-facts">
+      <div>
+        <h3 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.1; text-transform: uppercase">The link is not the key</h3>
+        <p>Whoever has this address sees the balance of the key and can add credit to it; they cannot spend it or learn the key.</p>
+      </div>
+      <div>
+        <h3 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.1; text-transform: uppercase">What comes after # stays off our web server</h3>
+        <p>The part after <code>#</code> is not sent to the server that hosts this page. The page gives it to the enclave to read the balance and, when you top up, to the payment service we run outside the enclave.</p>
+      </div>
+      <div>
+        <h3 style="margin: 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.1; text-transform: uppercase">Pay each address once</h3>
+        <p>A top-up with a coin passes through PayGate.to, as on <a href="/coins">the coins page</a>: a payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.</p>
+      </div>
+    </div>
+    <h2 style="margin: 64px 0 0; font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.1; text-transform: uppercase">Without a browser</h2>
     <p style="margin: 14px 0 0; max-width: 720px">The token is the SHA-256 of the key in lowercase hex, the part of this page's address after <code>#</code>.</p>
     <pre style="margin: 16px 0 0; padding: 14px; max-width: 980px; box-sizing: border-box; background: #F4F0E7; color: #1A1714; font: 400 14px/1.7 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">GET  https://api.sealedin.ai/v1/balance?token=&lt;token&gt;   {max_budget_usd, spend_usd, remaining_usd}, no key needed
 POST https://pay.sealedin.ai/pay/orders                 {"ticker": "xmr", "usd": 20, "top_up": "&lt;token&gt;"} -&gt; 201 {order, claim, address, amount, expires_at, status}

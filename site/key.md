@@ -6,7 +6,17 @@ This page belongs to one key. It shows what the key has left and adds credit to 
 
 This page needs JavaScript to read the balance. Without it, and for agents, the calls are below.
 
-Read before you share the link. Whoever has this address sees the balance of the key and can add credit to it; they cannot spend it or learn the key. The part after `#` is not sent to the server that hosts this page. The page gives it to the enclave to read the balance and, when you top up, to the payment service we run outside the enclave. A top-up with a coin passes through PayGate.to, as on [the coins page](/coins.md): pay each address once, a payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.
+### The link is not the key
+
+Whoever has this address sees the balance of the key and can add credit to it; they cannot spend it or learn the key.
+
+### What comes after # stays off our web server
+
+The part after `#` is not sent to the server that hosts this page. The page gives it to the enclave to read the balance and, when you top up, to the payment service we run outside the enclave.
+
+### Pay each address once
+
+A top-up with a coin passes through PayGate.to, as on [the coins page](/coins.md): a payment below the minimum shown for the coin is lost. Credits never expire and are not refundable, not withdrawable and not transferable.
 
 ## Without a browser
 

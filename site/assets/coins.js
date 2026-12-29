@@ -1,9 +1,10 @@
 // The coins page: buy a key with a coin other than USDC on Solana. The payment service (pay.sealedin.ai, outside this repo
 // and outside the enclave) gives an address per order and shows the key to the holder of the order's claim secret once the
 // payment confirms. The secret stays in this browser's storage until the visitor starts over; the key is never stored here.
+// On a key's page (data-top-up on the panel, set by key.js to the key's hash) an order adds its credit to that key instead.
 (() => {
   const PAY = 'https://pay.sealedin.ai';
-  const STORE = 'sealedin.coin-order';
+  const KEY_PAGE = 'https://sealedin.ai/key';
   const REPORTED = 'sealedin.reported-coin-order';
   const POLL_SECONDS = 20;
   const FIRST = ['xmr', 'btc', 'zec', 'ltc', 'eth', 'sol/sol', 'ton/gram', 'trx', 'bep20/bnb', 'trc20/usdt', 'erc20/usdt', 'erc20/usdc', 'bep20/usdt', 'base/usdc', 'sol/usdt', 'ton/usdt'];
@@ -22,6 +23,11 @@
 
   const panel = document.getElementById('coins-flow');
   if (!panel) return;
+  // The SHA-256 of the key this page tops up; the service takes it in place of the key, which never comes here.
+  const TOP_UP = panel.dataset.topUp ?? null;
+  if (TOP_UP !== null && !/^[0-9a-f]{64}$/.test(TOP_UP)) return;
+  // A top-up waits under its key's hash, so it neither hides nor replaces an order for a new key.
+  const STORE = TOP_UP ? `sealedin.coin-topup.${TOP_UP}` : 'sealedin.coin-order';
   // On the home page the same picker leads: USDC on Solana is handed to buy.js, which buys inside the enclave.
   const sealed = document.getElementById('buy-key');
   const SEALED = 'sealed';
@@ -285,7 +291,8 @@
   }
 
   async function chooseView() {
-    show('Pick a coin', el('p', {}, 'Loading the list of coins.'));
+    const title = TOP_UP ? 'Top up this key' : 'Pick a coin';
+    show(title, el('p', {}, 'Loading the list of coins.'));
     let list;
     try {
       const reply = await request('/pay/coins');
@@ -311,7 +318,7 @@
     const range = () => (chosen() === SEALED ? sealedRange() : coinRange);
     const amount = el('input', { id: 'coins-usd', value: '25', inputMode: 'decimal', autocomplete: 'off' });
     const amountLabel = el('label', { htmlFor: 'coins-usd' });
-    const about = el('p', { className: 'coins-about', hidden: !sealed });
+    const about = el('p', { className: 'coins-about', hidden: !sealed && !TOP_UP });
     const error = el('p', { className: 'coins-error', hidden: true });
     error.setAttribute('role', 'alert');
     const go = button('Continue', async () => {
@@ -343,10 +350,11 @@
       amountLabel.textContent = `Amount in USD, from ${minUsd}`;
       go.textContent = chosen() === SEALED ? 'Continue' : 'Get the address';
       if (chosen() === SEALED) about.replaceChildren('The key is made inside the enclave: no operator sees it. You pay from a Solana wallet, by QR or wallet link.');
+      else if (TOP_UP) about.replaceChildren('The credit is added to this key; the key stays the same. The coin goes through PayGate.to and a service we run outside the enclave, which is told the hash in this page\'s address, never the key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');
       else about.replaceChildren('This coin goes through PayGate.to and a service we run outside the enclave, so we see a key bought this way. One order buys one new key. ', el('a', { href: '/coins' }, 'Read before you pay'), '.');
     };
     describe();
-    show('Pick a coin', el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
+    show(title, el('label', { htmlFor: 'coins-coin' }, 'Coin'), picker.box, least, about, amountLabel, amount, error, el('div', { className: 'coins-actions' }, go));
   }
 
   // Shows the payment view, or returns the words that say why there is no order.
@@ -354,7 +362,7 @@
     let order = null;
     let words = 'We could not get an address. Nothing was charged.';
     try {
-      const reply = await request('/pay/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticker, usd }) });
+      const reply = await request('/pay/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(TOP_UP ? { ticker, usd, top_up: TOP_UP } : { ticker, usd }) });
       if (reply.status === 201) order = await reply.json();
       else if (reply.status === 429) words = 'Too many orders right now. Try again in a minute.';
       else if (reply.status === 400) {
@@ -369,7 +377,9 @@
       return words;
     }
     if (!save(order)) {
-      return 'This browser does not let the page keep the secret that reads the key, so paying here would lose it. Allow storage for this site, or use another browser.';
+      return TOP_UP
+        ? 'This browser does not let the page keep the order, so it could not show when the payment arrives. Allow storage for this site, or use another browser.'
+        : 'This browser does not let the page keep the secret that reads the key, so paying here would lose it. Allow storage for this site, or use another browser.';
     }
     track('begin_checkout', order.usd);
     await payView(order, order.claim);
@@ -394,7 +404,7 @@
       copyBlock(`Address, ${order.ticker}`, order.address),
     ];
     if (await loadQrLibrary()) nodes.push(qrCode(order.address));
-    nodes.push(status, el('p', {}, 'Leave this page open or come back to it in this browser. Starting over forgets this order: a payment already sent to it would then need support to find its key.'), el('div', { className: 'coins-actions' }, button('Start over', () => {
+    nodes.push(status, el('p', {}, 'Leave this page open or come back to it in this browser. Starting over forgets this order: a payment already sent to it would then need support to find it.'), el('div', { className: 'coins-actions' }, button('Start over', () => {
       forget();
       chooseView();
     })));
@@ -430,7 +440,30 @@
     }
   }
 
-  function keyView(order) {
+  // The page of a key: its balance and its top-ups, under the SHA-256 of the key, which is computed here and sent nowhere.
+  async function keyPage(key) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+    return `${KEY_PAGE}#${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  function toppedUpView(order) {
+    const credited = Number(order.credited_usd) || 0;
+    forget();
+    const again = el('div', { className: 'coins-actions' }, button('Top up again', () => chooseView()));
+    if (!credited) {
+      show('Paid, not credited', el('p', {}, 'The payment arrived, but nothing was added: it was too small to credit, or the key is gone. Write to support with the address you paid.'), again).focus(QUIET);
+      return;
+    }
+    reportOnce(order);
+    show('Top-up confirmed', el('p', {}, `${order.credited_usd} USD of credit added to this key. The key stays the same.`), again).focus(QUIET);
+    document.dispatchEvent(new CustomEvent('sealedin:topped-up'));
+  }
+
+  async function keyView(order) {
+    if (order.top_up) {
+      toppedUpView(order);
+      return;
+    }
     const again = el('div', { className: 'coins-actions' }, button('Buy another key', () => {
       forget();
       chooseView();
@@ -440,7 +473,13 @@
       return;
     }
     reportOnce(order);
-    show('Your key', el('p', {}, `Paid: ${order.credited_usd} USD of credit. Save the key now. It stays readable from this browser for 7 days, then never again.`), copyBlock('Key', order.key), again).focus(QUIET);
+    const nodes = [el('p', {}, `Paid: ${order.credited_usd} USD of credit. Save the key now. It stays readable from this browser for 7 days, then never again.`), copyBlock('Key', order.key)];
+    try {
+      nodes.push(el('p', {}, 'Save this link too. It shows what the key has left and tops the same key up, without the key:'), copyBlock('Key page', await keyPage(order.key)));
+    } catch {
+      // Without the browser's hashing there is no link to show; the key works all the same.
+    }
+    show('Your key', ...nodes, again).focus(QUIET);
   }
 
   async function resume(stored) {

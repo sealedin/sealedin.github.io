@@ -47,7 +47,7 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 
 ## Afterwards
 
-- Balance: `GET /key/info` with the key as bearer shows its spend and budget.
+- Balance: `GET /key/info` with the key as bearer shows its spend and budget. The purchase reply also carries `key_page`, `https://sealedin.ai/key#` and the SHA-256 of the key: a page that shows the balance and tops the same key up without the key. `GET /v1/balance?token=<that SHA-256>` returns `{max_budget_usd, spend_usd, remaining_usd}` and needs no key.
 - Top-up: step 3 to 5 again with `Authorization: Bearer <key>` adds the amount to the same key.
 - Lost key: `POST /v1/keys/recover` with `{"transaction", "payer", "timestamp", "signature"}` returns the same key. The wallet signs the bytes `sealedin-key-recover-v1`, one NUL, the 64 raw bytes of the transaction signature and the timestamp as 8 big-endian bytes.
 
@@ -57,7 +57,7 @@ curl -N https://api.sealedin.ai/v1/chat/completions \
 - 409: the transaction is settled or in flight. Recover the key, do not pay again.
 - 502 after payment: settled but no key yet. Recover it.
 - 503: nothing was charged. Retry later.
-- 400 `budget_exceeded` on a model call: lower `max_tokens`, shorten the prompt or top up.
+- 422 `budget_exceeded` on a model call: the key has too few credits for the request's worst case. `error.top_up_url` is the key's page. Top up, lower `max_tokens` or shorten the prompt.
 
 Routes and status codes: https://sealedin.ai/openapi.json
 

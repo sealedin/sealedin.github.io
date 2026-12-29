@@ -43,3 +43,10 @@
 .coins-option[aria-selected="true"] .coins-symbol { font-weight: 700; text-decoration: underline; }
 .coins-light .coins-pick { border-color: #1A1714; }
 .coins-flow .coins-least { margin-top: 8px; font: 400 14px 'IBM Plex Mono', monospace; }
+/* The key page: the balance above the top-up panel. */
+.key-balance { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; max-width: 720px; }
+.key-balance p { margin: 0; flex-basis: 100%; }
+.key-figure span { display: block; font: 700 16px 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.key-figure strong { display: block; font: 900 40px/1.1 'Big Shoulders', sans-serif; }
+.key-figure:first-child strong { color: #F3D02B; }
+.coins-flow:empty { display: none; }

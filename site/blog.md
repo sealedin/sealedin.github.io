@@ -6,6 +6,12 @@ Practical guides to model routing, uncensored LLM APIs and private inference. Bu
 
 ## Release notes
 
+### [Same key. More credit.](/blog-key-balance-top-up)
+
+30 December 2026 · Gateway v0.1.17
+
+Check your balance. Top up the key you already use. Keep your client configured as it is.
+
 ### [Gateway v0.1.7–v0.1.12: clearer metrics and more reliable requests](/blog-gateway-december-2026)
 
 26 December 2026

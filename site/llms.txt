@@ -22,6 +22,7 @@
 - [All pages as one file](https://sealedin.ai/llms-full.txt)
 
 ## Blog
+- [Same key. More credit.](https://sealedin.ai/blog-key-balance-top-up.md): balance and top-up for an existing key
 - [Gateway v0.1.7–v0.1.12: clearer metrics and more reliable requests](https://sealedin.ai/blog-gateway-december-2026.md)
 - [Gateway v0.1.6: two attested upstreams, one model ID](https://sealedin.ai/blog-gateway-v0-1-6.md)
 - [Field notes](https://sealedin.ai/blog.md): API routing, uncensored models and private inference
